@@ -21,7 +21,7 @@ webserver/
 `content/templates/` | Html templates to reuse accross different pages
 `dist/`              | The generated website
 `webgen/`            | The website generator
-`webserver/`         | A simple ode http server for debugging locally
+`webserver/`         | A simple node http server for debugging locally
 
 ### Pages
 

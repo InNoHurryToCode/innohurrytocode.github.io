@@ -141,7 +141,7 @@ export class PageGenerator
         {
             const toReplace = templateMetadata.replace[type];
             const toInject = this.getInjectContent(page, type, contentMetadata);
-            result = result.replace(toReplace, toInject);
+            result = result.replaceAll(toReplace, toInject);
         }
 
         return result;
