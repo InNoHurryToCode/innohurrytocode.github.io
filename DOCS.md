@@ -108,3 +108,8 @@ node src/index.ts
 cd webserver
 node src/index.ts
 ```
+
+## Deploy
+
+Done through github actions.
+In `Settings > Pages > Build and deployment`, set `Source` to `Github Actions`.
