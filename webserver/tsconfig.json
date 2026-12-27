@@ -1,0 +1,39 @@
+// Visit https://aka.ms/tsconfig to read more about this file
+{
+  "compilerOptions": {
+    // file layout
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    // environment
+    "module": "nodenext",
+    "target": "esnext",
+    "lib": [
+      "esnext"
+    ],
+    "types": [
+      // needed for vscode to recognize nodejs types
+      "node"
+    ],
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+
+    // strictness
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitReturns": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noPropertyAccessFromIndexSignature": true,
+
+    // analysis
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true
+  }
+}

@@ -1,0 +1,8 @@
+{
+    "replace": {
+        "generator": "__GENERATOR__",
+        "author": "__AUTHOR__",
+        "title": "__TITLE__",
+        "content": "__CONTENT__"
+    }
+}
