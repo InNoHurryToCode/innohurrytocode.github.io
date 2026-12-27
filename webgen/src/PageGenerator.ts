@@ -57,6 +57,29 @@ export class PageGenerator
         return json;
     }
 
+    getGiscusComments(): string
+    {
+        const repo = "innohurrytocode/innohurrytocode.github.io";
+        const html = ""
+            + '<script src="https://giscus.app/client.js"'
+            + `  data-repo="${repo}"`
+            + '  data-repo-id="R_kgDOWcSNPA"'
+            + '  data-category="Comments"'
+            + '  data-category-id="DIC_kwDOWcSNPM4DOhYT"'
+            + '  data-mapping="pathname"'
+            + '  data-strict="1"'
+            + '  data-reactions-enabled="0"'
+            + '  data-emit-metadata="0"'
+            + '  data-input-position="top"'
+            + '  data-theme="preferred_color_scheme"'
+            + '  data-lang="en"'
+            + '  data-loading="lazy"'
+            + '  crossorigin="anonymous"'
+            + '  async>'
+            + '</script>';
+        return html;
+    }
+
     getInjectContent(page: string, type: string, metadata: Record<string, string>): string
     {
         let value = "";
@@ -86,6 +109,11 @@ export class PageGenerator
             // inject page content
             case "content":
                 value = this.getContentHtml(page);
+                break;
+
+            // inject giscus comments
+            case "comments":
+                value = this.getGiscusComments();
                 break;
 
             // error
