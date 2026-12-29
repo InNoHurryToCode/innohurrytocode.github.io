@@ -1,8 +1,8 @@
 import { Marked } from "marked";
 import { baseUrl } from "marked-base-url";
 import markedAlert from "marked-alert";
-import customHeadingId from "marked-custom-heading-id";
 import markedFootnote from "marked-footnote";
+import { gfmHeadingId } from "marked-gfm-heading-id";
 
 export class MarkdownParser
 {
@@ -63,12 +63,9 @@ export class MarkdownParser
          */
         this._marked.use(baseUrl(rootUrl));
 
-        /* Enable: custom heading id:
-         * """
-         * # heading {#custom-id}
-         * """
+        /* Enable: github heading id
          */
-        this._marked.use(customHeadingId());
+        this._marked.use(gfmHeadingId());
 
         /* Enable: footnotes:
          * """

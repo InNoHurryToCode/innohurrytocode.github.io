@@ -1,5 +1,6 @@
 import { MarkdownParser } from "./MarkdownParser.ts";
 import { NodePackage } from "./NodePackage.ts"
+import { TocGenerator } from "./TocGenerator.ts";
 import { VFS } from "./VFS.ts";
 
 export class PageGenerator
@@ -7,12 +8,14 @@ export class PageGenerator
     _vfs: VFS;
     _parser: MarkdownParser;
     _nodePackage: NodePackage;
+    _tocGenerator: TocGenerator;
 
     constructor(rootUrl: string)
     {
         this._vfs = new VFS();
         this._parser = new MarkdownParser(rootUrl);
         this._nodePackage = new NodePackage();
+        this._tocGenerator = new TocGenerator();
     };
 
     init(): void
@@ -24,6 +27,20 @@ export class PageGenerator
     {
         const generator = `${this._nodePackage.author}/${this._nodePackage.name} v${this._nodePackage.version}`;
         return generator;
+    }
+
+    getContentMarkdown(page: string): string
+    {
+        const filepath = `../content/pages/${page}/content.md`;
+        const content = this._vfs.readFile(filepath);
+        return content;
+    }
+
+    getContentToc(page: string): string
+    {
+        const markdown = this.getContentMarkdown(page);
+        const html = this._tocGenerator.process(markdown);
+        return html;
     }
 
     getContentHtml(page: string): string
@@ -104,6 +121,11 @@ export class PageGenerator
             // inject content date
             case "date":
                 value = metadata["date"] ?? "";
+                break;
+
+            // inject table of contents
+            case "toc":
+                value = this.getContentToc(page);
                 break;
 
             // inject page content
