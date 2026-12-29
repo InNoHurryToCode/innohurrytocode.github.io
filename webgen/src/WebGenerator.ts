@@ -48,6 +48,7 @@ export class WebGenerator
 
         for (const page of pages)
         {
+            console.log(`Generating page: ${page}`);
             this.generatePage(page);
         }
     }
