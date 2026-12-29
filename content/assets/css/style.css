@@ -917,6 +917,33 @@ details[open] summary { margin-bottom: 0.75rem; }
   font-size: 1.0625rem;
 }
 
+/* -- Jumbotron gradient overlay -- */
+.nh-jumbotron-gradient {
+  position: relative;
+  overflow: hidden;
+}
+
+.nh-jumbotron-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.15;
+  z-index: 0;
+}
+
+[data-theme="light"] .nh-jumbotron-gradient::before {
+  background: linear-gradient(135deg, #b5724a, #c9a070);
+}
+
+[data-theme="dark"] .nh-jumbotron-gradient::before {
+  background: linear-gradient(135deg, #1e2838, #2a2a30, #3a2d28);
+}
+
+.nh-jumbotron-gradient .container {
+  position: relative;
+  z-index: 1;
+}
+
 /* ================================================================== */
 /*  20. ALERTS                                                        */
 /* ================================================================== */
