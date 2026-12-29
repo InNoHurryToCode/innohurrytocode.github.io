@@ -1,0 +1,1081 @@
+/* nohurry.css
+ * A standalone, zero-dependency theme for innohurrytocode.github.io
+ * designers: innohurrytocode, Claude Opus 4.6, Gemma 4 31B IT QAT
+ * version: v1
+ * based on: boostrap v5.3.9
+ *
+ * Fonts — add to <head>:
+ *   <link rel="preconnect" href="https://fonts.googleapis.com">
+ *   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ *   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+ *
+ * Theming: set data-theme="dark" or data-theme="light" on <html>.
+ *          Falls back to prefers-color-scheme if unset.
+ */
+
+/* ================================================================== */
+/*  1. RESET                                                          */
+/* ================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+img, picture, video, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* ================================================================== */
+/*  2. THEME TOKENS                                                   */
+/* ================================================================== */
+
+[data-theme="dark"] {
+  --nh-bg:              #171a20;
+  --nh-bg-secondary:    #1e222a;
+  --nh-bg-tertiary:     #262b35;
+  --nh-text-primary:    #cdd1da;
+  --nh-text-secondary:  #9ea5b4;
+  --nh-text-tertiary:   #7d8492;
+  --nh-text-emphasis:   #dfe2e9;
+  --nh-accent:          #d99b5e;
+  --nh-accent-hover:    #e3ab70;
+  --nh-accent-subtle:   rgba(217, 155, 94, 0.12);
+  --nh-accent-on:       #171a20;
+  --nh-code-bg:         #12151b;
+  --nh-code-text:       #c0c5d0;
+  --nh-code-border:     rgba(140, 155, 185, 0.10);
+  --nh-border:          rgba(140, 155, 185, 0.10);
+  --nh-hover-bg:        #2e3340;
+  --nh-focus-ring:      rgba(217, 155, 94, 0.25);
+  --nh-mark-bg:         rgba(217, 155, 94, 0.22);
+  --nh-shadow:          rgba(0, 0, 0, 0.30);
+  --nh-valid:           #3fb950;
+  --nh-invalid:         #f85149;
+  accent-color: #d99b5e;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --nh-bg:              #f5f1eb;
+  --nh-bg-secondary:    #ede9e1;
+  --nh-bg-tertiary:     #e5e0d7;
+  --nh-text-primary:    #2d2b26;
+  --nh-text-secondary:  #544f48;
+  --nh-text-tertiary:   #726d64;
+  --nh-text-emphasis:   #1a1915;
+  --nh-accent:          #9a5f31;
+  --nh-accent-hover:    #875226;
+  --nh-accent-subtle:   rgba(154, 95, 49, 0.08);
+  --nh-accent-on:       #fff;
+  --nh-code-bg:         #ede9e1;
+  --nh-code-text:       #3d3a35;
+  --nh-code-border:     rgba(0, 0, 0, 0.07);
+  --nh-border:          rgba(0, 0, 0, 0.08);
+  --nh-hover-bg:        #ddd8cf;
+  --nh-focus-ring:      rgba(154, 95, 49, 0.25);
+  --nh-mark-bg:         rgba(250, 204, 21, 0.28);
+  --nh-shadow:          rgba(0, 0, 0, 0.10);
+  --nh-valid:           #1a7f37;
+  --nh-invalid:         #cf222e;
+  accent-color: #9a5f31;
+  color-scheme: light;
+}
+
+/* Auto theme — follows system when no data-theme is set */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --nh-bg:#171a20;--nh-bg-secondary:#1e222a;--nh-bg-tertiary:#262b35;
+    --nh-text-primary:#cdd1da;--nh-text-secondary:#9ea5b4;--nh-text-tertiary:#7d8492;
+    --nh-text-emphasis:#dfe2e9;--nh-accent:#d99b5e;--nh-accent-hover:#e3ab70;
+    --nh-accent-subtle:rgba(217,155,94,.12);--nh-accent-on:#171a20;
+    --nh-code-bg:#12151b;--nh-code-text:#c0c5d0;--nh-code-border:rgba(140,155,185,.10);
+    --nh-border:rgba(140,155,185,.10);--nh-hover-bg:#2e3340;
+    --nh-focus-ring:rgba(217,155,94,.25);--nh-mark-bg:rgba(217,155,94,.22);
+    --nh-shadow:rgba(0,0,0,.30);--nh-valid:#3fb950;--nh-invalid:#f85149;
+    accent-color:#d99b5e;color-scheme:dark;
+  }
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --nh-bg:#f5f1eb;--nh-bg-secondary:#ede9e1;--nh-bg-tertiary:#e5e0d7;
+    --nh-text-primary:#2d2b26;--nh-text-secondary:#544f48;--nh-text-tertiary:#726d64;
+    --nh-text-emphasis:#1a1915;--nh-accent:#9a5f31;--nh-accent-hover:#875226;
+    --nh-accent-subtle:rgba(154,95,49,.08);--nh-accent-on:#fff;
+    --nh-code-bg:#ede9e1;--nh-code-text:#3d3a35;--nh-code-border:rgba(0,0,0,.07);
+    --nh-border:rgba(0,0,0,.08);--nh-hover-bg:#ddd8cf;
+    --nh-focus-ring:rgba(154,95,49,.25);--nh-mark-bg:rgba(250,204,21,.28);
+    --nh-shadow:rgba(0,0,0,.10);--nh-valid:#1a7f37;--nh-invalid:#cf222e;
+    accent-color:#9a5f31;color-scheme:light;
+  }
+}
+
+/* ================================================================== */
+/*  3. LAYOUT                                                         */
+/* ================================================================== */
+
+body {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.78;
+  font-feature-settings: "pnum" on, "lnum" on, "liga" on;
+  background-color: var(--nh-bg);
+  color: var(--nh-text-primary);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.nh-content {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 5rem;
+}
+
+/* -- Row / Column grid -- */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -0.75rem;
+  margin-right: -0.75rem;
+}
+
+.row > * {
+  flex-shrink: 0;
+  width: 100%;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.col    { flex: 1 0 0%; }
+.col-1  { flex: 0 0 auto; width: 8.3333%; }
+.col-2  { flex: 0 0 auto; width: 16.6667%; }
+.col-3  { flex: 0 0 auto; width: 25%; }
+.col-4  { flex: 0 0 auto; width: 33.3333%; }
+.col-5  { flex: 0 0 auto; width: 41.6667%; }
+.col-6  { flex: 0 0 auto; width: 50%; }
+.col-7  { flex: 0 0 auto; width: 58.3333%; }
+.col-8  { flex: 0 0 auto; width: 66.6667%; }
+.col-9  { flex: 0 0 auto; width: 75%; }
+.col-10 { flex: 0 0 auto; width: 83.3333%; }
+.col-11 { flex: 0 0 auto; width: 91.6667%; }
+.col-12 { flex: 0 0 auto; width: 100%; }
+
+@media (min-width: 576px) {
+  .col-sm-1  { flex: 0 0 auto; width: 8.3333%; }
+  .col-sm-2  { flex: 0 0 auto; width: 16.6667%; }
+  .col-sm-3  { flex: 0 0 auto; width: 25%; }
+  .col-sm-4  { flex: 0 0 auto; width: 33.3333%; }
+  .col-sm-6  { flex: 0 0 auto; width: 50%; }
+  .col-sm-8  { flex: 0 0 auto; width: 66.6667%; }
+  .col-sm-12 { flex: 0 0 auto; width: 100%; }
+}
+
+@media (min-width: 768px) {
+  .col-md-1  { flex: 0 0 auto; width: 8.3333%; }
+  .col-md-2  { flex: 0 0 auto; width: 16.6667%; }
+  .col-md-3  { flex: 0 0 auto; width: 25%; }
+  .col-md-4  { flex: 0 0 auto; width: 33.3333%; }
+  .col-md-6  { flex: 0 0 auto; width: 50%; }
+  .col-md-8  { flex: 0 0 auto; width: 66.6667%; }
+  .col-md-12 { flex: 0 0 auto; width: 100%; }
+}
+
+@media (min-width: 992px) {
+  .col-lg-1  { flex: 0 0 auto; width: 8.3333%; }
+  .col-lg-2  { flex: 0 0 auto; width: 16.6667%; }
+  .col-lg-3  { flex: 0 0 auto; width: 25%; }
+  .col-lg-4  { flex: 0 0 auto; width: 33.3333%; }
+  .col-lg-6  { flex: 0 0 auto; width: 50%; }
+  .col-lg-8  { flex: 0 0 auto; width: 66.6667%; }
+  .col-lg-12 { flex: 0 0 auto; width: 100%; }
+}
+
+/* -- Responsive display helpers -- */
+.d-none     { display: none; }
+.d-block    { display: block; }
+.d-flex     { display: flex; }
+.d-grid     { display: grid; }
+
+@media (min-width: 768px) {
+  .d-md-none  { display: none; }
+  .d-md-block { display: block; }
+  .d-md-flex  { display: flex; }
+}
+
+/* -- Flex/gap utilities -- */
+.gap-1 { gap: 0.25rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 1rem; }
+.gap-4 { gap: 1.5rem; }
+
+.justify-content-between { justify-content: space-between; }
+.justify-content-center  { justify-content: center; }
+.align-items-center      { align-items: center; }
+.flex-wrap               { flex-wrap: wrap; }
+
+/* -- Spacing utilities -- */
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 1rem; }
+.mb-4 { margin-bottom: 1.5rem; }
+.mt-3 { margin-top: 1rem; }
+.mt-4 { margin-top: 1.5rem; }
+.me-2 { margin-right: 0.5rem; }
+.ms-auto { margin-left: auto; }
+
+.p-3 { padding: 1rem; }
+.p-4 { padding: 1.5rem; }
+
+.text-center { text-align: center; }
+
+/* -- Article layout (sidebar TOC + content) -- */
+.nh-article-layout {
+  display: flex;
+  gap: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem 5rem;
+}
+
+.nh-toc {
+  position: sticky;
+  top: 1.5rem;
+  align-self: flex-start;
+  width: 220px;
+  min-width: 220px;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  padding-right: 1.5rem;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.85rem;
+  border-right: 1px solid var(--nh-border);
+}
+
+.nh-toc-title {
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--nh-text-tertiary);
+  margin-bottom: 0.75rem;
+}
+
+.nh-toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nh-toc-list li {
+  margin-bottom: 0;
+}
+
+.nh-toc-list a {
+  display: block;
+  padding: 0.3rem 0 0.3rem 0.75rem;
+  color: var(--nh-text-secondary);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+  line-height: 1.4;
+}
+
+.nh-toc-list a:hover {
+  color: var(--nh-text-primary);
+}
+
+.nh-toc-list a.active {
+  color: var(--nh-accent);
+  border-left-color: var(--nh-accent);
+}
+
+/* Nested TOC items */
+.nh-toc-list .nh-toc-sub {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nh-toc-list .nh-toc-sub a {
+  padding-left: 1.5rem;
+  font-size: 0.8rem;
+}
+
+.nh-article-content {
+  flex: 1;
+  min-width: 0;
+  max-width: 720px;
+  padding-left: 2.5rem;
+}
+
+/* First heading in article aligns with TOC top */
+.nh-article-content > h1:first-child,
+.nh-article-content > h2:first-child,
+.nh-article-content > h3:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 767.98px) {
+  .nh-article-layout {
+    padding: 1.5rem 1rem 4rem;
+  }
+
+  .nh-toc {
+    display: none;
+  }
+
+  .nh-article-content {
+    padding-left: 0;
+  }
+}
+
+/* ================================================================== */
+/*  4. TYPOGRAPHY                                                     */
+/* ================================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--nh-text-primary);
+}
+
+h1 { font-size: 1.875rem; font-weight: 700; margin-top: 0; margin-bottom: 0.5rem; }
+h2 { font-size: 1.5rem; padding-bottom: 0.3em; border-bottom: 1px solid var(--nh-border); }
+h3 { font-size: 1.15rem; }
+
+/* Adjacent headings — tuck sub-headings closer to their parent */
+h2 + h3 { margin-top: 1rem; }
+h3 + h4 { margin-top: 0.75rem; }
+h4 + h5 { margin-top: 0.75rem; }
+h5 + h6 { margin-top: 0.75rem; }
+h4 { font-size: 1.05rem; }
+h5 { font-size: 0.95rem; }
+h6 { font-size: 0.875rem; color: var(--nh-text-secondary); }
+
+p { margin-bottom: 0.5rem; }
+
+strong, b { font-weight: 600; }
+small { font-size: 0.85em; }
+
+.nh-text-secondary { color: var(--nh-text-secondary); }
+.nh-text-tertiary  { color: var(--nh-text-tertiary); }
+.nh-text-accent    { color: var(--nh-accent); }
+
+/* ================================================================== */
+/*  5. LINKS                                                          */
+/* ================================================================== */
+
+a {
+  color: var(--nh-accent);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover, a:focus {
+  color: var(--nh-accent-hover);
+  text-decoration: underline;
+}
+
+/* ================================================================== */
+/*  6. LISTS                                                          */
+/* ================================================================== */
+
+ul, ol {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+li { margin-bottom: 0; }
+li > ul, li > ol { margin-top: 0.35rem; margin-bottom: 0; }
+
+/* Task lists (GFM checkboxes) */
+li:has(> input[type="checkbox"]) {
+  list-style: none;
+  margin-left: -1.1rem;
+}
+
+li > input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border: 1.5px solid var(--nh-text-tertiary);
+  border-radius: 3px;
+  background: var(--nh-bg);
+  vertical-align: -0.1em;
+  margin-right: 0.4rem;
+  cursor: default;
+  position: relative;
+}
+
+li > input[type="checkbox"]:disabled {
+  opacity: 1;
+}
+
+li > input[type="checkbox"]:checked {
+  background: var(--nh-accent);
+  border-color: var(--nh-accent);
+}
+
+li > input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 0.28em;
+  height: 0.55em;
+  border: solid var(--nh-accent-on);
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Definition lists */
+dt {
+  font-weight: 600;
+  color: var(--nh-text-primary);
+  margin-bottom: 0.25rem;
+}
+
+dd {
+  color: var(--nh-text-secondary);
+  margin-bottom: 1.25rem;
+  margin-left: 0;
+}
+
+/* ================================================================== */
+/*  7. BLOCKQUOTES                                                    */
+/* ================================================================== */
+
+blockquote {
+  border-left: 3px solid var(--nh-accent);
+  margin: 1.25rem 0;
+  padding: 0.6rem 0 0.6rem 1.25rem;
+  color: var(--nh-text-secondary);
+  background: var(--nh-accent-subtle);
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+}
+
+blockquote p:last-child { margin-bottom: 0; }
+
+/* Nested blockquotes — tighter indent so right side doesn't narrow too much */
+blockquote > blockquote {
+  padding-left: 0.75rem;
+  margin: 0.75rem 0 0;
+  border-radius: 0;
+}
+
+/* ================================================================== */
+/*  8. CODE                                                           */
+/* ================================================================== */
+
+code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.875em;
+  background: var(--nh-code-bg);
+  color: var(--nh-code-text);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--nh-code-border);
+}
+
+pre {
+  background: var(--nh-code-bg);
+  border: 1px solid var(--nh-code-border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+
+pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.84rem;
+}
+
+/* ================================================================== */
+/*  9. TABLES                                                         */
+/* ================================================================== */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.925rem;
+  margin-bottom: 1.25rem;
+}
+
+th {
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 600;
+  color: var(--nh-text-secondary);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+  padding: 0.75rem 0.5rem;
+  border-bottom: 2px solid var(--nh-border);
+}
+
+td {
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--nh-border);
+}
+
+tr:hover {
+  background: var(--nh-hover-bg);
+}
+
+/* ================================================================== */
+/*  10. HORIZONTAL RULE                                               */
+/* ================================================================== */
+
+hr {
+  border: none;
+  border-top: 1px solid var(--nh-border);
+  margin: 2rem 0;
+}
+
+/* ================================================================== */
+/*  11. IMAGES & FIGURES                                              */
+/* ================================================================== */
+
+img {
+  height: auto;
+  border-radius: 8px;
+  margin: 1.25rem 0;
+}
+
+figure {
+  margin: 1.5rem 0;
+}
+
+figcaption {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.85rem;
+  color: var(--nh-text-tertiary);
+  text-align: center;
+  margin-top: 0.25rem;
+}
+
+/* ================================================================== */
+/*  12. INLINE ELEMENTS                                               */
+/* ================================================================== */
+
+mark {
+  background: var(--nh-mark-bg);
+  color: var(--nh-text-primary);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+
+kbd {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.84em;
+  background: var(--nh-bg-tertiary);
+  color: var(--nh-text-primary);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--nh-border);
+}
+
+abbr[title] {
+  text-decoration-color: var(--nh-text-tertiary);
+  cursor: help;
+}
+
+sup, sub { font-size: 0.75em; }
+
+/* ================================================================== */
+/*  13. ADDRESS                                                       */
+/* ================================================================== */
+
+address {
+  font-family: "Inter", system-ui, sans-serif;
+  font-style: normal;
+  color: var(--nh-text-secondary);
+  font-size: 0.925rem;
+  margin-bottom: 1.25rem;
+}
+
+address strong {
+  color: var(--nh-text-primary);
+}
+
+/* ================================================================== */
+/*  14. DETAILS / SUMMARY                                             */
+/* ================================================================== */
+
+details {
+  margin-bottom: 1.25rem;
+}
+
+details summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--nh-text-primary);
+  padding: 0.4rem 0;
+}
+
+details summary:hover { color: var(--nh-accent); }
+details[open] summary { margin-bottom: 0.75rem; }
+
+/* ================================================================== */
+/*  15. POST METADATA                                                 */
+/* ================================================================== */
+
+.nh-post-meta {
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--nh-text-tertiary);
+  font-size: 0.85rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--nh-border);
+}
+
+/* ================================================================== */
+/*  16. NAVBAR                                                        */
+/* ================================================================== */
+
+.nh-navbar {
+  font-family: "Inter", system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--nh-border);
+}
+
+.nh-navbar-brand {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--nh-accent);
+  text-decoration: none;
+  margin-right: 2rem;
+}
+
+.nh-navbar-brand:hover {
+  color: var(--nh-accent-hover);
+  text-decoration: none;
+}
+
+.nh-navbar-nav {
+  display: flex;
+  list-style: none;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nh-navbar-nav a {
+  color: var(--nh-text-secondary);
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  font-size: 0.925rem;
+}
+
+.nh-navbar-nav a:hover {
+  color: var(--nh-text-primary);
+  background: var(--nh-accent-subtle);
+  text-decoration: none;
+}
+
+.nh-navbar-nav a.active {
+  color: var(--nh-text-primary);
+}
+
+.nh-navbar-nav a[disabled],
+.nh-navbar-nav a.disabled {
+  color: var(--nh-text-tertiary);
+  pointer-events: none;
+}
+
+/* ================================================================== */
+/*  17. BUTTONS                                                       */
+/* ================================================================== */
+
+.btn {
+  font-size: 0.925rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  line-height: 1.5;
+}
+
+.btn:hover { text-decoration: none; }
+
+.btn-primary {
+  background: var(--nh-accent);
+  border-color: var(--nh-accent);
+  color: var(--nh-accent-on);
+}
+
+.btn-primary:hover {
+  background: var(--nh-accent-hover);
+  border-color: var(--nh-accent-hover);
+  color: var(--nh-accent-on);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--nh-accent);
+  color: var(--nh-accent);
+}
+
+.btn-outline:hover {
+  background: var(--nh-accent);
+  border-color: var(--nh-accent);
+  color: var(--nh-accent-on);
+}
+
+.btn-secondary {
+  background: var(--nh-bg-tertiary);
+  border-color: var(--nh-border);
+  color: var(--nh-text-primary);
+}
+
+.btn-secondary:hover {
+  background: var(--nh-hover-bg);
+  border-color: var(--nh-border);
+  color: var(--nh-text-primary);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.25rem var(--nh-focus-ring);
+}
+
+.btn:disabled, .btn.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ================================================================== */
+/*  18. CARDS                                                         */
+/* ================================================================== */
+
+.card {
+  background: var(--nh-bg-secondary);
+  border: 1px solid var(--nh-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+.card-title {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.card-subtitle {
+  margin-top: -0.375rem;
+  margin-bottom: 0.75rem;
+  color: var(--nh-text-secondary);
+  font-size: 0.925rem;
+}
+
+.card-text {
+  color: var(--nh-text-secondary);
+  margin-bottom: 1rem;
+}
+
+.card-link {
+  color: var(--nh-accent);
+  text-decoration: none;
+  font-size: 0.925rem;
+}
+.card-link:hover {
+  color: var(--nh-accent-hover);
+  text-decoration: underline;
+}
+.card-link + .card-link {
+  margin-left: 1rem;
+}
+
+/* -- Horizontal card -- */
+.card-horizontal {
+  display: flex;
+  flex-direction: row;
+}
+
+.card-horizontal .card-img {
+  width: 200px;
+  min-height: 100%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border-radius: 12px 0 0 12px;
+}
+
+.card-horizontal .card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-horizontal .card-text:last-of-type {
+  margin-bottom: 0;
+}
+
+@media (max-width: 575.98px) {
+  .card-horizontal {
+    flex-direction: column;
+  }
+  .card-horizontal .card-img {
+    width: 100%;
+    height: 160px;
+    border-radius: 12px 12px 0 0;
+  }
+}
+
+/* ================================================================== */
+/*  19. JUMBOTRON                                                     */
+/* ================================================================== */
+
+.nh-jumbotron {
+  background: var(--nh-bg-secondary);
+  padding: 3rem 0;
+}
+
+.nh-jumbotron .container {
+  max-width: 720px;
+}
+
+.nh-jumbotron-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.nh-jumbotron-lead {
+  font-size: 1.125rem;
+  color: var(--nh-text-secondary);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.nh-jumbotron hr {
+  border-color: var(--nh-border);
+  margin: 1.5rem 0;
+}
+
+/* -- Full-width variant (edge to edge) -- */
+.nh-jumbotron-full {
+  background: var(--nh-bg-secondary);
+  border: 1px solid var(--nh-border);
+  border-radius: 12px;
+  padding: 3rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.nh-jumbotron-full .nh-jumbotron-title {
+  font-size: 2rem;
+}
+
+.nh-jumbotron-full .nh-jumbotron-lead {
+  font-size: 1.0625rem;
+}
+
+/* ================================================================== */
+/*  20. ALERTS                                                        */
+/* ================================================================== */
+
+.alert {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.925rem;
+  padding: 0.875rem 1.125rem;
+  border-radius: 8px;
+  border: 1px solid;
+  margin: 1.25rem 0;
+  color: var(--nh-text-primary);
+}
+
+/* Collapse <p> spacing inside alerts (marked-alert wraps content in <p> tags) */
+.alert p { margin-bottom: 0.5rem; }
+.alert p:last-child { margin-bottom: 0; }
+
+/* Alert title label (marked-alert outputs <p class="alert-title">) */
+.alert-title {
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem !important;
+}
+
+/* -- GFM callout variants -- */
+.alert-note {
+  background: rgba(88, 166, 255, 0.08);
+  border-color: rgba(88, 166, 255, 0.20);
+}
+.alert-note > .alert-title { color: #58a6ff; }
+
+.alert-tip {
+  background: rgba(63, 185, 80, 0.08);
+  border-color: rgba(63, 185, 80, 0.20);
+}
+.alert-tip > .alert-title { color: var(--nh-valid); }
+
+.alert-warning {
+  background: rgba(210, 153, 34, 0.08);
+  border-color: rgba(210, 153, 34, 0.20);
+}
+.alert-warning > .alert-title { color: #d29922; }
+
+.alert-caution {
+  background: rgba(248, 81, 73, 0.08);
+  border-color: rgba(248, 81, 73, 0.20);
+}
+.alert-caution > .alert-title { color: var(--nh-invalid); }
+
+.alert-important {
+  background: var(--nh-accent-subtle);
+  border-color: rgba(154, 95, 49, 0.20);
+}
+.alert-important > .alert-title { color: var(--nh-accent); }
+
+/* ================================================================== */
+/*  20. BADGES                                                        */
+/* ================================================================== */
+
+.badge {
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 0.75rem;
+  display: inline-block;
+  padding: 0.35em 0.75em;
+  border-radius: 2em;
+  border: 1px solid;
+  line-height: 1;
+  vertical-align: baseline;
+}
+
+.badge-primary   { color: var(--nh-accent);  background: var(--nh-accent-subtle);  border-color: rgba(217, 155, 94, 0.30); }
+.badge-secondary { color: #8b949e;           background: rgba(139, 148, 158, 0.12); border-color: rgba(139, 148, 158, 0.25); }
+.badge-success   { color: var(--nh-valid);   background: rgba(63, 185, 80, 0.12);  border-color: rgba(63, 185, 80, 0.25); }
+.badge-warning   { color: #d29922;           background: rgba(210, 153, 34, 0.12); border-color: rgba(210, 153, 34, 0.25); }
+.badge-danger    { color: var(--nh-invalid); background: rgba(248, 81, 73, 0.12);  border-color: rgba(248, 81, 73, 0.25); }
+.badge-info      { color: #58a6ff;           background: rgba(88, 166, 255, 0.12); border-color: rgba(88, 166, 255, 0.25); }
+
+/* ================================================================== */
+/*  21. FORMS (basic)                                                 */
+/* ================================================================== */
+
+.form-label {
+  display: block;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--nh-text-secondary);
+  margin-bottom: 0.375rem;
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  background: var(--nh-bg-secondary);
+  color: var(--nh-text-primary);
+  border: 1px solid var(--nh-border);
+  border-radius: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--nh-accent);
+  box-shadow: 0 0 0 0.25rem var(--nh-focus-ring);
+}
+
+.form-control::placeholder {
+  color: var(--nh-text-tertiary);
+}
+
+textarea.form-control {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+select.form-control {
+  appearance: auto;
+}
+
+.form-text {
+  font-size: 0.85rem;
+  color: var(--nh-text-tertiary);
+  margin-top: 0.25rem;
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ================================================================== */
+/*  22. SELECTION & SCROLLBAR                                         */
+/* ================================================================== */
+
+::selection {
+  background: var(--nh-accent);
+  color: var(--nh-accent-on);
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--nh-bg); }
+::-webkit-scrollbar-thumb { background: var(--nh-bg-tertiary); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--nh-hover-bg); }
+
+/* ================================================================== */
+/*  23. RESPONSIVE                                                    */
+/* ================================================================== */
+
+@media (max-width: 600px) {
+  body { font-size: 1rem; }
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.2rem; }
+  .nh-content { padding: 2rem 1rem 3rem; }
+  pre { padding: 0.75rem 1rem; font-size: 0.8rem; }
+}
