@@ -34,12 +34,21 @@ export class WebServer
     {
         const url = request.url ?? "";
         const file = this.getRelativePath(url);
-        const filepath = path.join(this._root, file);
+        let filepath = path.join(this._root, file);
 
         try
         {
+            // handle implicit html urls
+            let ext = path.extname(filepath);
+
+            if (ext === "")
+            {
+                filepath += ".html";
+                ext = ".html";
+            }
+
+            // send data
             const data = await fs.readFile(filepath);
-            const ext = path.extname(filepath);
             const type = MIME[ext] ?? "application/octet-stream";
             response.writeHead(200, { "Content-Type": type });
             response.end(data);
