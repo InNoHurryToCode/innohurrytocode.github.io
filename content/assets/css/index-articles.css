@@ -8,7 +8,7 @@
  */
 
 /* ================================================================== */
-/*  CARD IMAGE PLACEHOLDER                                            */
+/*  CARD IMAGE PLACEHOLDER (gradient fallback)                        */
 /* ================================================================== */
 
 .card-img-placeholder {
@@ -46,54 +46,53 @@
 }
 
 /* ================================================================== */
+/*  CARD IMAGE WRAPPER (cover image)                                  */
+/*  Same flex approach as the gradient placeholder — the wrapper is   */
+/*  a flex item that stretches to match the card body's height.       */
+/*  min-height: 0 prevents the image from expanding the card.         */
+/* ================================================================== */
+
+.card-img-wrapper {
+  width: 200px;
+  min-height: 0;
+  flex-shrink: 0;
+  order: 2;
+  overflow: hidden;
+  border-radius: 0 12px 12px 0;
+  position: relative;
+}
+
+.card-img-wrapper .card-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  margin: 0;
+  border-radius: 0;
+}
+
+@media (max-width: 575.98px) {
+  .card-img-wrapper {
+    width: 100%;
+    height: 160px;
+    border-radius: 0 0 12px 12px;
+  }
+}
+
+/* ================================================================== */
 /*  ARTICLE INDEX CARD OVERRIDES                                      */
 /* ================================================================== */
 
 .card-horizontal {
-  position: relative;
   margin-bottom: 1.25rem;
 }
 
 /* Text on the left, image/gradient on the right */
 .card-horizontal .card-body {
   order: 1;
-}
-
-/* Only constrain body width when there's a cover image wrapper */
-.card-horizontal:has(.card-img-wrapper) .card-body {
-  max-width: calc(100% - 200px);
-}
-
-/* Image wrapper — absolutely positioned so it never grows the card.
-   The div stretches reliably; the img fills it with object-fit. */
-.card-img-wrapper {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 200px;
-  overflow: hidden;
-  border-radius: 0 12px 12px 0;
-}
-
-.card-img-wrapper .card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-@media (max-width: 575.98px) {
-  .card-horizontal:has(.card-img-wrapper) .card-body {
-    max-width: 100%;
-  }
-
-  .card-img-wrapper {
-    position: static;
-    width: 100%;
-    height: 160px;
-    border-radius: 0 0 12px 12px;
-  }
 }
 
 .article-title-link {
