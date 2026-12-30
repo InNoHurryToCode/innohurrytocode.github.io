@@ -333,6 +333,12 @@ body {
   padding-left: 2.5rem;
 }
 
+/* Static TOC — used when list is too long for sticky */
+.nh-toc-static {
+  position: static;
+  max-height: none;
+}
+
 /* First heading in article aligns with TOC top */
 .nh-article-content > h1:first-child,
 .nh-article-content > h2:first-child,

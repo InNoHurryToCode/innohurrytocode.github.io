@@ -1,3 +1,4 @@
+import { ArticlesGenerator } from "./ArticlesGenerator.ts";
 import { MarkdownParser } from "./MarkdownParser.ts";
 import { NodePackage } from "./NodePackage.ts"
 import { TocGenerator } from "./TocGenerator.ts";
@@ -9,6 +10,8 @@ export class PageGenerator
     _parser: MarkdownParser;
     _nodePackage: NodePackage;
     _tocGenerator: TocGenerator;
+    _articlesGenerator: ArticlesGenerator;
+    _articlesResult: { cards: string; toc: string; count: number } | null;
 
     constructor(rootUrl: string)
     {
@@ -16,6 +19,8 @@ export class PageGenerator
         this._parser = new MarkdownParser(rootUrl);
         this._nodePackage = new NodePackage();
         this._tocGenerator = new TocGenerator();
+        this._articlesGenerator = new ArticlesGenerator();
+        this._articlesResult = null;
     };
 
     init(): void
@@ -74,6 +79,28 @@ export class PageGenerator
         return json;
     }
 
+    getArticlesResult(): { cards: string; toc: string; count: number }
+    {
+        if (this._articlesResult === null)
+        {
+            this._articlesResult = this._articlesGenerator.process();
+        }
+
+        return this._articlesResult;
+    }
+
+    getArticlesCards(): string
+    {
+        const result = this.getArticlesResult();
+        return result.cards;
+    }
+
+    getArticlesToc(): string
+    {
+        const result = this.getArticlesResult();
+        return result.toc;
+    }
+
     getGiscusComments(): string
     {
         const repo = "innohurrytocode/innohurrytocode.github.io";
@@ -95,6 +122,28 @@ export class PageGenerator
             + '  async>'
             + '</script>';
         return html;
+    }
+
+    getInjectToc(page: string, template: string): string
+    {
+        let value = "";
+
+        switch (template)
+        {
+            case "index-articles":
+                value = this.getArticlesToc();
+                break;
+
+            case "article":
+                value = this.getContentToc(page);
+                break;
+
+            default:
+                console.log(`Unsupported template for toc: ${template}`);
+                break;
+        }
+
+        return value;
     }
 
     getInjectContent(page: string, type: string, metadata: Record<string, string>): string
@@ -125,12 +174,18 @@ export class PageGenerator
 
             // inject table of contents
             case "toc":
-                value = this.getContentToc(page);
+                const template = metadata["template"] ?? "";
+                value = this.getInjectToc(page, template);
                 break;
 
             // inject page content
             case "content":
                 value = this.getContentHtml(page);
+                break;
+
+            // inject article index cards
+            case "articles":
+                value = this.getArticlesCards();
                 break;
 
             // inject giscus comments

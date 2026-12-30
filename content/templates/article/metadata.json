@@ -5,7 +5,7 @@
         "date": "__DATE__",
         "title": "__TITLE__",
         "content": "__CONTENT__",
-        "comments": "__COMMENTS__",
+        "comments": "<!-- COMMENTS -->",
         "toc": "__TOC__"
     }
 }

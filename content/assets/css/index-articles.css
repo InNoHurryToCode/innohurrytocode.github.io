@@ -1,0 +1,76 @@
+/* articles-index.css
+ * Styles for the articles index page — card placeholders, gradients, layout
+ * Part of nohurry.css ecosystem
+ *
+ * Gradient names (from the Gradient Campaign):
+ *   Light: "Campfire Ember" — glowing coals at the bottom of a dying fire
+ *   Dark:  "Coastal Dawn"   — first light hitting a steel-blue sea
+ */
+
+/* ================================================================== */
+/*  CARD IMAGE PLACEHOLDER                                            */
+/* ================================================================== */
+
+.card-img-placeholder {
+  width: 200px;
+  min-height: 160px;
+  flex-shrink: 0;
+  border-radius: 0 12px 12px 0;
+  order: 2;
+  position: relative;
+  overflow: hidden;
+  background: var(--nh-bg-secondary);
+}
+
+.card-img-placeholder::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+}
+
+[data-theme="light"] .card-img-placeholder::before {
+  background: linear-gradient(135deg, #b5724a, #c9a070);
+}
+
+[data-theme="dark"] .card-img-placeholder::before {
+  background: linear-gradient(135deg, #1e2838, #2a2a30, #3a2d28);
+}
+
+@media (max-width: 575.98px) {
+  .card-img-placeholder {
+    width: 100%;
+    min-height: 120px;
+    border-radius: 0 0 12px 12px;
+  }
+}
+
+/* ================================================================== */
+/*  ARTICLE INDEX CARD OVERRIDES                                      */
+/* ================================================================== */
+
+.card-horizontal {
+  margin-bottom: 1.25rem;
+}
+
+/* Text on the left, gradient on the right */
+.card-horizontal .card-body {
+  order: 1;
+}
+
+.article-title-link {
+  color: var(--nh-text-primary);
+  text-decoration: none;
+}
+
+.article-title-link:hover {
+  color: var(--nh-accent);
+  text-decoration: none;
+}
+
+.article-date {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: var(--nh-text-tertiary);
+  margin-bottom: 0.5rem;
+}
