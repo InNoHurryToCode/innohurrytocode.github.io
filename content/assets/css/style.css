@@ -847,9 +847,9 @@ details[open] summary { margin-bottom: 0.75rem; }
 
 .card-horizontal .card-img {
   width: 200px;
-  min-height: 100%;
   object-fit: cover;
   flex-shrink: 0;
+  align-self: stretch;
   border-radius: 12px 0 0 12px;
 }
 
@@ -975,20 +975,38 @@ details[open] summary { margin-bottom: 0.75rem; }
 
 [data-theme="light"] .nh-jumbotron-cover::before {
   background: linear-gradient(135deg,
-    rgba(181, 114, 74, 0.35),
-    rgba(201, 160, 112, 0.35));
+    rgba(181, 114, 74, 0.55),
+    rgba(201, 160, 112, 0.55));
 }
 
 [data-theme="dark"] .nh-jumbotron-cover::before {
   background: linear-gradient(135deg,
-    rgba(30, 40, 56, 0.35),
-    rgba(42, 42, 48, 0.35),
-    rgba(58, 45, 40, 0.35));
+    rgba(30, 40, 56, 0.55),
+    rgba(42, 42, 48, 0.55),
+    rgba(58, 45, 40, 0.55));
 }
 
 .nh-jumbotron-cover .container {
   position: relative;
   z-index: 2;
+}
+
+.nh-jumbotron-cover .nh-jumbotron-title {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.nh-jumbotron-cover .nh-text-secondary {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="light"] .nh-jumbotron-cover .nh-jumbotron-title,
+[data-theme="light"] .nh-jumbotron-cover .nh-text-secondary {
+  color: #f5f1eb;
+}
+
+[data-theme="dark"] .nh-jumbotron-cover .nh-jumbotron-title,
+[data-theme="dark"] .nh-jumbotron-cover .nh-text-secondary {
+  color: #cdd1da;
 }
 
 /* ================================================================== */

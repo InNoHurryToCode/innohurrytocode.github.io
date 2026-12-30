@@ -165,7 +165,7 @@ export class ArticlesGenerator
 
             if (article.coverIndex !== "")
             {
-                html += `  <img class="card-img" src="/${article.coverIndex}" alt="${article.title}">\n`;
+                html += `  <div class="card-img-wrapper"><img class="card-img" src="/${article.coverIndex}" alt="${article.title}"></div>\n`;
             }
             else
             {
