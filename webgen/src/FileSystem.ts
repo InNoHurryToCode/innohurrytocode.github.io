@@ -1,27 +1,16 @@
 import * as fs from "fs";
 import * as path from "path";
-import * as process from "process";
 
-export class VFS
+export class FileSystem
 {
-    _cwd: string;
-
     constructor()
     {
-        this._cwd = process.cwd();
-    };
-
-    combinePath(a: string, b: string): string
-    {
-        const combined = path.join(a, b);
-        return combined;
     }
 
-    exists(filepath: string): boolean
+    joinPath(a: string, b: string): string
     {
-        const target = this.combinePath(this._cwd, filepath);
-        const exists = fs.existsSync(target);
-        return exists;
+        const joined = path.join(a, b);
+        return joined;
     }
 
     getDirectory(filepath: string): string
@@ -30,14 +19,34 @@ export class VFS
         return directory;
     }
 
+    getExtension(filepath: string): string
+    {
+        const extension = path.extname(filepath);
+        return extension;
+    }
+
+    exists(filepath: string): boolean
+    {
+        const exists = fs.existsSync(filepath);
+        return exists;
+    }
+
     getDirectories(dirpath: string): string[]
     {
-        const callback = (file: string) => {
-            const filepath = `${dirpath}/${file}`;
-            return fs.statSync(filepath).isDirectory();
-        };
-        const directoryContents = fs.readdirSync(dirpath);
-        const directories = directoryContents.filter(callback);
+        const entries = fs.readdirSync(dirpath);
+        const directories: string[] = [];
+
+        for (const entry of entries)
+        {
+            const filepath = path.join(dirpath, entry);
+            const isDirectory = fs.statSync(filepath).isDirectory();
+
+            if (isDirectory)
+            {
+                directories.push(entry);
+            }
+        }
+
         return directories;
     }
 
@@ -50,7 +59,7 @@ export class VFS
             this.createDirectory(targetDir);
         }
 
-        fs.cpSync(source, destination, {recursive: true});
+        fs.cpSync(source, destination, { recursive: true });
     }
 
     createDirectory(filepath: string): void
@@ -60,14 +69,12 @@ export class VFS
 
     readFile(filepath: string): string
     {
-        const target = this.combinePath(this._cwd, filepath);
-        const file = fs.readFileSync(target, "utf-8");
-        return file;
+        const content = fs.readFileSync(filepath, "utf-8");
+        return content;
     }
 
     writeFile(filepath: string, text: string): void
     {
-        const target = this.combinePath(this._cwd, filepath);
         const targetDir = this.getDirectory(filepath);
 
         if (!this.exists(targetDir))
@@ -75,7 +82,7 @@ export class VFS
             this.createDirectory(targetDir);
         }
 
-        fs.writeFileSync(target, text, "utf-8");
+        fs.writeFileSync(filepath, text, "utf-8");
     }
 
     remove(filepath: string): void

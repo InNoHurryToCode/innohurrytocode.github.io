@@ -1,15 +1,15 @@
-import { VFS } from "./VFS.ts";
+import { FileSystem } from "./FileSystem.ts";
 
 export class NodePackage
 {
-    _vfs: VFS;
+    _fileSystem: FileSystem;
     author: string;
     name: string;
     version: string;
 
-    constructor()
+    constructor(fileSystem: FileSystem)
     {
-        this._vfs = new VFS();
+        this._fileSystem = fileSystem;
         this.author = "";
         this.name = "";
         this.version = "";
@@ -17,8 +17,7 @@ export class NodePackage
 
     init(): void
     {
-        const path = "package.json";
-        const text = this._vfs.readFile(path);
+        const text = this._fileSystem.readFile("package.json");
         const json = JSON.parse(text);
 
         this.author = json.author;
