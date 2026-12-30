@@ -59,8 +59,13 @@
 </div>
  
 <script type="module">
+import { GiscusTheme } from "./assets/js/GiscusTheme.js";
 import { TocScroller } from "./assets/js/TocScroller.js";
+
+const giscusTheme = new GiscusTheme("__ROOTURL__");
 const tocScroller = new TocScroller();
+
+giscusTheme.init();
 tocScroller.init();
 </script>
 

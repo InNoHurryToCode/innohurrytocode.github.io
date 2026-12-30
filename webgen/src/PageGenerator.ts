@@ -12,6 +12,7 @@ export class PageGenerator
     _tocGenerator: TocGenerator;
     _articlesGenerator: ArticlesGenerator;
     _articlesResult: { cards: string; toc: string; count: number } | null;
+    _rootUrl: string;
 
     constructor(rootUrl: string)
     {
@@ -21,6 +22,7 @@ export class PageGenerator
         this._tocGenerator = new TocGenerator();
         this._articlesGenerator = new ArticlesGenerator();
         this._articlesResult = null;
+        this._rootUrl = rootUrl;
     };
 
     init(): void
@@ -115,7 +117,7 @@ export class PageGenerator
             + '  data-reactions-enabled="0"'
             + '  data-emit-metadata="0"'
             + '  data-input-position="top"'
-            + '  data-theme="preferred_color_scheme"'
+            + `  data-theme="${this._rootUrl}assets/css/giscus-light.css"`
             + '  data-lang="en"'
             + '  data-loading="lazy"'
             + '  crossorigin="anonymous"'
@@ -152,6 +154,11 @@ export class PageGenerator
 
         switch (type)
         {
+            // inject root url
+            case "rooturl":
+                value = this._rootUrl;
+                break;
+
             // inject name of this generator
             case "generator":
                 value = this.getGenerator();
