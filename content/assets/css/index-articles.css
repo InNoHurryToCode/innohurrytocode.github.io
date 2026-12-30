@@ -38,11 +38,7 @@
 }
 
 @media (max-width: 575.98px) {
-  .card-img-placeholder {
-    width: 100%;
-    min-height: 120px;
-    border-radius: 0 0 12px 12px;
-  }
+  .card-img-placeholder { display: none; }
 }
 
 /* ================================================================== */
