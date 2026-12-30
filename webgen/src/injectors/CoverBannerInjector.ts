@@ -11,6 +11,7 @@ export class CoverBannerInjector implements IContentInjector
 
     inject(page: string, metadata: any): string
     {
-        return metadata["cover"]?.["banner"] ?? "";
+        const filepath = metadata["cover"]?.["banner"] ?? "";
+        return filepath;
     }
 }

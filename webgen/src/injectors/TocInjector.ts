@@ -33,6 +33,21 @@ export class TocInjector implements IContentInjector
         return html;
     }
 
+    injectIndex(): string
+    {
+        const articles = this._indexCardsGenerator.getArticles();
+        const html = this.buildArticleTocHtml(articles);
+        return html;
+    }
+
+    injectArticle(page: string): string
+    {
+        const filePath = this._fileSystem.joinPath(this._contentPath, "pages", page, "content.md");
+        const markdown = this._fileSystem.readFile(filePath);
+        const html = this._tocGenerator.process(markdown);
+        return html;
+    }
+
     inject(page: string, metadata: any): string
     {
         const template = metadata["template"] ?? "";
@@ -40,14 +55,11 @@ export class TocInjector implements IContentInjector
         switch (template)
         {
             case "index-articles":
-                const articles = this._indexCardsGenerator.getArticles();
-                return this.buildArticleTocHtml(articles);
+                return this.injectIndex();
 
             case "article":
             case "article-cover":
-                const filePath = this._fileSystem.joinPath(this._contentPath, "pages", page, "content.md");
-                const markdown = this._fileSystem.readFile(filePath);
-                return this._tocGenerator.process(markdown);
+                return this.injectArticle(page);
 
             default:
                 console.log(`Unsupported template for toc: ${template}`);
