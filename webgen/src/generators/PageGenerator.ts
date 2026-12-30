@@ -1,5 +1,5 @@
-import type { IContentInjector } from "./injectors/IContentInjector.ts";
-import { FileSystem } from "./FileSystem.ts";
+import type { IContentInjector } from "../injectors/IContentInjector.ts";
+import { FileSystem } from "../FileSystem.ts";
 
 export class PageGenerator
 {

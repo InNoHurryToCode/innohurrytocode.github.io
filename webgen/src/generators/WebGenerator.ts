@@ -1,4 +1,4 @@
-import { FileSystem } from "./FileSystem.ts";
+import { FileSystem } from "../FileSystem.ts";
 import { PageGenerator } from "./PageGenerator.ts";
 
 export class WebGenerator

@@ -1,4 +1,4 @@
-import { IndexCardsGenerator } from "../IndexCardsGenerator.ts";
+import { IndexCardsGenerator } from "../generators/IndexCardsGenerator.ts";
 import type { IContentInjector } from "./IContentInjector.ts";
 
 export class IndexCardsInjector implements IContentInjector

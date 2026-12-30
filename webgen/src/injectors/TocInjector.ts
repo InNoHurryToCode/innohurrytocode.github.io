@@ -1,7 +1,7 @@
 import type { Article } from "../Article.ts";
 import { FileSystem } from "../FileSystem.ts";
-import { IndexCardsGenerator } from "../IndexCardsGenerator.ts";
-import { TocGenerator } from "../TocGenerator.ts";
+import { IndexCardsGenerator } from "../generators/IndexCardsGenerator.ts";
+import { TocGenerator } from "../generators/TocGenerator.ts";
 import type { IContentInjector } from "./IContentInjector.ts";
 
 export class TocInjector implements IContentInjector

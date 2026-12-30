@@ -1,7 +1,7 @@
-import { Article } from "./Article.ts";
-import { FileSystem } from "./FileSystem.ts";
-import { MarkdownStripper } from "./MarkdownStripper.ts";
-import { Slugger } from "./Slugger.ts";
+import { Article } from "../Article.ts";
+import { FileSystem } from "../FileSystem.ts";
+import { MarkdownStripper } from "../MarkdownStripper.ts";
+import { Slugger } from "../Slugger.ts";
 
 // ================================================================
 // Types

@@ -1,4 +1,4 @@
-import { Slugger } from "./Slugger.ts";
+import { Slugger } from "../Slugger.ts";
 
 // ================================================================
 // Types
