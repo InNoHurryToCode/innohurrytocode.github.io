@@ -9,6 +9,7 @@ class Article
     author: string;
     snippet: string;
     slug: string;
+    coverIndex: string;
 
     constructor()
     {
@@ -18,6 +19,7 @@ class Article
         this.author = "";
         this.snippet = "";
         this.slug = "";
+        this.coverIndex = "";
     }
 }
 
@@ -160,7 +162,16 @@ export class ArticlesGenerator
             html += `    <p class="article-date">${article.date} · ${article.author}</p>\n`;
             html += `    <p class="card-text">${article.snippet}</p>\n`;
             html += `  </div>\n`;
-            html += `  <div class="card-img-placeholder"></div>\n`;
+
+            if (article.coverIndex !== "")
+            {
+                html += `  <img class="card-img" src="/${article.coverIndex}" alt="${article.title}">\n`;
+            }
+            else
+            {
+                html += `  <div class="card-img-placeholder"></div>\n`;
+            }
+
             html += `</div>\n\n`;
         }
 
@@ -203,6 +214,7 @@ export class ArticlesGenerator
             article.author = metadata.author ?? "";
             article.snippet = this.getSnippet(page);
             article.slug = this.slugify(article.title);
+            article.coverIndex = metadata.cover?.index ?? "";
 
             articles.push(article);
         }

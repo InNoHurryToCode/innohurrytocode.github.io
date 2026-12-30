@@ -195,6 +195,11 @@ export class PageGenerator
                 value = this.getArticlesCards();
                 break;
 
+            // inject cover banner path
+            case "cover-banner":
+                value = metadata["cover"]?.["banner"] ?? "";
+                break;
+
             // inject giscus comments
             case "comments":
                 value = this.getGiscusComments();

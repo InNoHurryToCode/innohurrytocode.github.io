@@ -34,6 +34,27 @@ export class WebGenerator
         this._vfs.copy(source, destination);
     }
 
+    copyPageAssets(): void
+    {
+        const pagesDirectory = "../content/pages/";
+        const pages = this._vfs.getDirectories(pagesDirectory);
+
+        for (const page of pages)
+        {
+            const assetsSource = `${pagesDirectory}${page}/assets`;
+            const assetsExist = this._vfs.exists(assetsSource);
+
+            if (!assetsExist)
+            {
+                continue;
+            }
+
+            const assetsDestination = this._vfs.combinePath(this._outDirectory, `assets/pages/${page}/`);
+            console.log(`Copying page assets: ${page}`);
+            this._vfs.copy(assetsSource, assetsDestination);
+        }
+    }
+
     generatePage(page: string): void
     {
         const html = this._pageGenerator.generateHtml(page);

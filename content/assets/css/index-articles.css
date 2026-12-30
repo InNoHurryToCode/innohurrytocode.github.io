@@ -49,9 +49,20 @@
   margin-bottom: 1.25rem;
 }
 
-/* Text on the left, gradient on the right */
+/* Text on the left, image/gradient on the right */
 .card-horizontal .card-body {
   order: 1;
+}
+
+.card-horizontal .card-img {
+  order: 2;
+  border-radius: 0 12px 12px 0;
+}
+
+@media (max-width: 575.98px) {
+  .card-horizontal .card-img {
+    border-radius: 0 0 12px 12px;
+  }
 }
 
 .article-title-link {

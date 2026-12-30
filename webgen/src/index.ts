@@ -7,4 +7,5 @@ const webGenerator = new WebGenerator(rootUrl, outdir);
 webGenerator.init();
 webGenerator.removeOldOut();
 webGenerator.copyAllAssets();
+webGenerator.copyPageAssets();
 webGenerator.generateAllPages();
