@@ -1,14 +1,16 @@
-import type { IContentInjector } from "./ContentInjectors.ts";
+import type { IContentInjector } from "./injectors/IContentInjector.ts";
 import { FileSystem } from "./FileSystem.ts";
 
 export class PageGenerator
 {
     _fileSystem: FileSystem;
     _injectors: Map<string, IContentInjector>;
+    _contentPath: string;
 
-    constructor(fileSystem: FileSystem, injectors: IContentInjector[])
+    constructor(fileSystem: FileSystem, injectors: IContentInjector[], contentPath: string)
     {
         this._fileSystem = fileSystem;
+        this._contentPath = contentPath;
         this._injectors = new Map();
 
         for (const injector of injectors)
@@ -19,16 +21,16 @@ export class PageGenerator
 
     getTemplateHtml(templateName: string): string
     {
-        const filepath = `../content/templates/${templateName}/template.html`;
-        const content = this._fileSystem.readFile(filepath);
+        const filePath = this._fileSystem.joinPath(this._contentPath, "templates", templateName, "template.html");
+        const content = this._fileSystem.readFile(filePath);
         return content;
     }
 
     // returns parsed JSON — type is any because template metadata varies
     getTemplateMetadata(templateName: string): any
     {
-        const filepath = `../content/templates/${templateName}/metadata.json`;
-        const content = this._fileSystem.readFile(filepath);
+        const filePath = this._fileSystem.joinPath(this._contentPath, "templates", templateName, "metadata.json");
+        const content = this._fileSystem.readFile(filePath);
         const json = JSON.parse(content);
         return json;
     }
@@ -36,8 +38,8 @@ export class PageGenerator
     // returns parsed JSON — type is any because page metadata varies
     getContentMetadata(page: string): any
     {
-        const filepath = `../content/pages/${page}/metadata.json`;
-        const content = this._fileSystem.readFile(filepath);
+        const filePath = this._fileSystem.joinPath(this._contentPath, "pages", page, "metadata.json");
+        const content = this._fileSystem.readFile(filePath);
         const json = JSON.parse(content);
         return json;
     }

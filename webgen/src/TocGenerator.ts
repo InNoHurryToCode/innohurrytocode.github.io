@@ -1,4 +1,8 @@
-import GithubSlugger from "github-slugger";
+import { Slugger } from "./Slugger.ts";
+
+// ================================================================
+// Types
+// ================================================================
 
 interface Heading
 {
@@ -7,20 +11,17 @@ interface Heading
     depth: number;
 }
 
+// ================================================================
+// TocGenerator
+// ================================================================
+
 export class TocGenerator
 {
-    _slugger: GithubSlugger;
+    _slugger: Slugger;
 
-    constructor()
+    constructor(slugger: Slugger)
     {
-        this._slugger = new GithubSlugger();
-    }
-
-    slugify(text: string): string
-    {
-        const lowercase = text.toLowerCase();
-        const slugged = this._slugger.slug(lowercase);
-        return slugged;
+        this._slugger = slugger;
     }
 
     buildHtml(headings: Heading[]): string
@@ -38,29 +39,29 @@ export class TocGenerator
         }
 
         let html = "";
-        let prevDepth = root.depth;
+        let previousDepth = root.depth;
 
         for (const heading of headings)
         {
-            while (prevDepth < heading.depth)
+            while (previousDepth < heading.depth)
             {
                 html += `<ul class="nh-toc-sub">\n`;
-                ++prevDepth;
+                ++previousDepth;
             }
 
-            while (prevDepth > heading.depth)
+            while (previousDepth > heading.depth)
             {
                 html += `</ul>\n`;
-                --prevDepth;
+                --previousDepth;
             }
 
             html += `<li><a href="#${heading.id}">${heading.text}</a></li>\n`;
         }
 
-        while (prevDepth > root.depth)
+        while (previousDepth > root.depth)
         {
             html += `</ul>\n`;
-            --prevDepth;
+            --previousDepth;
         }
 
         return html;
@@ -68,6 +69,9 @@ export class TocGenerator
 
     process(markdown: string): string
     {
+        // reset slugger for consistent ids per page
+        this._slugger.reset();
+
         const lines = markdown.split("\n");
         const headings: Heading[] = [];
 
@@ -97,7 +101,7 @@ export class TocGenerator
 
             // get toc item values
             const text = trimmed.slice(depth).trim();
-            const id = this.slugify(text);
+            const id = this._slugger.slugify(text);
 
             // add to toc list
             headings.push({ text, id, depth });

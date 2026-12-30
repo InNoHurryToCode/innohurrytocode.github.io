@@ -1,26 +1,27 @@
 import { FileSystem } from "./FileSystem.ts";
 import { MarkdownParser } from "./MarkdownParser.ts";
+import { MarkdownStripper } from "./MarkdownStripper.ts";
+import { Slugger } from "./Slugger.ts";
 import { TocGenerator } from "./TocGenerator.ts";
-import { ArticlesGenerator } from "./ArticlesGenerator.ts";
+import { IndexCardsGenerator } from "./IndexCardsGenerator.ts";
 import { NodePackage } from "./NodePackage.ts";
 import { PageGenerator } from "./PageGenerator.ts";
 import { WebGenerator } from "./WebGenerator.ts";
-import {
-    RootUrlInjector,
-    GeneratorInjector,
-    MetadataFieldInjector,
-    CoverBannerInjector,
-    TocInjector,
-    ContentInjector,
-    ArticlesInjector,
-    CommentsInjector
-} from "./ContentInjectors.ts";
+import { RootUrlInjector } from "./injectors/RootUrlInjector.ts";
+import { GeneratorInjector } from "./injectors/GeneratorInjector.ts";
+import { MetadataFieldInjector } from "./injectors/MetadataFieldInjector.ts";
+import { CoverBannerInjector } from "./injectors/CoverBannerInjector.ts";
+import { TocInjector } from "./injectors/TocInjector.ts";
+import { ContentInjector } from "./injectors/ContentInjector.ts";
+import { IndexCardsInjector } from "./injectors/IndexCardsInjector.ts";
+import { CommentsInjector } from "./injectors/CommentsInjector.ts";
 
 // ================================================================
 // Configuration
 // ================================================================
 
 const rootUrl = "https://innohurrytocode.github.io/";
+const contentPath = "../content";
 const outDirectory = "../dist/";
 
 // ================================================================
@@ -29,8 +30,10 @@ const outDirectory = "../dist/";
 
 const fileSystem = new FileSystem();
 const markdownParser = new MarkdownParser(rootUrl);
-const tocGenerator = new TocGenerator();
-const articlesGenerator = new ArticlesGenerator(fileSystem);
+const markdownStripper = new MarkdownStripper();
+const slugger = new Slugger();
+const tocGenerator = new TocGenerator(slugger);
+const indexCardsGenerator = new IndexCardsGenerator(fileSystem, slugger, markdownStripper, contentPath);
 const nodePackage = new NodePackage(fileSystem);
 
 // ================================================================
@@ -45,9 +48,9 @@ const injectors = [
     new MetadataFieldInjector("author", "author"),
     new MetadataFieldInjector("description", "description"),
     new CoverBannerInjector(),
-    new TocInjector(fileSystem, tocGenerator, articlesGenerator),
-    new ContentInjector(fileSystem, markdownParser),
-    new ArticlesInjector(articlesGenerator),
+    new TocInjector(fileSystem, tocGenerator, indexCardsGenerator, contentPath),
+    new ContentInjector(fileSystem, markdownParser, contentPath),
+    new IndexCardsInjector(indexCardsGenerator),
     new CommentsInjector(rootUrl)
 ];
 
@@ -55,8 +58,8 @@ const injectors = [
 // Build and run
 // ================================================================
 
-const pageGenerator = new PageGenerator(fileSystem, injectors);
-const webGenerator = new WebGenerator(fileSystem, pageGenerator, outDirectory);
+const pageGenerator = new PageGenerator(fileSystem, injectors, contentPath);
+const webGenerator = new WebGenerator(fileSystem, pageGenerator, contentPath, outDirectory);
 
 webGenerator.removeOldOut();
 webGenerator.copyAllAssets();

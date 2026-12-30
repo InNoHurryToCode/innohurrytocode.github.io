@@ -1,57 +1,17 @@
-import GithubSlugger from "github-slugger";
+import { Article } from "./Article.ts";
 import { FileSystem } from "./FileSystem.ts";
+import { MarkdownStripper } from "./MarkdownStripper.ts";
+import { Slugger } from "./Slugger.ts";
 
 // ================================================================
 // Types
 // ================================================================
 
-class Article
-{
-    page: string;
-    title: string;
-    date: string;
-    author: string;
-    snippet: string;
-    slug: string;
-    coverIndex: string;
-
-    constructor()
-    {
-        this.page = "";
-        this.title = "";
-        this.date = "";
-        this.author = "";
-        this.snippet = "";
-        this.slug = "";
-        this.coverIndex = "";
-    }
-}
-
-export interface ArticlesResult
+export interface IndexCardsResult
 {
     cards: string;
-    toc: string;
     count: number;
 }
-
-// ================================================================
-// Markdown stripping patterns
-// ================================================================
-
-// matches **bold text** and captures the inner text
-const BOLD_PATTERN = /\*\*(.+?)\*\*/g;
-
-// matches *italic text* and captures the inner text
-const ITALIC_PATTERN = /\*(.+?)\*/g;
-
-// matches `inline code` and captures the inner text
-const CODE_PATTERN = /`(.+?)`/g;
-
-// matches [link text](url) and captures the link text
-const LINK_PATTERN = /\[(.+?)\]\(.+?\)/g;
-
-// matches blockquote prefix (> with optional whitespace)
-const BLOCKQUOTE_PATTERN = /^>\s*/;
 
 // ================================================================
 // Helper functions
@@ -74,65 +34,25 @@ function compareByDate(a: Article, b: Article): number
     return a.page.localeCompare(b.page);
 }
 
-function isGfmAlertMarker(line: string): boolean
-{
-    if (!line.startsWith(">"))
-    {
-        return false;
-    }
-
-    return line.includes("[!");
-}
-
-function stripMarkdown(text: string): string
-{
-    let clean = text;
-    clean = clean.replace(BOLD_PATTERN, "$1");
-    clean = clean.replace(ITALIC_PATTERN, "$1");
-    clean = clean.replace(CODE_PATTERN, "$1");
-    clean = clean.replace(LINK_PATTERN, "$1");
-    clean = clean.replace(BLOCKQUOTE_PATTERN, "");
-    return clean;
-}
-
-function truncateAtWord(text: string, maxLength: number): string
-{
-    if (text.length <= maxLength)
-    {
-        return text;
-    }
-
-    const truncated = text.substring(0, maxLength);
-    const lastSpace = truncated.lastIndexOf(" ");
-
-    if (lastSpace > 0)
-    {
-        return truncated.substring(0, lastSpace) + "...";
-    }
-
-    return truncated + "...";
-}
-
 // ================================================================
-// ArticlesGenerator
+// IndexCardsGenerator
 // ================================================================
 
-export class ArticlesGenerator
+export class IndexCardsGenerator
 {
     _fileSystem: FileSystem;
-    _slugger: GithubSlugger;
+    _slugger: Slugger;
+    _markdownStripper: MarkdownStripper;
+    _contentPath: string;
+    _cachedArticles: Article[] | null;
 
-    constructor(fileSystem: FileSystem)
+    constructor(fileSystem: FileSystem, slugger: Slugger, markdownStripper: MarkdownStripper, contentPath: string)
     {
         this._fileSystem = fileSystem;
-        this._slugger = new GithubSlugger();
-    }
-
-    slugify(text: string): string
-    {
-        const lowercase = text.toLowerCase();
-        const slugged = this._slugger.slug(lowercase);
-        return slugged;
+        this._slugger = slugger;
+        this._markdownStripper = markdownStripper;
+        this._contentPath = contentPath;
+        this._cachedArticles = null;
     }
 
     isArticleTemplate(template: string): boolean
@@ -142,13 +62,13 @@ export class ArticlesGenerator
 
     getArticlePages(): string[]
     {
-        const pagesDirectory = "../content/pages/";
+        const pagesDirectory = this._fileSystem.joinPath(this._contentPath, "pages");
         const allPages = this._fileSystem.getDirectories(pagesDirectory);
         const articlePages: string[] = [];
 
         for (const page of allPages)
         {
-            const metadataPath = `../content/pages/${page}/metadata.json`;
+            const metadataPath = this._fileSystem.joinPath(pagesDirectory, page, "metadata.json");
             const content = this._fileSystem.readFile(metadataPath);
             const metadata = JSON.parse(content);
 
@@ -163,8 +83,8 @@ export class ArticlesGenerator
 
     getSnippet(page: string): string
     {
-        const filepath = `../content/pages/${page}/content.md`;
-        const markdown = this._fileSystem.readFile(filepath);
+        const filePath = this._fileSystem.joinPath(this._contentPath, "pages", page, "content.md");
+        const markdown = this._fileSystem.readFile(filePath);
         const lines = markdown.split("\n");
 
         let text = "";
@@ -186,13 +106,13 @@ export class ArticlesGenerator
             }
 
             // skip GFM alert markers
-            if (isGfmAlertMarker(trimmed))
+            if (this._markdownStripper.isGfmAlertMarker(trimmed))
             {
                 continue;
             }
 
             // strip markdown and accumulate
-            const clean = stripMarkdown(trimmed);
+            const clean = this._markdownStripper.stripMarkdown(trimmed);
             text += clean + " ";
 
             if (text.length >= 140)
@@ -202,7 +122,7 @@ export class ArticlesGenerator
         }
 
         text = text.trim();
-        text = truncateAtWord(text, 140);
+        text = this._markdownStripper.truncateAtWord(text, 140);
 
         return text;
     }
@@ -244,21 +164,9 @@ export class ArticlesGenerator
         return html;
     }
 
-    buildTocHtml(articles: Article[]): string
-    {
-        let html = "";
-
-        for (const article of articles)
-        {
-            html += `<li><a href="#${article.slug}">${article.title}</a></li>\n`;
-        }
-
-        return html;
-    }
-
     loadArticle(page: string): Article
     {
-        const metadataPath = `../content/pages/${page}/metadata.json`;
+        const metadataPath = this._fileSystem.joinPath(this._contentPath, "pages", page, "metadata.json");
         const content = this._fileSystem.readFile(metadataPath);
         const metadata = JSON.parse(content);
         const article = new Article();
@@ -268,14 +176,19 @@ export class ArticlesGenerator
         article.date = metadata.date ?? "";
         article.author = metadata.author ?? "";
         article.snippet = this.getSnippet(page);
-        article.slug = this.slugify(article.title);
+        article.slug = this._slugger.slugify(article.title);
         article.coverIndex = metadata.cover?.index ?? "";
 
         return article;
     }
 
-    process(): ArticlesResult
+    getArticles(): Article[]
     {
+        if (this._cachedArticles !== null)
+        {
+            return this._cachedArticles;
+        }
+
         // reset slugger for consistent ids
         this._slugger.reset();
 
@@ -294,10 +207,15 @@ export class ArticlesGenerator
         // sort newest first
         articles.sort(compareByDate);
 
-        // build html
-        const cards = this.buildCardsHtml(articles);
-        const toc = this.buildTocHtml(articles);
+        this._cachedArticles = articles;
+        return articles;
+    }
 
-        return { cards, toc, count: articles.length };
+    process(): IndexCardsResult
+    {
+        const articles = this.getArticles();
+        const cards = this.buildCardsHtml(articles);
+
+        return { cards, count: articles.length };
     }
 }

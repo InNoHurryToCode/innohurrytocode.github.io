@@ -75,7 +75,7 @@ export class MarkdownParser
          * """
          */
         this._marked.use(markedFootnote());
-    };
+    }
 
     parse(markdown: string): string
     {

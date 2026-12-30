@@ -7,39 +7,39 @@ export class FileSystem
     {
     }
 
-    joinPath(a: string, b: string): string
+    joinPath(...parts: string[]): string
     {
-        const joined = path.join(a, b);
+        const joined = path.join(...parts);
         return joined;
     }
 
-    getDirectory(filepath: string): string
+    getDirectory(filePath: string): string
     {
-        const directory = path.dirname(filepath);
+        const directory = path.dirname(filePath);
         return directory;
     }
 
-    getExtension(filepath: string): string
+    getExtension(filePath: string): string
     {
-        const extension = path.extname(filepath);
+        const extension = path.extname(filePath);
         return extension;
     }
 
-    exists(filepath: string): boolean
+    exists(filePath: string): boolean
     {
-        const exists = fs.existsSync(filepath);
-        return exists;
+        const result = fs.existsSync(filePath);
+        return result;
     }
 
-    getDirectories(dirpath: string): string[]
+    getDirectories(directoryPath: string): string[]
     {
-        const entries = fs.readdirSync(dirpath);
+        const entries = fs.readdirSync(directoryPath);
         const directories: string[] = [];
 
         for (const entry of entries)
         {
-            const filepath = path.join(dirpath, entry);
-            const isDirectory = fs.statSync(filepath).isDirectory();
+            const entryPath = path.join(directoryPath, entry);
+            const isDirectory = fs.statSync(entryPath).isDirectory();
 
             if (isDirectory)
             {
@@ -50,43 +50,62 @@ export class FileSystem
         return directories;
     }
 
+    getFiles(directoryPath: string): string[]
+    {
+        const entries = fs.readdirSync(directoryPath);
+        const files: string[] = [];
+
+        for (const entry of entries)
+        {
+            const entryPath = path.join(directoryPath, entry);
+            const isFile = fs.statSync(entryPath).isFile();
+
+            if (isFile)
+            {
+                files.push(entry);
+            }
+        }
+
+        return files;
+    }
+
     copy(source: string, destination: string): void
     {
-        const targetDir = this.getDirectory(destination);
+        const targetDirectory = this.getDirectory(destination);
 
-        if (!this.exists(targetDir))
+        if (!this.exists(targetDirectory))
         {
-            this.createDirectory(targetDir);
+            this.createDirectory(targetDirectory);
         }
 
         fs.cpSync(source, destination, { recursive: true });
     }
 
-    createDirectory(filepath: string): void
+    createDirectory(directoryPath: string): void
     {
-        fs.mkdirSync(filepath);
+        fs.mkdirSync(directoryPath);
     }
 
-    readFile(filepath: string): string
+    readFile(filePath: string): string
     {
-        const content = fs.readFileSync(filepath, "utf-8");
+        const content = fs.readFileSync(filePath, "utf-8");
         return content;
     }
 
-    writeFile(filepath: string, text: string): void
+    writeFile(filePath: string, text: string): void
     {
-        const targetDir = this.getDirectory(filepath);
+        const targetDirectory = this.getDirectory(filePath);
 
-        if (!this.exists(targetDir))
+        if (!this.exists(targetDirectory))
         {
-            this.createDirectory(targetDir);
+            this.createDirectory(targetDirectory);
         }
 
-        fs.writeFileSync(filepath, text, "utf-8");
+        fs.writeFileSync(filePath, text, "utf-8");
     }
 
-    remove(filepath: string): void
+    remove(targetPath: string): void
     {
-        fs.rmSync(filepath, { recursive: true, force: true });
+        fs.rmSync(targetPath, { recursive: true, force: true });
     }
 }

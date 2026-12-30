@@ -5,12 +5,14 @@ export class WebGenerator
 {
     _fileSystem: FileSystem;
     _pageGenerator: PageGenerator;
+    _contentPath: string;
     _outDirectory: string;
 
-    constructor(fileSystem: FileSystem, pageGenerator: PageGenerator, outDirectory: string)
+    constructor(fileSystem: FileSystem, pageGenerator: PageGenerator, contentPath: string, outDirectory: string)
     {
         this._fileSystem = fileSystem;
         this._pageGenerator = pageGenerator;
+        this._contentPath = contentPath;
         this._outDirectory = outDirectory;
     }
 
@@ -24,14 +26,14 @@ export class WebGenerator
 
     copyAllAssets(): void
     {
-        const source = "../content/assets";
-        const destination = this._fileSystem.joinPath(this._outDirectory, "assets/");
+        const source = this._fileSystem.joinPath(this._contentPath, "assets");
+        const destination = this._fileSystem.joinPath(this._outDirectory, "assets");
         this._fileSystem.copy(source, destination);
     }
 
     copyPageAssets(): void
     {
-        const pagesDirectory = "../content/pages/";
+        const pagesDirectory = this._fileSystem.joinPath(this._contentPath, "pages");
         const pages = this._fileSystem.getDirectories(pagesDirectory);
 
         for (const page of pages)
@@ -43,7 +45,7 @@ export class WebGenerator
                 continue;
             }
 
-            const assetsDestination = this._fileSystem.joinPath(this._outDirectory, "assets/pages", page, "/");
+            const assetsDestination = this._fileSystem.joinPath(this._outDirectory, "assets", "pages", page);
             console.log(`Copying page assets: ${page}`);
             this._fileSystem.copy(assetsSource, assetsDestination);
         }
@@ -52,14 +54,14 @@ export class WebGenerator
     generatePage(page: string): void
     {
         const html = this._pageGenerator.generateHtml(page);
-        const filename = `${page}.html`;
-        const filepath = this._fileSystem.joinPath(this._outDirectory, filename);
-        this._fileSystem.writeFile(filepath, html);
+        const fileName = `${page}.html`;
+        const filePath = this._fileSystem.joinPath(this._outDirectory, fileName);
+        this._fileSystem.writeFile(filePath, html);
     }
 
     generateAllPages(): void
     {
-        const pagesDirectory = "../content/pages/";
+        const pagesDirectory = this._fileSystem.joinPath(this._contentPath, "pages");
         const pages = this._fileSystem.getDirectories(pagesDirectory);
 
         for (const page of pages)
