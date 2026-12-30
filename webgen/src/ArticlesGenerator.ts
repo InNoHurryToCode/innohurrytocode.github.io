@@ -53,7 +53,7 @@ export class ArticlesGenerator
             const content = this._vfs.readFile(metadataPath);
             const metadata = JSON.parse(content);
 
-            if (metadata.template === "article")
+            if (metadata.template === "article" || metadata.template === "article-cover")
             {
                 articlePages.push(page);
             }

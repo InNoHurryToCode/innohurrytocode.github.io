@@ -137,6 +137,7 @@ export class PageGenerator
                 break;
 
             case "article":
+            case "article-cover":
                 value = this.getContentToc(page);
                 break;
 
