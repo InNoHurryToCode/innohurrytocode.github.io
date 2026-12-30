@@ -120,8 +120,20 @@ main {
   /*  Scale colors                                                */
   /* ============================================================ */
 
+  --color-scale-gray-0: #f5f1eb;
   --color-scale-gray-1: #e5e0d7;
+  --color-scale-gray-2: #ddd8cf;
+  --color-scale-gray-3: #d4cec4;
+  --color-scale-blue-0: rgba(154, 95, 49, 0.04);
   --color-scale-blue-1: rgba(154, 95, 49, 0.12);
+  --color-scale-blue-2: rgba(154, 95, 49, 0.20);
+
+  /* ============================================================ */
+  /*  Missing button variables                                    */
+  /* ============================================================ */
+
+  --color-btn-primary-hover-border: #76471f;
+  --color-btn-primary-inactivetext: rgba(255, 255, 255, 0.5);
 
   /* ============================================================ */
   /*  Shadow                                                      */
@@ -169,6 +181,11 @@ main {
 /*  Component overrides                                               */
 /* ================================================================== */
 
+/* Transparent main container — let page bg show through */
+main .gsc-main {
+  background: transparent;
+}
+
 /* Comment cards — match nohurry.css card styling */
 main .gsc-comment {
   border-radius: 12px;
@@ -179,9 +196,35 @@ main .gsc-comment-box {
   border-radius: 12px;
 }
 
-/* Markdown body in comments — use Source Serif 4 for reading */
+/* Textarea inside comment box */
+main .gsc-comment-box-textarea {
+  border-radius: 8px;
+}
+
+/* Reply box */
+main .gsc-reply-box {
+  border-radius: 8px;
+}
+
+/* Tab bar background */
+main .gsc-comment-box-tabs {
+  background: var(--color-canvas-subtle);
+}
+
+/* Reaction buttons — pill shape */
+main .gsc-reactions-button {
+  border-radius: 2em;
+}
+
+/* Primary button (Sign in with GitHub) */
+main .btn-primary {
+  border-radius: 8px;
+}
+
+/* Markdown body in comments — Source Serif 4, match nohurry line-height */
 main .gsc-comment-content {
   font-family: "Source Serif 4", Georgia, serif;
+  line-height: 1.78;
 }
 
 /* Code in comments — use JetBrains Mono */

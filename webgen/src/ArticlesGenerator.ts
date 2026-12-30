@@ -84,6 +84,12 @@ export class ArticlesGenerator
                 continue;
             }
 
+            // skip GFM alert markers
+            if (trimmed.match(/^>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/))
+            {
+                continue;
+            }
+
             // strip markdown formatting
             let clean = trimmed;
             clean = clean.replace(/\*\*(.+?)\*\*/g, "$1");
@@ -150,7 +156,7 @@ export class ArticlesGenerator
         {
             html += `<div class="card card-horizontal" id="${article.slug}">\n`;
             html += `  <div class="card-body">\n`;
-            html += `    <h3 class="card-title" style="margin-top:0"><a href="/${article.page}" class="article-title-link">${article.title}</a></h3>\n`;
+            html += `    <h3 class="card-title" style="margin-top:0"><a href="/${article.page}.html" class="article-title-link">${article.title}</a></h3>\n`;
             html += `    <p class="article-date">${article.date} · ${article.author}</p>\n`;
             html += `    <p class="card-text">${article.snippet}</p>\n`;
             html += `  </div>\n`;
@@ -191,6 +197,7 @@ export class ArticlesGenerator
             const metadata = JSON.parse(content);
             const article = new Article();
 
+            article.page = page;
             article.title = metadata.title ?? page;
             article.date = metadata.date ?? "";
             article.author = metadata.author ?? "";
@@ -206,6 +213,8 @@ export class ArticlesGenerator
         // build html
         const cards = this.buildCardsHtml(articles);
         const toc = this.buildTocHtml(articles);
+
+        console.log(cards);
 
         return { cards, toc, count: articles.length };
     }
