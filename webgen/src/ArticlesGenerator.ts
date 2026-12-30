@@ -214,8 +214,6 @@ export class ArticlesGenerator
         const cards = this.buildCardsHtml(articles);
         const toc = this.buildTocHtml(articles);
 
-        console.log(cards);
-
         return { cards, toc, count: articles.length };
     }
 }

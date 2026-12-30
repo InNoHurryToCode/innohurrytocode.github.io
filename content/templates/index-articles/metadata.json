@@ -1,5 +1,6 @@
 {
     "replace": {
+        "rooturl": "__ROOTURL__",
         "generator": "__GENERATOR__",
         "author": "__AUTHOR__",
         "title": "__TITLE__",

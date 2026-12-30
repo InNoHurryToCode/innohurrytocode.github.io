@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 
 <head>
   <!-- metadata -->
@@ -60,10 +60,13 @@
 
 <script type="module">
 import { TocScroller } from "./assets/js/TocScroller.js";
+import { ThemeManager } from "./assets/js/ThemeManager.js";
 
 const tocScroller = new TocScroller();
+const themeManager = new ThemeManager("__ROOTURL__");
 
 tocScroller.init();
+themeManager.init();
 </script>
 
 </body>
