@@ -1,0 +1,92 @@
+{
+    "comments": [
+        {
+            "author": "Evening-Truth3308",
+            "points": "11",
+            "date": "Nov 25, 2026",
+            "content": "Thank you so much for doing that darling!",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "6",
+                    "date": "",
+                    "content": "You're very welcome, thank you for the motivation!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "mechasquare",
+            "points": "5",
+            "date": "Nov 25, 2026",
+            "content": "Hopefully a mod will pin the shit out of this post.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Would be appriciated",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "fay_dream",
+            "points": "3",
+            "date": "Nov 25, 2026",
+            "content": "really nice guide! we really needed those, so many newcomers have trouble installing and setting it up.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "Thank you very much!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Ulfric_true_king",
+            "points": "2",
+            "date": "Nov 26, 2026",
+            "content": "So very useful, please keep up the great work!",
+            "children": []
+        },
+        {
+            "author": "Acqua3",
+            "points": "2",
+            "date": "Nov 28, 2026",
+            "content": "Creating ai companion seems really fun, and i loved janitor ai but able to do it limitless is awesome. Also recently i went into tts rabbit hole and found that Silly Tavern can integrate with tts too! Ill try to jump to SillyTavern hole too... thank you for the guide!",
+            "children": []
+        },
+        {
+            "author": "eeveesworld",
+            "points": "2",
+            "date": "Dec 6, 2026",
+            "content": "You’re a godsend!!! I’m a “refugee” from another site lol and the hardest thing about switching to SillyTavern for me was scrounging up a bunch of tutorials for set-up in one spot, especially when so many people obviously have different preferences. This is a lifesaver!!!",
+            "children": []
+        },
+        {
+            "author": "[deleted]",
+            "points": "2",
+            "date": "Nov 25, 2026",
+            "content": "Um, it's a Windows only tutorial. Consdering adding a \\*nix guide too, maybe?\n\nI have installed SillyTavern on a Raspberry Pi 4, and so I can access it from any device I want. If you use a [tunneling proxy](https://docs.sillytavern.app/administration/tunneling/), you can access your instance from anywhere at anytime.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "10",
+                    "date": "",
+                    "content": "I'm assuming that if you've capable enough to run linux of any flavour, there is a very small chance you'll need an unix guide. Otherwise, the process is mostly the same so easy enough to figure out from following the windows guide.\n\n...but I might be assuming there! If there is more demand for it, I'll see if I can find the time.",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "FlounderStrange3652",
+            "points": "0",
+            "date": "Nov 25, 2026",
+            "content": "I ran it on a pi zero w with a USB SSD, was surprisingly smooth, just needed to tweak the ram allocation in the startup script.",
+            "children": []
+        }
+    ]
+}

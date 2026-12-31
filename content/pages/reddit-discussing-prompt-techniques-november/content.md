@@ -233,3 +233,8 @@ Like DEUS EX MACHINA v4, the Get Isekai'd card features very clever use of regex
 ## Thats it for now!
 
 I hope the unusual format worked out fine, and that you enjoyed reading the post. Thank you from your time, and would love to hear your thoughts below!
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

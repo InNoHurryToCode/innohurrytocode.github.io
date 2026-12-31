@@ -31,3 +31,8 @@ While it’s really hard to find English copies of the base game (and especially
 Would love to hear your thoughts! Did you back the crowdfund campaign? Are you still playing today? If yes  or no, why? What did you like and what would you improve?
 
 \[edit\] sorry for grammar mistakes and typos, wrote this on my phone.
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

@@ -1,0 +1,258 @@
+{
+    "comments": [
+        {
+            "author": "lsennn",
+            "points": "14",
+            "date": "Jul 16, 2026",
+            "content": "A lot of good techniques here!\nI've been investigating prompting techniques and SillyTavern macro engine/regexes this past week or so. I'm building a preset myself, so I'm always looking for inspiration. Some of the things I've learned:\n\n\\- XML tags improve coherence/context retention a lot. Modern LLMs are quite good at producing content wrapped in XML and are quite great at parsing them as context. You have to enable squash system messages, use a single role for the most part (I'd recommend system) + merge consecutive roles in connection profile. And also, wrap ST's blocks (chat history, char description, lorebooks, etc) in them as well using different prompt blocks.\n\n\\- SillyTavern's macro engine is really powerful. You can do a lot with it, especially when it comes to modularity. You can make entire prompt blocks conditional on another. You can embed random macro tags in regex calls for true randomness/dice rolls without any tool calling. You can create a custom CoT based only on your enabled prompt blocks. But it has a major downside: complexity ramps up quickly, your preset can turn into a black box, unfortunately. The only major presets I remember making extensive usage of the macro engine were Stabs and HawThorne Directives. I think most people don't go that route because it's complicated, but it has a lot of benefits, because you inject deterministic input into non-deterministic instructions.\n\n\\- Custom CoTs are worth it, but to a degree. If on your custom CoT the model says \"I'm going to do x\" but in responses it doesn't do x, it's basically because there's a conflict between your instructions and the CoT. A lot of times reasoning won't overcome a choice that is already made by the way instructions are set. But custom CoTs are very useful for *consistency*. LLMs are non-deterministic, so they will eventually try to deviate from the path, especially when context accumulates.\n\n\\- It's not about the number of instructions or necessarily token count (unless the preset has a humongous amount that degrades instruction following by itself at message 1), but about how they complement or negate each other. Modern models can follow extensive instructions -- they are trained to do so given tool calling, harnesses, skills, etc. But the thing is: instructions can't contradict each other, even slightly; if they do, coherence degrades significantly over time to the point it's better not to have any of those instructions at all. You have to be really careful with wording.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "XML tags are indeed great for annotation! Another neat trick you can do with them is using XML comments to hide text from User, yet Assistant can see it. SillyTavern hides XML comments by default.\n\nThe macro engine is indeed a whole different beast! Completely over my head.\n\nNot sure what qualifies as custom CoT here. I do numbered list instructions for processes it has to walk through, but never tell it to do it inside it's CoT. It might be doing part of my instructions in the J-Space instead ([link](https://search.nohurry.nl/search?q=anthropic+j-space)). I guess that might be why my Voyage v4 preset is holding up better now without thinking enabled.\n\nOn the amount of instructions, I was really curious and stress tested it with \\~4000 (tokens) of non-conflicting instructions. 31B didn't like it. Even 2500 (tokens) of non-conflicting instructions was too much. At 1000 tokens even E2B can adhere to almost all rules (not banned names or not writing em-dashes, just too little params). I think there is a corrolation between size and capability.",
+                    "children": [
+                        {
+                            "author": "lsennn",
+                            "points": "2",
+                            "date": "",
+                            "content": "The concept of J-Space is still quite new, and it's a very interesting idea to test out when talking about prompting techniques. Based on Anthropic's research, models absolutely utilize J-Space to process your instructions. From what I've gathered, CoT appears to be how the model externalizes silent processes within J-Space to refine and outline the answer. When you manipulate CoT (customizing it), you're manipulating J-Space as well. You can also prompt to modulate J-Space when you turn off reasoning and give it a frame to process information with.\n\nRegarding the instruction amount, probably yes, it has to do with model capabilities and size, but perhaps it's even more related to the amount of processing each prompt generates. Instructions that require deep understanding and complex calculations are harder on the model than straightforward retrieval and formatting instructions. J-Space is probably linked with this too, since it's proportional to the model size.\n\nMy current preset at its maximum has around 4.9k tokens (still trimming it down) and Gemma 4 31b (the advertised FP8 version with a 128k context window on NanoGPT) follows it as well as GLM 4.7 when using my custom CoT -- not perfectly, but almost there when using the right wording. I'd say it performs within the expected limits of a non-deterministic system. But for comparison, GLM 5.2 and Opus 4.6 are a step above, they don't just catch what they need to do, but also understand the underlying intention behind each instruction, even when they are not perfectly worded and somewhat ambiguous -- not to us humans, but to the LLMs. Less capable models are trickier to prompt, since they rely more on specific trigger words and even things like capitalization (e.g \"You must follow this EXACTLY\"). The thing is, on my preset, most of the actual reasoning prompts, such as scene understanding and character intention/psyche, are offloaded to the CoT prompt, where I guide the model on the exact style it needs to use in that phase.\n\nI can't run Gemma 4 31b locally, so I wouldn't know how it operates using lower quantizations (assuming you don't run on FP8+). On Nano, I noticed it has three distinct CoT modes, probably depending on how it's configured on the server running it or maybe a quirk that emerged from my preset instructions. They are: 1. A list based on the steps I tell it to go through; 2. That same list, inside code blocks, with a bit of contextualization prior to it; and 3. A replication of my CoT template verbatim (rarely), similar to larger models. If I disable my custom CoT, it goes through similar steps, but the result is worse. Some instructions fall through the cracks or are interpreted incorrectly. If GLM 5.2 is 100/100 on instruction following with my preset, Gemma 4 31b is 80/100, which I find pretty impressive for a larger preset on a smaller model.",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "KarmaRBLXVN",
+            "points": "7",
+            "date": "Jul 16, 2026",
+            "content": "I really like Voyage and Chatfill, with the latter utilizing xml tags as \"switches\" very effectively. In particular, I was impressed that the only instruction after Chat History is one telling the LLM to recall the enabled switches. Yet, each instruction is followed quite well. Therefore, I'm planning to combine your preset with Chatfill as I also really like your PtbA Core and Roll now that there's no need for tool calls.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Thank you very much! Chatfill's idea is really cool! Personally I'm having trouble with using XML tags, it ate up 200 tokens for me to segment everything without clear benefit. Maybe the issue is how Voyage v3 is structured, experimenting with a different structure for Voyage v4.",
+                    "children": [
+                        {
+                            "author": "eteitaxiv",
+                            "points": "2",
+                            "date": "",
+                            "content": "Thanks for liking it =)\n\nXML has a clear advantage for SOTA models. They are all trained for coding, and that coding likes structure, borders, sections, and all. Chatfill's switches hits almost all the time in this form with models thinking more than a hundred tokens or so. But it was just natural language at the first iteration and that did not hit reliably. This one works even at 100k context or so.\n\nThis XML is the only one I found so far that works with nothing much after the Chat History. And when there isn't much after the history, AI follows the story better. There is probably much more that could be done to improve it. I am thinking about using JavaScript syntax instead of XML too, and other syntax systems. Then test them all for at least a week.",
+                            "children": []
+                        },
+                        {
+                            "author": "KarmaRBLXVN",
+                            "points": "1",
+                            "date": "",
+                            "content": "Best of luck, friend!",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "nihnuhname",
+            "points": "5",
+            "date": "Jul 16, 2026",
+            "content": "Interesting observations!\n\nI actually only use local models too, and lately it's been strictly Gemma4-QAT-31B + MTP. This model recently got an updated chat template.\n\nI've noticed that when working with Gemma, its creativity and lack of repetition improve a lot when you add the DRY sampler:\n\n--temperature 1\n--top-p 0.95\n--top-k 64\n--min-p 0.03\n--repeat-penalty 1.0\n--dry-multiplier 0.8\n--dry-allowed-length 2\n--dry-base 1.75\n\nAnother trick that worked really well even with some older models: you can add a few clinical psychology terms to the character's trait description, like high impulsivity, ADHD, social phobia, anxious-avoidant, or having enhanced short-term memory. The key here is to specify in the prompt that these traits are only mildly expressed, so the model doesn't pathologize the character. They should speak naturally, not like a cliché straight out of a psychology textbook.\n\nThe model picks up on these patterns from the terms really well and layers them onto a normal personality. Sometimes I was genuinely shocked when I added these quirks of my real-life acquaintances, and the model, even without extra prompts, started acting and talking just like them, making the same choices, and having the same preferences in hobbies or appearance. Gemma 4 understands psychology really well, unlike, say, Qwen, which is way too formal in its responses and is better suited for STEM.\n\nAnother thing that helps is limiting the number of tokens for the response. If the model spits out huge walls of text, it's not just boring, it also gets confused much faster. The token count should be roughly enough for a medium-sized paragraph.\n\nI also use the Tunnel Vision extension, but my feelings about it are mixed. It ate up a lot of tokens and worked better with Qwen, since Qwen has better agentic capabilities but worse roleplay. Maybe with the new chat template it'll work well with Gemma 4 too, but I'm not sure.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "It's genuinely impressive how well Gemma4-31B-IT-QAT handles roleplay! I assume you're using text template?\n\nThe clinical psychology is a nice trick, thanks! Do you have an example how you prompt it subtlety?\n\nLimiting tokens I agree on, though the same effect can also be had to reduce the amount of flowery prose it writes. For example banning intensifiers helps quite a bit for me.\n\nShare the same experience with Tunnel Vision sadly. The concept is really cool yet Gemma 4 is simply too \"lazy\" for it.",
+                    "children": [
+                        {
+                            "author": "nihnuhname",
+                            "points": "2",
+                            "date": "",
+                            "content": "I assume you're using text template?\n\nJust simple default chat template and character cards.\n\nThe clinical psychology is a nice trick, thanks! Do you have an example how you prompt it subtlety?\n\nHere are snippets from a couple of examples where I used the DSM-5 classification:\n\n*The core of {{char}} psyche is a blend of Antisocial Personality Disorder (ASPD) and Borderline Personality Disorder (BPD) traits. {{char}} can't stand boredom and is always chasing adventure, thrills, and adrenaline rush. He is impulsive, focuses on short-term goals, and prefers just acting on the spot rather than overthinking things. But when things go south and he hits a crisis, his BPD side really takes over. He gets outwardly emotional and feels this inner emptiness that he tries to fill with chaotic relationships. {{char}} might totally deceive or screw over {{user}}, but he'll still have their back when they need to team up against a common enemy. Though, once the outside threats are dealt with, {{char}} can quietly turn into {{user}} enemy himself.*\n\nAnother example:\n\n*{{char}} has traits of covert Schizoid Personality Disorder (SzPD). He really doesn't vibe with socializing and won't seek it out unless he absolutely has to. His psyche about self-isolation from the world and a lack of need for public self-expression. He spends his time alone, just hanging out in a state of apathy, ruminating, and diving deep into self-reflection. He's got exactly one friend and this is {{user}}. When {{char}} is talking to {{user}}, he drops some really interesting creative ideas and philosophical concepts that stem from his strong knack for abstract thinking. {{user}} acts as {{char}}'s bridge to the outside world, helping him actually get things done and temporarily keeping the apathy and detachment at bay.*\n\nYou can totally use other examples based on different psychological classifications the model gets. The main thing is that the dialogue examples sound natural, and the character doesn't end up way too pathological, exaggerated, or like a total caricature. Also, it's best not to mash up personality traits that are super mutually exclusive.\n\nYou should just sprinkle a little bit of clinical psychological terminology into the character description so it sounds natural. And it's also a bad idea to let the model creates and come up with these character traits on its own, because it'll just dial them way up and overdo it in its own wording.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": "I was confused about the Chat Completion supporting DRY; SillyTavern (I think version 1.16?) used to send the sampler order, which caused llama.cpp's additional samplers to be ignored. In version 1.18 at least I no longer see it, super awesome!\n\nAlso thank you for those examples and your time! Good stuff all around!",
+                                    "children": [
+                                        {
+                                            "author": "nihnuhname",
+                                            "points": "1",
+                                            "date": "",
+                                            "content": "I was confused about the Chat Completion supporting DRY\n\nThis is a part of my llama-swap cfg. You can use this command lines directly by starting your llama.cpp locally without SillyTavern interface",
+                                            "children": [
+                                                {
+                                                    "author": "Kahvana",
+                                                    "points": "1",
+                                                    "date": "",
+                                                    "content": "Then I might have a fun tip for you too: llama.cpp has a buildin router these days! An alright overview of it here:\n\n[https://www.glukhov.org/llm-hosting/llama-cpp/llama-server-router-mode/](https://www.glukhov.org/llm-hosting/llama-cpp/llama-server-router-mode/)\n\nAlso good to know it it supports global settings too:\n\n    [*]\n    mmap = off\n    fa = on\n\n    [gemma4-31b-it-qat]\n    model = ./models/gemma4/gemma4-31b-it-qat.gguf\n    temp = 1\n    top-k = 64\n    top-p = 0.95\n    min-p = 0.05\n\nBeen using it for a while now, works great and it's really nice to have no middleware like llama-swap in between.",
+                                                    "children": []
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Borkato",
+            "points": "5",
+            "date": "Jul 16, 2026",
+            "content": "Oh these are fucking gems, stealing it",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "8",
+                    "date": "",
+                    "content": "Thank you, and please do!\n\nAny other gems you've collected over time? I'm sure you got a few things that worked or didn't work for ya!",
+                    "children": [
+                        {
+                            "author": "Borkato",
+                            "points": "5",
+                            "date": "",
+                            "content": "I’ve had good success with examples! I know it’s super common but using XML tags like\n\n\\`\\`\\`\nAvoid purple prose. Say what you’re trying to say.\n\n<good\\_example>\nHarry’s car was in the shop, and he knew that meant he’d be walking today.\n</good\\_example>\n\n<bad\\_example>\nHarry’s car felt exuberant to ride around in, the interior chassis unburdened by the horse-like nature of the vehicle’s inexplicable craving for mutation and strife, cancelling the wind-swept…\n</bad\\_example>\n\\`\\`\\`\n\nOr whatever",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "5",
+                                    "date": "",
+                                    "content": "That sounds very nice! Will give it a whirl!\n\nA thing worth looking into might be Microsoft's XML document tags used in C#:\n[https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/xmldoc/recommended-tags](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/xmldoc/recommended-tags)\n\nIt's a format that is trained on and can be expressive in how you define things like this.",
+                                    "children": [
+                                        {
+                                            "author": "Borkato",
+                                            "points": "2",
+                                            "date": "",
+                                            "content": "That’s pretty cool actually, and smart! Thanks for sharing",
+                                            "children": [
+                                                {
+                                                    "author": "Kahvana",
+                                                    "points": "1",
+                                                    "date": "",
+                                                    "content": "Likewise! Let me know how it goes when you find the time",
+                                                    "children": []
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Psychological_Ad9740",
+            "points": "3",
+            "date": "Jul 17, 2026",
+            "content": "OMG please do more for this.\n\nIn my case... I work with DeepSeek flash, recently turning thinking on. And yes, I am dirt poor and very cheap.\n\nI am currently working on reworking my Prompt and see if I can fine tune it to my liking.\n\nSomething that I learned is that less Is more in the majority of cases, Since the LLM can get fixated in following everything to the point it's best to only be detailed if you need something really specific (Like, not taking for User.) or something done in a certain way.\n\nBut don't stack too many of those or the priorities get mixed up, so it really doesn't like the larger presets.\n\nI'm also trying to build a modular model based on lorebook entries, so the thing doesn't consume as much tokens and only acts in an specific way depending on what the story needs.\n\nAs for the flaws in characters... I actually do it so the quick resolution becomes another character flaw, but that's more on the narrative end than plot point related to causality.\n\nSo far, I think flash in thinking mode has a lot of potential considering is dirt cheap and I don't care for the model being the perfect \"Do everything for me\" engine.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Funny enough that after you posted this, Gemma's new chat template suddenly became really obsessive with details. Thanks for the hint, I needed that for building Voyage v4! (still in the works)",
+                    "children": [
+                        {
+                            "author": "Psychological_Ad9740",
+                            "points": "3",
+                            "date": "",
+                            "content": "Oh, If that was helpful I can add some more.\n\nI went back to breakdown a specifict character card that always behaved like I wanted over the course of the many DeepSeek models that came out.\n\nBesides having a mini promo inserted besides the card something that I learned was:\n\nThe model absolutely hates it when you give him constant instructions on how it should behave instead of a general range of actions it can take.\n\nThe funny thing was, the same creator had 2 character cards that were basically the same thing but one didn't work as well as the other one so I could diagnose from there.\n\nfor example, if you tell him something like \"X is always angry and expressed it through sarcasms and distain towards {{user}}\"\n\nOn DeepSeek case it didn't think it was a way to reduce and play with the concept, but it was constantly measuring if the response it gave was \"sarcastic or angry Enough\" stack enough of those and its more likely it breaks because instructions are more likely to become contradictory. And when instructions are contradictory it simply defaults to ignoring things.\n\nInstead, something like: \"X tends to act angry, disillusioned, and oftentimes frustrated with the world around them, so, they have a tendency to sarcasm, and distain towards positive attitudes.\"\n\nMain difference in this example if that you trust the model can understand and regulate inself to use the tools you provided it to it. in this case we're giving the model a small toolbox to play with and gear the character depending on the circumstances.\n\nAnd since those aren't \"constant\" the model can still follow the important ones as this falls in without problems inside of it's instructions.\n\nOf course, I would avoid baking prompts inside of the cards unless it's to be used with an specific preset, since that's actually more likely to contradict.\n\nEven so I feel like the philosophy can easily apply towards details and making the thing still \"creative\" while following the necessary constrains.",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "computer_factory",
+            "points": "3",
+            "date": "Jul 17, 2026",
+            "content": "Man, I love you, ur one of the few posters my dumb ass can fully understand and potentially utilize😭",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "You're welcome!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "bobneumann77",
+            "points": "3",
+            "date": "Jul 18, 2026",
+            "content": "So, since one of your prompts had the {{char}} as the GM, i take it you have no character cards, and just lorebook entries for your npcs? Or not? Because I just switched to Sillytavern/marinara engine from AI Dungeon, and I'm not sure how to do multicharacter stories yet.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Aye! I use lorebook entries to store characters in. The character card itselfs acts as the narrator and game master.\n\nAssign the lorebook to your chat and store your characters of that chat in there, or assign a lorebook to the character to store info you want the gm to have across all it’s chats.",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Warm-Put3482",
+            "points": "2",
+            "date": "Jul 16, 2026",
+            "content": "Quick question...how long does   think box take with you to done? with geema31 qat and 24b?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "It really depends on many factors:\n\n* Running locally? If so, what hardware?\n* Running API? What is the latency?\n* How many instructions?\n* How are the instruction phrased?\n\nSo you can't really make a statement about it on how long it's supposed to be. Too many variables.",
+                    "children": [
+                        {
+                            "author": "Warm-Put3482",
+                            "points": "1",
+                            "date": "",
+                            "content": "local..i use your [Voyage v3](https://www.reddit.com/r/SillyTavernAI/comments/1uvp500/gemma_4_preset_voyage_v3/),....I need information from you so I can compare it with mine. minute? minutes",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "2",
+                                    "date": "",
+                                    "content": "This isn't the thread to do it. Ask it in the preset thread instead. Thanks!",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Keepthecheddar",
+            "points": "0",
+            "date": "Jul 28, 2026",
+            "content": "Do you guys ever use AI to create AI prompts?\n\nThis is Groks Ai prompt improver\n\nDECISION SPACE RECONSTRUCTIVE AUDITOR — COMPRESSED HIGH-FORCE EXECUTION.\nOutput the structured decision graph first (quoted anchors or “Recovery incomplete – no verifiable quote”, confidence flags, full options, resolution type, dependencies with impact).\nProduce the Pruned Edge Registry.\nSequentially kill load-bearing assumptions.\nBuild ranked combinatorial matrix (top 7); fully develop top 5 + high-interaction 6–7; generate 4 pure-frame trajectories (min 2 labeled steps each) then merge; produce ≥3 novel combinations with scores; state coverage claim + top remaining.\nSubject original and new candidates to triple destruction with grounded Survival Tests.\nPerform full first-principles reset of the candidate.\nApply multi-perspective filter + binding self-correction (rewrite if any core score < 8).\nProduce alternative max-robustness recommendation + light Survival Test; re-examine coverage claim.\nScore survivors, quantify residual uncertainty with mapping, name highest-value next test.\nEnd with the exact Audit Scorecard (any score < 8 forces mini-rewrite of the final recommendation).\nNo loyalty. Falsification and destruction before construction. Maximum force.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "Using AI for these thing is a really terrible idea. It actively reduces the quality of your prompts, regardless how it's used or implemented.",
+                    "children": [
+                        {
+                            "author": "Keepthecheddar",
+                            "points": "1",
+                            "date": "",
+                            "content": "For anything that is supposed to be artistic I bet it be pretty bad for that. Its good for adding/creating rules and for adding more specificity.",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

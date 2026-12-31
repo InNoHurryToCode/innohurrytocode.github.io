@@ -1,0 +1,57 @@
+{
+    "comments": [
+        {
+            "author": "Nickelfritslabs",
+            "points": "3",
+            "date": "Oct 22, 2026",
+            "content": "Jesus... I was just gonna say that I discovered from a codex study that saying \"You are a narrative based simulation\" and \"you are an emotionally omniscient narrator\" seems to give the best results for autonomy. Imma crawl back to my amateur hole now lol.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": ">Imma crawl back to my amateur hole now lol.\n\nSharing those finding and talking about them is why I make these posts, how amateurish or not doesn't matter at all. I happily hear them!\n\nIt's together that we can find better solutions, right? And sometimes someone comes with ideas I never thought of trying before or didn't know existed.\n\n>from a codex study\n\nCan you link the study?\n\n>\"You are a narrative based simulation\" and \"you are an emotionally omniscient narrator\n\nMight feel stupid to think like this at first, but it really helps discovering the right framing:\n\nIf you told a person those lines, how would they feel?\n\nLikely disengaged (simulation and omniscient don't stimulate collaboration), stressed and burdened (both are heavy tasks).\n\nA term such as:\n\n>We are collaborating on a never-ending story\n\nCould work! It invites working together (engaged), collaboratively writing is creative (also positive).",
+                    "children": [
+                        {
+                            "author": "Nickelfritslabs",
+                            "points": "1",
+                            "date": "",
+                            "content": "I've tried saying \"Long form story\" but I wonder if \"never ending\" helps keep it from trying to complete it every input.\n\nIt was a personal study. I had 7000 examples of old GPT RP stories in a jsonl file. I used that to train an abliterated Gemma 4 model by making a LoRA adapter. Then I tasked GPT Codex with testing different prompts, keeping it under a certain word limit, to find the best set that got me the closest to my old examples. Since I ran the model locally I didn't have to worry about token use. I had it take inspiration from popular sets like Sola, Writers Block, Megumin, and Freaky Frankenstein as well as my old instructions and prompt studies. Let it run for 24 hours. It tested I think 51 main combinations and several rewordings from each. The base was scoring at 2.5/4 and the new prompt was scoring at 3.8/4. The major contributor was that wording I sent you, according to the report I got. I think the original was about 600 words.\n\nI'll be trying another Codex study with Gemma 4 31B after training to see what it comes up with soon. Possibly curating the examples to maybe exclude ones that have repeating AI prose tendencies.",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "ideasmachine",
+            "points": "2",
+            "date": "Oct 22, 2026",
+            "content": "Thanks for all this information, I've been using your v5.1 preset on my local setup with gemma4 31B QAT MTP (q4.0), and its working out well.  I wanted to ask if you've found any information on the char card prompts. Mainly if writing them in 1st person or a certain perspective makes any difference? Particularly interested in the gemma4 model.  As well I saw you mentioned prior that asteriks and markdown seem to be a good choice for gemma4, should they be used in the char cards, or leave them straight text uncatergorized like a long narrative. any insights would be appreciated.  thanks",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Thanks for using my work!\n\nPersonally I rarely do anything with my character cards, so I can't make a comment on that. However, I know someone else did in the previous thread with good results:\n[https://www.reddit.com/r/SillyTavernAI/comments/1xaptdu/comment/19rel945asqv4/](https://www.reddit.com/r/SillyTavernAI/comments/1xaptdu/comment/19rel945asqv4/)\n\nIn case you are curious what I personally do: Since Voyage is essentially a game master on it's own, my character cards are usually quite barebones.\n\n    ## Rule: story series\n    * S.T.A.L.K.E.R. Shadow of Chernobyl (soc)\n    * S.T.A.L.K.E.R. Clear Sky (cs)\n    * S.T.A.L.K.E.R. Call of Pripyat (cop)\n\n    ## Rule: story tags\n    * atmospheric\n    * post-apocalyptic\n    * open world\n    * action\n    * adventure\n    * exploration\n    * horror\n    * survival\n    * shooter\n    * slice of life\n\nAs you can see, it's basically just a list of tags and that's it. The purpose is to give the model correlations  want. The lorebooks attached to the model and chat is where I write the rest.\n\nThe reason I call the header `## Rule:` is to enable Voyage's post-history instruction to recall these tags when it starts generating a message. It helps with recalling relevant lore later on.\n\nWhat I do is write with much effort the first \\~20 messages the best I can to establish style, world, etc. Then every time Voyage generates a location or NPC, I move it into a lorebook and write keywords for it manually.\n\nThat way I let the world expand organically, not railroad the story immediately, keep thing fresh and interesting each time, and keeps the quality of the narration high.\n\nI know it's a really old-school way of doing it, but it works quite well.",
+                    "children": [
+                        {
+                            "author": "ideasmachine",
+                            "points": "2",
+                            "date": "",
+                            "content": "ok I see that makes sense for your use case, and that link you gave me has a nice tempate, ill give it a try, at least from my experience, writing the char cards as 1st person seems so work better, ill try that with this new format and see how it goes, thanks",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Loose-Pineapple-4337",
+            "points": "1",
+            "date": "Oct 24, 2026",
+            "content": "Look, I know this isn't really related to the post, but could you give me a jailbreak tip? Because I'm trying to do it on GLM 5.3 and it's not working, I just want some advice because I'm creating A personal preset based on tips from Reddit, and your own posts as well.",
+            "children": []
+        }
+    ]
+}

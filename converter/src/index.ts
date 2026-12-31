@@ -3,6 +3,8 @@ import { DateParser } from "./DateParser.ts";
 import { Slugifier } from "./Slugifier.ts";
 import { MetadataExtractor } from "./MetadataExtractor.ts";
 import { ContentProcessor } from "./ContentProcessor.ts";
+import { CommentExtractor } from "./CommentExtractor.ts";
+import { CommentParser } from "./CommentParser.ts";
 import { ImageHandler } from "./ImageHandler.ts";
 import { OutputWriter } from "./OutputWriter.ts";
 import { RedditPostConverter } from "./RedditPostConverter.ts";
@@ -24,6 +26,8 @@ const dateParser = new DateParser();
 const slugifier = new Slugifier();
 const metadataExtractor = new MetadataExtractor(dateParser);
 const contentProcessor = new ContentProcessor();
+const commentExtractor = new CommentExtractor();
+const commentParser = new CommentParser();
 const imageHandler = new ImageHandler(fileSystem);
 const outputWriter = new OutputWriter(fileSystem);
 
@@ -36,6 +40,8 @@ const converter = new RedditPostConverter(
     slugifier,
     metadataExtractor,
     contentProcessor,
+    commentExtractor,
+    commentParser,
     imageHandler,
     outputWriter
 );

@@ -1,0 +1,140 @@
+{
+    "comments": [
+        {
+            "author": "lsennn",
+            "points": "10",
+            "date": "Sep 1, 2026",
+            "content": "So, I've tested a lot of prompting techniques to make [DEUS EX MACHINA V2](https://www.reddit.com/r/SillyTavernAI/comments/1w10cl5/preset_deus_ex_machina_v2_goodbye_thinking_hello/).\n\nThe main thing about V2 is that you're meant to toggle off native reasoning. Since J-space research, I've been questioning what the purpose of reasoning is and why we should enable it in the first place. I've come to the conclusion that for our use case (roleplaying), it's not that useful and can even be harmful. Current models' reasoning is leaning toward puzzle-solving. They are treating each scene as code that needs fixing instead of a narrative. This leads to overthinking, disobeying custom CoT instructions, and over-fixating on all the wrong things instead of the story progression.\nI've come up with the idea of creating an in-response reasoning-like block that creates a structured, creative plan that would dynamically pull enabled modules. So with Scene Plan on and native reasoning off, you get all the benefits that you'd get from reasoning without all the hassle. I think this style is worth testing for a lot of preset-makers.\nThe other thing I've been realizing is how much word choice matters. A single word change in a 4,000+ token preset made a huge difference and solved a big problem with a model. You have to be VERY careful with the words you use especially at the top and bottom of the prompt list!\nYou can also use very specialized terms, as you said, to saturate the model's J-space with the concepts you want. If you're creating a story-focused preset, you should use specific terms like narrative, character, plot, story progression, world-building, interiority, and prose to steer the attention mechanism. It may seem obvious, but the more effort you put into creating a coherent prompt wording-wise, the better.\nIf you use 'NPC' instead of 'character,' for example, you'll get a different result. 'NPC' activates the part of the training that is related to games, player-centric experiences and superficial characters. What is better written, a character from a novel or an NPC? These are the kinds of things you have to think about when prompting.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "6",
+                    "date": "",
+                    "content": "While I have different findings with reasoning as it is improving coherence for me, it might be related to how I structure my presets (more like an instruction manual / tutorial). It's also very beneficial to have reasoning recall rules so it adheres much stricter to them (see chatfill, eval v1).\n\nI do very much agree on your observations with word choice and specialized terms. It seemed that using character makes the people in the scene talk much more, and NPC causes the model to describe background people more (like laughter inside a tavern) while foreground people talk less and more directly.",
+                    "children": [
+                        {
+                            "author": "lsennn",
+                            "points": "5",
+                            "date": "",
+                            "content": "I think it depends a lot on the model you're using. What I said applies more to current models like Kimi K3, GLM 5.3, and DeepSeek V4 Pro 0813. This seems like a trend. All of these have the issues I described. The Scene Plan from my preset is similar to those reasoning recalls you are describing but it's written directly into the response, reasoning through each step. So yeah, they are very useful, I agree!",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "_Iggy_Lux",
+            "points": "6",
+            "date": "Aug 31, 2026",
+            "content": "Partially related - why do you use this? I've never seen someone use that before.\n\nAssistant is {{model}}.",
+            "children": [
+                {
+                    "author": "MrNohbdy",
+                    "points": "9",
+                    "date": "",
+                    "content": "Cleanly separating the model from the characters it plays can be (depending on your goals) advantageous, just like separating the user from the PC. Not sure I'd actually use that particular macro for that purpose, as the entire model name — `MiniMax-M2.7-IQ4_XS` or what have you — seems pretty clunky to me; I just tell models they're LLMs when that's required (and it often isn't). But the overall idea makes sense. Most default system prompts for models basically do that anyway.",
+                    "children": []
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "5",
+                    "date": "",
+                    "content": "It's to separate Assistant's persona from the character it's playing. Haven't digged too deep in other macro's that might be better, but it worked well enough.\n\n    Assistant is Bob.\n\nCould also work for the same purpose, I just assumed most users would addess the model in OOC like:\n\n    OOC: Gemma, you're doing it again!\n\n...or something like that. So by using model name, I can get Assistant to be called by it's model ID (e.g. `gemma-4-31b-it`), which has Gemma in the name, so the model can lay the connection there.",
+                    "children": [
+                        {
+                            "author": "_Iggy_Lux",
+                            "points": "3",
+                            "date": "",
+                            "content": "Odd thank you - I use almost strictly local in regards to RP and have never seen this.\nI did look up some documentation and it seems like the most common usage is if your using specific tool calls/want the model to know what model it is - for local this is usually a non-issue.\nI use {{user}} and {{char}} rather frequently locally and I still do OOC (usually for checking something about a new character card) but beyond that I don't really do OOC much either out of fear of swaying lower parameter local models into weird formats.\n\nIt seems more personal preference than anything based on what I've seen and as you've demonstrated above.\n\nInteresting either way thanks for the reply.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "4",
+                                    "date": "",
+                                    "content": "Outside of my short-lived adventure of using DeepSeek v3.2, mostly local too!\n\nReason I separate character from assistant persona is to let the LLM be more cruel.\n\nWhen I'm making threats to the character the LLM plays as, it's less likely to comply with my threats by whimping out because the trained in agreeable assistant persona doesn't kick in.\n\nI do the same for the user. It's trained extensively not to hurt the user, so when I separate the character from the user, it is much more willing to go into causing harm to the characters I play.",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "5",
+                    "date": "",
+                    "content": "I should've named that section differently, not a native speaker! Renamed the section for clarity.\n\nWhat I meant is that models hold weights, and have biasses towards things. By using more obscure terms, you change the biasses away from the common denominators. Specifically here, the way roleplay is interpreted.\n\n* By using more obscure terms like \"Dungeon World\", it will favor higher quality data that's associated with it.\n* If you use \"Dungeons and Dragons\", it will still favor higher quality data than when using \"roleplay\" or \"fiction\", but it will still introduce more common slop as D&D5e is quite popular and has many (of varying quality) roleplays/stories/fanfic written about it.\n* \"Apocalypse Now!\" will favor very rough, unfair, weird, crazy and harsh worldbuilding as most stories using it are created this way through it's TTRPG framework.\n\nAs for where you use this, edit your own preset prompt options in chat completion to use more obscure terms to describe specifically what you want.",
+                    "children": [
+                        {
+                            "author": "Kahvana",
+                            "points": "4",
+                            "date": "",
+                            "content": "Hmmm... I don't mean specialized directly, I mean less popular things!\n\nThanks for asking both questions btw, appriciated!",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "mindsandmyths",
+            "points": "2",
+            "date": "Sep 1, 2026",
+            "content": "Interesting thoughts on separating assistant, character and user. I'll have to consider how to integrate that into my own systems.\n\nQuick disclaimer, I write my own framework rather than using ST, so I'm not sure about ST specific mechanics. However, I did notice one thing in your template: it describes who a character is but not their narrative purpose.\n\nThat's fine for a chat partner, but in a narrative it can be a problem. The model gets a richly described person and no direction on how to use them, so they end up as texture instead of story. So I suggest you consider adding one or more narrative-role entries: what they want, how they're supposed to impact the story, what kinds of situations the AI should make use of them in.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Hmmm, I came to the opposite conclusion: giving them an explicit purpose makes the LLM hyper focus on it, turning them into caricatures (the guard always being gruff and rigid, the barman always being of rounder proportions, etc).\n\nBy not defining it, it can infer the role from context and the situation surrounding it instead, leading to more interesting characters. By predefining their roles and limitations, you can never get those chaotic dynamics that make a story interesting.\n\nThese things are based on DeepSeek v3.2 and Gemma 4 line of models, yours might be different.",
+                    "children": [
+                        {
+                            "author": "mindsandmyths",
+                            "points": "3",
+                            "date": "",
+                            "content": "Could genuinely be a model difference, I use DeepSeek and Kimi versions mostly at the moment.\n\nTwo other possibilities.\n\nWe could be talking about slightly different things. By narrative role I don't mean 'Is a guard', but the purpose within the story. To pull an example from one of mine \"\\*\\*ROLE:\\*\\* Ground-level perspective and relatable ally; can report on soldier morale, request aid for failing positions, or embody the stakes.\" So it adds usage information to a character profile like yours, not replacing any of it, if that makes sense?\n\nAlternatively, the rest of my framework does provide a fair amount of structure for the AI about where the story is supposed to go. I follow a \"make a scaffold for the story, then play it out\" process. I don't know how much your ST set up does that, and it might be that my roles work better within that context.",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "TM07P",
+            "points": "2",
+            "date": "Sep 1, 2026",
+            "content": "It's always nice to see this type of post in here! I have been experimenting with presets a lot lately, especially other people's, since all of them, including the \"\"\"\"bloated\"\"\"\" ones, have at least something cool in them to borrow and tweak further.\n\n>The ones that really help are \"Permanent unresolved trauma\", \"deep passion\", \"unique quirks\", \"places frequented\" and \"daily routine\", which all contribute to make the backstory more interesting. The rest is usually quite shallow. Simply put, it's likely too much for Gemma 4 31B to handle. The explanation above also doesn't work as intended, much can be inferred simply from how the output bullet list is written. The cause-and-effect with interlinking mention does have strong effect.\n\nMaybe using examples could help? It has been a while since I used Gemma 4, so I'm not so sure if it's one of those models that really copies whatever examples you provide almost verbatim.\n\nI think namedropping \"Lajos Egri's model of three dimensions of character\" could also nudge the model better, since what you are trying to create is basically that framework.\n\n>Personally I think we can do even more with it, specifically those nice tables we have in D&D5e, PF2e and DW. Maybe not suited to be stored in presets, but they would make for really nice lorebook entries injected at system level. For example, use name rolling from the 100-entries table, outcome tables, and whatnot.\n\n100%, yeah. To be honest, I never have thought to use TTRPGs random tables, especially for names. Trying to fix the same sloppy names is a whole nightmare most of the time. A banned list of names works, but it can become quite big depending on your setting. Because of that, I'm trying to keep my approach simple:\n\n`If you need to create new characters, give them a unique name that could win a Google search fight while fitting the setting (no Elara/Seraphina/Kael/etc)`\n\nIt works well enough, yet it of course will make the model more prone to use pretty exotic names for every single character. Well, it's something to be improving, surely.\n\nYour name-rolling lorebook entry idea could be a good fix for that, really.\n\nMaybe just using two random macros, one for female names and another for male ones? Hell, could even spice up some things to use some form of conditional for maybe rarer names having less chance to appear, or to dynamically only use fantasy/modern names depending on the chat you are having. Need to test it out, but it surely would be nice!\n\nI have been thinking of trying to adapt specific TTRPG mechanics, especially solo RPG ones since I think they would fit quite well with the whole AI RP thing, while using lorebooks and outlets (more or less [inspired by this](https://www.reddit.com/r/SillyTavernAI/comments/1vp6t44/preset_paperclips_harvested_parts_and_cool_regex/)\\--one single preset that could 'inject' the rules dynamically using lorebook keywords).\n\nAny recommendations for a good TTRPG to try adapting?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Here's an example:\n\n    * idiosyncrasies: Taps the counter in triplets.\n    * Permanent trauma: Witnessed her father's shop burn down during a riot; fears fire.\n    * Unrelated passion: Numismatics (collecting rare coins).\n    * Frequented places: The docks, the back-alley gambling dens.\n    * Weekly routine: Mon-Sat managing the tavern, Sunday visiting the temple for a quick prayer.\n\nAs for TTRPGs: Powered by the Apocalypse (PbtA) type systems like Dungeon World and Apocalypse Now! are well suited for this, their systems are designed for narrative roleplay. Monster of the Week is another good one, Blades in the Dark, and so many others... hard to pick!\n\n> \"Lajos Egri's model of three dimensions of character\"\n\nNever heard of this before, will check it out, thanks!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "MrNohbdy",
+            "points": "2",
+            "date": "Sep 1, 2026",
+            "content": "Thanks for the arXiv link; fascinating paper. (Still working through it.)\n\nThough — disclaimer — I use local models and of course optimal prompting is different for every model, my system prompt for 1-on-1 chats with most models has been largely unchanged for over a year:\n\nThis is a freeform roleplay, a form of collaborative storytelling, in which you will control {{char}} and the user will control {{user}}. You may both dictate aspects of the environment, including NPCs, as needed to move things along, but should never control each other's characters. Stop all responses before the other player's turn.\n\nSo I've always clearly separated players from characters in the way you describe, ever since like month two of initial testing. Though I suspect it matters less for modern larger models that already have a sense of identity trained in, tbh. (even if that identity is sometimes incorrect, like every Chinese model thinking it's Claude 🙃 )",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "At least three months back, it seemed to help quite a bit (discussed [here](https://www.reddit.com/r/SillyTavernAI/comments/1u7llcj/comment/os1881r/)) and I suspect it remains relevant as it makes sure the Assistant personality doesn't kick in.",
+                    "children": []
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "I’m very sorry, I’m having trouble understanding your comment, the structure and word choices throw me off (I’m not a native speaker).\n\nCould you rewrite it without using a LLM?",
+                    "children": []
+                }
+            ]
+        }
+    ]
+}

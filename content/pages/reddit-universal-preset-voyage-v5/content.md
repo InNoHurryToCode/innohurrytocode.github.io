@@ -195,3 +195,8 @@ I think my idea of taking pictures of the Beegu plushie and converting it into a
 ## Thank you!
 
 The feedback from the past versions has genuinely been helpful, and especially everyone sharing their work, findings and ideas has been great. Thank you for all your support!
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

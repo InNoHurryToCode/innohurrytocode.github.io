@@ -1,0 +1,73 @@
+{
+    "comments": [
+        {
+            "author": "CalmAnal",
+            "points": "5",
+            "date": "Nov 25, 2026",
+            "content": "By default it shows \"Vim\", which is an archaic editor not suited for normal people.\n\nFound the windows user.\n\n>!I use nano lol!<",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "Ha! No, I use Ubuntu 26.04.1 LTS myself at home. Micro is also quite nice! But personally I prefer VSCode more.",
+                    "children": [
+                        {
+                            "author": "CalmAnal",
+                            "points": "3",
+                            "date": "",
+                            "content": "I was just joking. ;) I had to use vi for out of band console access to edit stuff back in the day. I just don't like it and always used nano personally lol",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "troutdog99",
+            "points": "2",
+            "date": "Nov 25, 2026",
+            "content": "Well, this is one way. I run mine in a [docker] container on my headless raspberry pi. Install took minutes. I use openrouter for AI.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "I'm assuming that most users are not knowledgable enough to run docker, nor to check if virtualization is enabled, and how to enable it on their motherboard if they don't have it. Same for installing and updating WSL (since most users here will be using Windows).\n\nInstallers is what most users know, so it's the easiest to walk them through it. Or at least, that's my line of reasoning, but I could be wrong!\n\nHowever, I do agree, docker is much nicer if you know how to use it!",
+                    "children": [
+                        {
+                            "author": "troutdog99",
+                            "points": "2",
+                            "date": "",
+                            "content": "Oh. I didn't realize you were doing a series. NVM.",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "IndependentMorning78",
+            "points": "2",
+            "date": "Dec 8, 2026",
+            "content": "Idk if this is new but what do we put for this?\n\nhttps://preview.redd.it/dm8ed4f9x76i1.png?width=595&format=png&auto=webp&s=085efda32063b6d0f82fc6ef811ebcdc1d1b0d44",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "That is new! Use internal there",
+                    "children": [
+                        {
+                            "author": "IndependentMorning78",
+                            "points": "1",
+                            "date": "",
+                            "content": "Thanks!",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -100,3 +100,8 @@ https://preview.redd.it/7rq2p1c4pr3i1.png?width=651&format=png&auto=webp&s=9c095
 ## That's it for now! 
 
 Next up: running koboldcpp.
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

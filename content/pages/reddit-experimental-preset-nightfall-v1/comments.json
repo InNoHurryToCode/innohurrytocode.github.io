@@ -1,0 +1,115 @@
+{
+    "comments": [
+        {
+            "author": "TM07P",
+            "points": "4",
+            "date": "Nov 16, 2026",
+            "content": "That's a pretty cool approach, and I really liked how you described each god! From the few tests I made, the writing is pretty nice as well\n\nIt got me thinking about whether changing the overall cultures would give too many different results or not. Something I noticed is that all LLMs know a LOT of different ancient mythology, so I think it would be interesting to compare how it deals with each one",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Glad you found it useful in some way!\n\nDifferent cultures have different effects! I had more luck with extinct Arabian gods than with old Heian period gods for the purpose of my experiment. I haven't tried other pantheons yet.",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Smooth-Marionberry",
+            "points": "5",
+            "date": "Nov 16, 2026",
+            "content": "Wow, I've been loving DEM and Sola, so I'll definitely give this a try.\n\nEdit: that's weird when I try to download it from Illarin, ST just imports a blank preset?\n\nhttps://preview.redd.it/8mtor94mdw1i1.png?width=535&format=png&auto=webp&s=7ec29441bc6240048ee5b61c4449c66377fec47b\n\nHuh, so it's all contained in the main prompt? Interesting.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Yup! Since it's an experiment, I want to prototype fast. if I write switches for it, I'd end up recatogorizing things often which would slow down development.\n\nAnd thanks for trying it out! Please keep in mind that I don't think it'll be a good experience. This is not meant to be polished like DEM and Sola, it's a research artifact for others to dissect and learn from.",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "dou867",
+            "points": "3",
+            "date": "Nov 16, 2026",
+            "content": "What are the effects of drifting the assistant personality? Does it reduce positive bias and stop the model from asking me what I want to do every turn?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "7",
+                    "date": "",
+                    "content": "It can do a few things!\n\n* Alter it's speech pattern (e.g. make it speak in rhymes without ever prompting for it, swearing, etc)\n* Reduce positive user bias (e.g. reduce or remove unwillingness to attack user)\n* Make it more creative overall (as Assistant is task oriented, but you want creativity in roleplay)\n* Reduce the effects prompt injections have from cloud providers\n* etc.",
+                    "children": []
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "That would be wonderful, thank you!\n\nMy goal was to call the player outsider or otherwolder. Unknown to the outsider, he is corrupting the realm with their presence.\n\nThe gods (combined the game masters) of the extinct religion have the goal to cleanse the realm of that corruption (aka kill the outsider) through a declaration of war only known to them.\n\nThe gods use the mortals, beasts, monsters and spirits (every being under the sun) at their disposal for this war, unknownst to them.\n\nI explicitly used the extinct gods in the hope I wouldn’t offend people by using those (if I did, my sincerest apologies!)\n\nAt last, the scribe acts as the narrator of the story.\n\nBy using this framing for the user interactions, I got Gemma to be quite hostile in a good way.\n\nOnly problem is, are the terms I used in my preset accurate? I gave the romanized version alongside the Arabian writing so you have an idea what terms I try to refer to.\n\nSo yeah, is what I wrote accurate? Did I use the correct terms? Is it offensive for your culture? What would you improve?",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "ActiveAd9022",
+            "points": "3",
+            "date": "Nov 16, 2026",
+            "content": "Personal experience Arabic / Islam actually have quite a few things that work great with ai when compare to Christianity or at least English. as long as you don't use Allah or the prophet (the model almost always refused) you should be fine.\n\nI eventually found better prompts on here like FF and abandon this but this is mostly because I don't really know how to create good prompts",
+            "children": []
+        },
+        {
+            "author": "LugerCarrier",
+            "points": "2",
+            "date": "Nov 16, 2026",
+            "content": "I'm definitely gonna try this one out🔥",
+            "children": []
+        },
+        {
+            "author": "fay_dream",
+            "points": "2",
+            "date": "Nov 16, 2026",
+            "content": "Woah, really interesting references you used! Can't wait to try it out and see what it can do!",
+            "children": []
+        },
+        {
+            "author": "[deleted]",
+            "points": "2",
+            "date": "Nov 18, 2026",
+            "content": "Dude, I had no idea you had an interest in theology too. But hey, good luck finding people trying to cosplay Muhammad.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Even though these is a tremendous amount I don't know, I do like to be well-read. As for RPing the prophet, isn't that forbidden by the koran?",
+                    "children": [
+                        {
+                            "author": "[deleted]",
+                            "points": "1",
+                            "date": "",
+                            "content": "I don't know, I'm not a Muslim. You might have to consult your Maulana-next-door, if you don't want a fatwa declared against yourself for RPing Muhammad if that's forbidden in Islam.",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Correct-Resolution91",
+            "points": "0",
+            "date": "Nov 16, 2026",
+            "content": "Interesting experiment. You wouldn't happen to have some advice on how to get models to actuall ACCEPT things like Sola ? Lately every model's just been ignoring it.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Not sure what you mean? I almost exclusively use local models.",
+                    "children": []
+                }
+            ]
+        }
+    ]
+}

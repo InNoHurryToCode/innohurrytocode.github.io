@@ -7,3 +7,8 @@ Once I've done the tests, I swap over to snowpuff persona and turn the scenario 
 I could delete the chat there and then, but it doesn't sit right. I like my stories to have happy endings.
 
 What do you do when a scenario gets too NSFW / NSFL / unpleasant for your taste, or get bored of the current scenario?
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

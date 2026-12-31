@@ -136,3 +136,8 @@ And support Pyrxpia on ko-fi:
 * [https://ko-fi.com/pyropia](https://ko-fi.com/pyropia)
 
 Feel free to leave feedback about the interview down below, or if you have any further questions.
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

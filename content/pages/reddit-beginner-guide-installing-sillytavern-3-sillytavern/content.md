@@ -172,3 +172,8 @@ In order to keep it simple, I recommend these values. If you want to experiment 
 ## That's it for now!
 
 Next up: local LLM models
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

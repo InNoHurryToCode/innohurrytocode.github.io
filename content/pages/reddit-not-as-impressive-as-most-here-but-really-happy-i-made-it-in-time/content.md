@@ -22,3 +22,8 @@ Notes:
 * Wished I had more (192GB) for dataset generation / RAG but I can hold off.
 * Picked the motherboad specifically for it's PCI-E 5.0 splitting to get the most out of the GPUs.
 * Power draw during inference is \~300W.
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

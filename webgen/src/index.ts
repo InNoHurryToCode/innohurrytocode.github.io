@@ -5,7 +5,6 @@ import { MarkdownStripper } from "./MarkdownStripper.ts";
 import { Slugger } from "./Slugger.ts";
 import { TocGenerator } from "./generators/TocGenerator.ts";
 import { IndexCardsGenerator } from "./generators/IndexCardsGenerator.ts";
-import { RedditCommentParser } from "./generators/RedditCommentParser.ts";
 import { RedditCommentsGenerator } from "./generators/RedditCommentsGenerator.ts";
 import { NodePackage } from "./NodePackage.ts";
 import { PageGenerator } from "./generators/PageGenerator.ts";
@@ -26,7 +25,6 @@ import { RedditCommentsInjector } from "./injectors/RedditCommentsInjector.ts";
 
 const rootUrl = "https://innohurrytocode.github.io/";
 const contentPath = "../content";
-const redditSourceFolder = "../.old/content/reddit";
 const outDirectory = "../dist/";
 
 // ================================================================
@@ -39,8 +37,7 @@ const markdownStripper = new MarkdownStripper();
 const slugger = new Slugger();
 const tocGenerator = new TocGenerator(slugger);
 const componentLoader = new ComponentLoader(fileSystem, contentPath);
-const redditCommentParser = new RedditCommentParser();
-const redditCommentsGenerator = new RedditCommentsGenerator(componentLoader, redditCommentParser);
+const redditCommentsGenerator = new RedditCommentsGenerator(componentLoader);
 const nodePackage = new NodePackage(fileSystem);
 
 // articles: exclude reddit- pages
@@ -74,7 +71,7 @@ const injectors = [
     new IndexCardsInjector(articlesCardsGenerator, "articles"),
     new IndexCardsInjector(archiveCardsGenerator, "archive"),
     new CommentsInjector(rootUrl, componentLoader),
-    new RedditCommentsInjector(fileSystem, redditCommentsGenerator, redditSourceFolder)
+    new RedditCommentsInjector(fileSystem, redditCommentsGenerator, contentPath)
 ];
 
 // ================================================================

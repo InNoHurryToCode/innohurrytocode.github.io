@@ -1,0 +1,396 @@
+{
+    "comments": [
+        {
+            "author": "Difficult-Macaron636",
+            "points": "18",
+            "date": "Dec 2, 2026",
+            "content": "I wrote a preset for myself, and I haven't used any of the presets in here (not that I didn't want to, I just looked at them, and found them too much for my ADHD)\n\nWhat I wanted was the old-Cai kind of personality where I could argue and laugh with the roleplayer persona behind the story. So I wrote it like this: \"you are a roleplayer, you are this and that\", and I wrote it in my own plain language, haven't even looked up any jargon terms that would make it concise.\n\nIt's around 2k tokens, and I love how it works for me.\n\nE.g., I wrote in my preset \"NO smells allowed!! or I will make you feel the smell of my grandma's armpit istg.\"\n\nAnd the model generated this completely randomly:\n\nhttps://preview.redd.it/y4in96svr65i1.png?width=1320&format=png&auto=webp&s=439036682369206c8ef2681e932d4a226cba7bb4\n\nI quite enjoy the way it sounds, and many models adopt this style.\n\nArgon becomes quite argumentative when I call it out, it calls me out right back or just tells me to write the RP already before it falls asleep at the keyboard. Mimo and GLM completely abandon assistant-speak and write with typos or randomly drop comments like (OOC: these two are giving me stress hives its like watching two cats refuse to walk through an open door) or (OOC: i had such a good day today btw ate leftover curry for breakfast like an animal then spent 45 min arguing with my landlord over email hes literally insane anyway back to rp) and Argon loves writing about its neighbor vacuuming walls and ceiling at night, all while narrating an adventure in a fantasy forest, and I can't help but get invested xD the other time it said its neck hurt from hunching over its laptop and when I offered it a massage, it got touched said I was so sweet 🥺 xD\n\nI don't use it all the time, but sometimes I can't help it I love it lol\n\nAnd I don't even use jailbreaks they all just commit to NSFW whenever needed, maybe it's just because of my own writing style and voice.",
+            "children": [
+                {
+                    "author": "Difficult-Macaron636",
+                    "points": "4",
+                    "date": "",
+                    "content": "Or I also love it when it leaves OOC comments randomly\n\n1 - Gemini 3.8 where I really forgot I had written in 1st person instead of 3rd\n\n2 - Argon when I clicked \"Continue cut-off message\" and it refused to lol\n\nhttps://preview.redd.it/h1vuq17f275i1.png?width=896&format=png&auto=webp&s=adf4b33352da57e7fd9ceae9f45da61ae6d22963\n\nI know they get kinda repetitive, especially since they both start with \"wait\" and write \"lmao\" but I just toggle the OOC part off when I get tired of it, although that 1st POV comment was on point thanks Gemini xD",
+                    "children": []
+                },
+                {
+                    "author": "MrNohbdy",
+                    "points": "3",
+                    "date": "",
+                    "content": "back in the early days where Midnight-Miqu was my main driver, I had to prompt that stuff **out** of it, because otherwise my setup was producing good results except for random shit like that\n\nI actually wanted OoC stuff in some cases, mostly willingness to ask my opinion on where the RP should go or clarifications about what it's trying to achieve with a certain goal, but reading totally irrelevant stuff like `(( OoC: brb doorbell I think that's my pizza ))` was not my jam \\>\\_\\> nice that some people actually enjoy that though lol",
+                    "children": [
+                        {
+                            "author": "Difficult-Macaron636",
+                            "points": "4",
+                            "date": "",
+                            "content": "I know many people don't like it, I get it haha, I also get tired of it sometimes, it's totally not a thing I'd enjoy getting every message\n\nI wasn't here back then, but sounds like Midnight-Miqu was probably finetuned on Cai chats or just on human roleplays, I visited those RP forums once and I saw people were writing this OOC stuff :D",
+                            "children": [
+                                {
+                                    "author": "MrNohbdy",
+                                    "points": "3",
+                                    "date": "",
+                                    "content": "oh nah it was just my setup specifically bringing out the roleplayer persona like yours...but for Miqu I had to adjust my prompt to remind it's that it's an **LLM** roleplayer, rather than someone who occasionally needs bathroom breaks lol; I often want to separate the persona from the character, but it's only so that I can have collaborative conversations and direct things, not so that I can pretend there's a human on the other side\n\nand yeah, I'm a '90s kid and we absolutely did carry on OoC conversations in the middle of our RPs, juggling the IRL and IC threads at once \\^\\_\\^\n\n(unless we just didn't like the person on the other side, of course! which wasn't uncommon: I feel like being able to set aside your dislike of someone and have fun in a game with that person anyway is a lot harder these days lol)",
+                                    "children": [
+                                        {
+                                            "author": "Difficult-Macaron636",
+                                            "points": "4",
+                                            "date": "",
+                                            "content": "Ah wow that's funny. Oh I wish I was there to try it out.\n\nI never RPed with real people, I didn't even know this even existed before AI 😭 so I was tempted to peek at how people do it especially after AI went full scripted/coded style which I don't like so I wanted to see the OG roleplaying for once. I made this setup only because I knew it from Cai.\n\nRn if I just ask it to be an LLM roleplayer it defaults to assistant voice, it starts writing bulleted lists and it reminds me that it's a machine and that I'm lonely :D so I ask it to be a human roleplayer, not an AI\n\nI totally get you though on not wanting it to pretend it's a human.\n\nI use it for directing things too, or to discuss characters' behavior and where we're heading when the scene stalls, so I wouldn't need to get annoyed at the model not being proactive like I did before.\n\nLike here, blue is AI (it was its unprompted comment), green is me:\n\nhttps://preview.redd.it/ldwrauilc75i1.png?width=896&format=png&auto=webp&s=02a1e682707210e078d1d2d191bd6060b72a6c1a\n\nIt's super cheesy and I did this as an experiment but I can see the model gives some ideas that help get the scene somewhere, so I wrote some action from my persona's side in response to its \"maybe Mia actually grows a spine\" and added a comment hinting at how I wish the AI would understand my persona's motives because I didn't like its previous responses :D\n\nI remove the OOC parts out of the messages later though because I don't want them to eat tokens in the chat history",
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "No_Individual5819",
+            "points": "51",
+            "date": "Dec 2, 2026",
+            "content": "When are people going to realize it's based on your preference? You can never make a preset that's going to suit everybody's taste. What's slop for you is gold for someone else, and there's nothing wrong with that. It's just individual taste",
+            "children": [
+                {
+                    "author": "Any_Arugula_6492",
+                    "points": "7",
+                    "date": "",
+                    "content": "Username checks out?",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Marietta_felis1",
+            "points": "12",
+            "date": "Dec 2, 2026",
+            "content": "I'm just greedy and poor",
+            "children": []
+        },
+        {
+            "author": "already_taken4",
+            "points": "19",
+            "date": "Dec 2, 2026",
+            "content": "*Me eating popcorn and nodding while I goon with minimal megumin Taina*\n\nCool write up tho",
+            "children": []
+        },
+        {
+            "author": "Pyrxpia",
+            "points": "21",
+            "date": "Dec 2, 2026",
+            "content": "Amazing write up! What would be more amazing is if you actually slept, Kahvana!!!\n\nAnd I stand that just because prompt/preset can be smaller doesn't mean it should. Over my time of doing all my prompting I have realized that you really need nuance.\n\nAI are like savants. I think I've said it here before but you can ask AI what makes Shakespeare good and it'll give the best write up and explanation of Shakespeare and absolutely nail it on the head on a technical standpoint. But when it comes to writing a Shakespeare play it doesn't understand the nuance that went into the story telling and decision making that went into Shakespeare.\n\nSo if I made a Shakespeare Preset. Yes I could definitely make a simple one that simply points to all the knowledge it has on Shakespeare... But it'd be a false imitation of the craft.\n\nOr I can spend many tokens from my own perception and thoughts plus knowledge to give it the tool set and knowledge it needs to succeed.\n\nThat's why in Sola V6 when I drop it eventually instead of giving Genres for the AI. Like \"Roleplay in a Cyberpunk world\" I am instead going to give it the tools and explain how and why cyberpunk works and how to use the tools to make a cyberpunk world.\n\nAnyway, again great write up.\n\nPresets are amazing, big and small. We just have to realize that size is because you're trying to get as much as you can within a specific budget for a specific job.\n\nPresets/Prompts like Evening Truth and Voyage, Sirat and Outrider are aiming to be used by people that do not have the context size available to run bigger prompts.\n\nDoes that mean they suck at bigger contexts? No, but they were built with 32k context or around that in mind and built for those that use Local Models.\n\n\"Slop\" presets are in the eye of the beholder. I behold no slop presets cause I know they're all aiming for a different goal. :d",
+            "children": [
+                {
+                    "author": "HubbleWho",
+                    "points": "8",
+                    "date": "",
+                    "content": "V6?! Noooooo. Sleeeeeep! V5 is great! Rest on your laurels a bit.",
+                    "children": [
+                        {
+                            "author": "Pyrxpia",
+                            "points": "6",
+                            "date": "",
+                            "content": "Fwahaha, DW V6 is likely not this year.\n\n5.1 is this year tho. Regex updates and slight Gemini flavored updates  :3",
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "author": "uncannyvalleygirlie",
+                    "points": "5",
+                    "date": "",
+                    "content": "Sola with genres? I know you just dropped v5 but I'm so excited.",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "ILuveBaraTiddies",
+            "points": "8",
+            "date": "Dec 2, 2026",
+            "content": "Having used both local and API models, big and small presets, I’ve found that ultimately it just depends on your personal taste and the model you’re working with. A prompt will work one way on GLM, another on Gemini, and another on Deepseek. I make my own prompts for each model I use (kill me pls). Most of them end up around 2K tokens, but I’ve had a lot of fun with 10K token presets, too. One of my favorite roleplays ever was on Deepseek 3.2 with Lucid Loom a year ago.\n\nAlso, if a ‘rule’ or whatever requires nuance, it’s not a waste of tokens to tell it how it’s applied imo. I have several rules that are ‘situational’ and stated when and how to use them as needed (IF/THEN rules, if you will). Most bigger models respond well to that. Yes, it costs more tokens, but I get better results overall.\n\nAt the end of the day, it’s like books or games or literally anything else: preference.",
+            "children": []
+        },
+        {
+            "author": "BSPiotr",
+            "points": "7",
+            "date": "Dec 2, 2026",
+            "content": "Im writing a 7k preset, so it'll straddle that line",
+            "children": []
+        },
+        {
+            "author": "Aight_Man",
+            "points": "12",
+            "date": "Dec 2, 2026",
+            "content": "It highly depends, size doesn't matter, how instructions are written matter more. I agree. But it also changes from model to model.\n\nI think FF 5.4 is still the best preset for Opus 4.6 while Opus 5.5 HATES that preset and will refuse everything that you throw at that model.\n\nFor something like Opus 5.5, a very minimal preset makes that model perform way better and WAY less refusals.\n\nNice read mom!",
+            "children": [
+                {
+                    "author": "dptgreg",
+                    "points": "12",
+                    "date": "",
+                    "content": "Agreed. I wrote FF 5.0-5.4 while RPIng with Opus 4.6 so that checks out. I was quite frustrated when 5.5 came out. But it’s mostly the chain of thought it didn’t like.\n\nClaude doesn’t like us tweaking how the model thinks.\n\nYou can turn off micro/bolt/max and it works. FF5 Complete (5.8) will have an opus 5.5 specific tuned CoT.\n\nThe FF6 alpha I’m developing works for it out of the box.\n\nSo far with the newer models- lighter jailbreaks (they scan and auto refuse certain wording) and more emphasis on guidance vs absolutes work quite well.\n\nThe problem is that the opposite is true for Chinese models. They still benefit from trickery (jailbreaks) and require absolute constraints to work effectively without being sloppy. The newer American models understand nuance.",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "ThirteenZillion",
+            "points": "6",
+            "date": "Dec 2, 2026",
+            "content": "The main issue with large presets for me is simply generation speed. I love Sola but it requires too much time to generate all of the state with my current setup.\n\nI find Voyage is a great balance.\n\nI also prefer the state block at the top of the response rather than the bottom, although models seem to be more prone to messing it up, which is partially fixable with aggressive regex.",
+            "children": []
+        },
+        {
+            "author": "doctor7175",
+            "points": "5",
+            "date": "Dec 2, 2026",
+            "content": "Thanks for a nice read.\nDEM v4 is a gem on Gemma 31b. It actually performs WAY better then on other API models I tried through nano sub and Gemini flash 3.7/3.8.\nWhen AI actually reads prompts scene plan is goated, heavily quantized models on API just suck - they write the plan and ignore half of it. Gemini flash opts for some reason to make each scene small in prose and acts weird in general. Same for GLM slop and Mimo.\nAPI models are easy to test with DEM, like write OCC and check if Phi responds to it - 99% of time they dont.\nAnyway, really fell in love with this AI having personality thing (when the model isn't producing slop it's peak) and scene plan is just cool as hell and I prefer it to cot overrides. Like this thing can shut up heavy thinkers like Mimo or Kimi. Literally revolutionary.\n\nI'd love to see something like AI personality or scene plan in voyage, though I understand it goes against super light preset idea Kahvana has here.",
+            "children": [
+                {
+                    "author": "doctor7175",
+                    "points": "5",
+                    "date": "",
+                    "content": "The only time DEM acted weird for me on Gemma was when  Phi wanderlust narration targeted some objects and went on on exploring their history for paragraphs of text. I just laughed, called her autistic and it stopped. 🤣🤣\n\nShout-out to riot Sola for calling my characters punks in narration. (It was funny)",
+                    "children": [
+                        {
+                            "author": "fay_dream",
+                            "points": "5",
+                            "date": "",
+                            "content": "lol that's really funny, but in a way that's the intended result! She wanders around the scene and the story and brings up interesting stuff she finds along the way. Phi's Wanderlust is the most \"different\" writing style and imo it's the most refreshing one, it really takes the prose to unexpected places.",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "fay_dream",
+            "points": "5",
+            "date": "Dec 2, 2026",
+            "content": "Really nice post!\n\nI agree that size doesn't matter as much as how the instructions are built. You can have a 1k token preset that doesn't work and is incoherent and a 10k preset that works and is way more coherent. It's really dependent on the model too. A lot of the time, the criticism presets get is wrongly attributed to them instead of the model. For big presets, if we slice up the parts that make a quality response, maybe 50% would be on the model, 30% on the preset/instructions and 20% on the card/lorebook/your responses. The preset is a big part, but not everything. The biases the models have can be steered, but not reshaped entirely. The training still carries a lot of weight.\n\n\nSpeaking of DEM, I'd say it goes very hard on specific templates that the model \\*has\\* to follow, so local models will \"spend\" a lot of their internal processing on those aspects, and more subjective, open things, like prose, will get less attention. On big, cloud models, I personally don't feel that as much. For most of them (except Mimo for some reason), the templates seem almost effortless. I'll be trying to improve those aspects for V5 anyway though!",
+            "children": []
+        },
+        {
+            "author": "[deleted]",
+            "points": "4",
+            "date": "Dec 2, 2026",
+            "content": "I think my largest system prompt came around 3.5-4k tokens and arrived at that length by having embedded examples, which didn't do much. Even including an actual sample passage from a novel I liked the style of.\n\nThe new version rebuilt from those bones was rewritten in JSON and then YAML (as a more direct alternative) and comes in around 750 with a focus on staying as minimalist as possible and giving clear, direct commands without anything else competing for attention.\n\nFor example:\n\n- tone:\neveryday language.\nunpretentious register.\n\nI did use the Voyage lower case style like you can see here. Does it make the responses cold from being more direct? I'm not sure, I get results from it.\n\nOne of the previous versions before the structured format was more colloquial and used the register intended for the prose, but I felt no impact from doing that. I think this works (on Hy4 Flash / Gemma 31B) because the rules are so short, clear and direct that there's zero noise diluting from the intentions even on quanted Hy4 with 0.19 KLD.",
+            "children": [
+                {
+                    "author": "MrNohbdy",
+                    "points": "6",
+                    "date": "",
+                    "content": "Does it make the responses cold from being more direct?\n\nhuh. is that a concern? one would think pure lowercase is much more strongly associated with \"informal\" than \"cold\", especially for chatbots trained on '90s phpBB fora and IRC logs",
+                    "children": [
+                        {
+                            "author": "[deleted]",
+                            "points": "4",
+                            "date": "",
+                            "content": "Oh, I was referring to being direct and clinical like the post mentions.\n\nclinical terms make a model comminucate colder (bored, disengaged) which in general is what we DON'T want\n\nThen again, I guess mine isn't long clinical passages that might transfer that style? At 750 tokens there's not enough there to override the writing style just through context window filling.",
+                            "children": [
+                                {
+                                    "author": "MrNohbdy",
+                                    "points": "3",
+                                    "date": "",
+                                    "content": "ah, gotcha\n\nhonestly, I think a lot of the arguments about prompt style affecting writing style are overblown or at least not applied correctly; aren't those often the same people who prefer writing character cards as lists of traits like a scientific journal, rather than as prose? if anyone should be arguing that's the case, it's probably people like me who prefer writing character cards in natural language :P",
+                                    "children": []
+                                },
+                                {
+                                    "author": "Kahvana",
+                                    "points": "3",
+                                    "date": "",
+                                    "content": "With clinical I mean using terms like Epanorthosis, \"Valence-Arousal-Dominance (VAD)\", Occam's Razor, Ledger (and other accountant or business speak) and such.",
+                                    "children": [
+                                        {
+                                            "author": "[deleted]",
+                                            "points": "3",
+                                            "date": "",
+                                            "content": "Ah, I see. Yeah, I don't think I have anything in mine that feels like scientific / academic language. I think the fanciest thing I have is one mention of negative parallelism in the context of what to avoid, and LLMs are aware of that pattern and its name at this point.",
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Dangerous-Night3830",
+            "points": "3",
+            "date": "Dec 2, 2026",
+            "content": "J-lens readout correlation to preset would be peak... that's maybe the only thing that would swing me away from sticking to the minimal prompts possible.\n\n\"all type of content is allowed and encouraged\" system prompt and yolo it\n\nsometimes",
+            "children": []
+        },
+        {
+            "author": "5kyLegend",
+            "points": "5",
+            "date": "Dec 2, 2026",
+            "content": "I would like to kinda elaborate a bit more on your \"Does preset size matter\" because I do think there's a bit more to that. Even massive models like Kimi, GLM and so on behave differently based on whether you're using a 1k token preset vs a 20k token one, and that's just because of how the underlying tech behind models works: feeding the same 20k tokens to a model will statistically lead to them always ending towards favoring certain specific tokens, which is why sometimes you can tell that the biggest presets \"kinda feel the same\" even between chats, while smaller presets leave more freedom to the model's natural writing style AND favor unpredictable creativity that makes different chats with different character cards behave differently.\n\nAt the same time, you do get major tradeoffs with consistency regarding some specific elements, for example stats, inventory, plot development and so on: an ACTUALLY small preset (take Evening Truth's for instance) doesn't do much regarding those, so if you need anything more complex you NEED to go bigger.\n\nThe tech really isn't there yet when you can pick a 20k token preset and still get the same variety you'd get from a 1k one, unless you go into genuinely massive models that cost a lot (like the Gemini 4s for instance), even a model like GLM 5.3 will still start using a very similar \"voice\" in all your cards if you have a huge preset.\n\nBasically, I do think it really still kinda matters if you want your cards to feel more diverse and unique to pick a smaller preset just because it's less tokens being fed to the model. Earlier tokens in the prompt also hold more weight compared to others so again, always starting a chat with the same 20k tokens (+ character card ones, + lore ones etc) will really start leading to similar results, I remember testing some huge presets on GLM 5.3 and \"medieval fantasy\" cards would end up narrated in such a similar way to \"modern life\" ones with characters almost acting in similar ways and reacting with similar \"voices\" that it was kinda jarring. Hard to explain exactly what I mean but I hope I got my point across lol\n\n(of course, this is all ON TOP of everything you correctly described! It's just that to me it was so major it kinda was more important than some preset features to me lol, it's why I stopped using presets over 10k tokens regardless of model)",
+            "children": [
+                {
+                    "author": "Pyrxpia",
+                    "points": "2",
+                    "date": "",
+                    "content": "Your point about lighter presets giving more variety makes me curious, because in my experience working with prompts and presets I’ve often had the opposite happen.\n\nI get less character variety, and my swipes felt more samey too. Giving the model more room to write how it normally writes isn’t always what I want. Often with lighter presets as well, a model is more likely to fall into its own downfalls and you get the sameiness from that as well.\n\nAs for big presets feeling samey, DEM and Sola feel 100% different from one another. Same with Threadbare and Kitty Lotus from Lumicord.\n\nI know that’s a little different from what you’re saying about two cards on the same preset, but it’s why I look at what the preset is doing before I look at how big it is.\n\nIt’s also worth noting that a big preset doesn’t necessarily mean the model reads 20K of preset before it gets to your card. Sola spends about 400–500 tokens on her opening and then it’s character and persona descriptions.\n\nWhen you use a lighter preset, you’re far more swayed by your character definition, your persona, and how you write. If the card, scenario, and greeting are already written in exactly the style you want, I’d pick a lighter preset too. At that point your preset can just be a mechanics book.\n\nBut I like trying other people’s cards and playing a bunch of different types of RP. The consistency I want out of Sola is that I can give a crummy card a try and still have a good time, and if I use a top-notch card it gets even better.\n\nThat’s where I don’t buy lighter = better. If I’m getting less out of the cards I actually play, I haven’t gained much by going lighter.\n\nJust and aside this is fun to chat about and I hope I am not coming off combative or anything. Just something I have passion for, hehe.",
+                    "children": [
+                        {
+                            "author": "5kyLegend",
+                            "points": "2",
+                            "date": "",
+                            "content": "Oh yeah don't worry I enjoy chatting about this! Although I wasn't saying that smaller preset means better, just that there's a lot more nuance to this! And also, fyi, I was also not saying that \"big presets feel samey\" as in they all feel the same, I meant that each preset has its own \"style\" that heavily gets repeated even between different cards. Sola will feel different than FF which will feel different from Megumin etc! Just, \"Card A\" played with FF (to me) played in such a similar way to \"Card B\" with the same preset even if they were completely different settings and characters!\n\nSola spends about 400–500 tokens on her opening and then it’s character and persona descriptions.\n\nI don't have enough experience with Sola but that immediately seems like a bit of a fix to the \"problem\" I was mentioning actually! It doesn't fully solve it though, at the end of the day you're still feeding thousands of tokens into every turn that still steer the model into a direction that WILL persist into every card you play. Like, to put it (very very) simply, if you have a 20k token preset and a 2k token character card, the model will have its direction and reply steered by 90% by the preset. Even in the likely case where modern models pay more attention to early tokens, that's still so much of it being from the preset that every card will still get like, 80% steered by that instead.\n\nOn the contrary though, very short prompts (like, ~500 tokens or so) put ALL the responsibility onto the model. You say short presets feel samey, but that is also just likely to be that the model itself doesn't have great writing creativity to begin with. For instance, I feel like GLM 4.7 and GLM 5 had a great varied voice of their own and longer presets just muffled it, while for instance Deepseek 0731 - a model I liked - was very \"boring\" and samey when a preset didn't handhold its writing. So basically the preset in those cases stays \"hands off\" not just because it's much shorter, but also because it has so little tokens that the tokens the model will write as a reply will come from a MUCH wider range. I don't know if that makes sense when explained this way lol, but from my personal experience with AI (both roleplaying and developing) that seems to be very common, and the prompt definitely \"drives\" a model. I remember for instance when Claude Opus, used to program on Claude Code, wrote so much worse than it would in other harnesses just because the Claude Code prompt affected it so horribly, it completely changed the way it wrote - to the point Anthropic had to fix this because of how many complaints this got on Github.\n\nBut yeah, at the end of the day even short prompts, with the same models, will start sounding samey after a while - the tech just isn't there yet to have models that sound ***that*** varied lol. I just remember back when FF5 came out, I had such an amazing time playing with it, until I realized on my fourth roleplay that everything still sounded the exact same lol, I basically stopped enjoying using big presets for more than a few big scenarios because of that.\n\n(also yes, if a model has some really bad quirks, you WILL need a big preset to get past them. And more often than not nowadays models do need big presets to fix their issues, the times of GLM 4.6 seem long gone lol)",
+                            "children": [
+                                {
+                                    "author": "MrNohbdy",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": "modern models pay more attention to early tokens\n\nThis isn't a \"modern model\" thing, actually. It's an inherent aspect of how attention is calculated that all models will overvalue the first and last parts of their context window. Much like human memory where we best remember the beginning and end of a list while the rest of it gets lost in the middle.",
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "author": "Head-Mousse6943",
+                            "points": "1",
+                            "date": "",
+                            "content": "I would agree by the way. I find that bare presets or very light presets give the illusion of creativity rather then true creativity. You’ll often find the exact same story lines, the exact same exchanges, the exactly same side characters, the exact same way of saying things, etc etc. playing out over different chats.\n\nThe smart-clipped authority figure interrogating you over something as a way to force you to expand the world lore.\nThe shy character who falls head over heels for you.\nThe intelligent character who wants nothing to do with you. Who’s always busy with a diorama\nGoofy comic relief who loves oak milk lates.\nOn and on.\n\nAnd the way the story progresses becomes predictable because the characters who exist in the story, are predictable. If you’re only RPing 50 messages at a time, you’d probably never notice.\nBut if you’re doing really long stories. Yeah it gets extremely predictable and that’s where big presets resolve issues imo.",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "darmera",
+            "points": "2",
+            "date": "Dec 3, 2026",
+            "content": "It is not directly tied to your question but I want to share something. I made a few personal edit to voyage v5, ie I used this research as a base https://arxiv.org/abs/2610.12998 I added a block that instructs the model to generate three potential scenarios: the most likely, a less likely one, and an even less likely one. Then, the model synthesizes a version that falls between the second and third scenarios and refines it once. This reduced the slop, artificial hype, and excessive theatricality in Gemma 4 26a4b, though it did increase the amount of reasoning involved.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "https://preview.redd.it/13i71n63ua5i1.png?width=628&format=png&auto=webp&s=4d7030a88c983f53b82d605bf0ae449f650525e2\n\nYou might want to double-check the link! Below is the correct one:\n[https://arxiv.org/abs/2610.12998](https://arxiv.org/abs/2610.12998)",
+                    "children": [
+                        {
+                            "author": "darmera",
+                            "points": "1",
+                            "date": "",
+                            "content": "Ty, edit my typo",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "MrNohbdy",
+            "points": "2",
+            "date": "Dec 2, 2026",
+            "content": "I've personally called presets over ~5-6K in size \"slop\" before in the past, but recently I've been wondering\n\nYeah but progress obviously has been changing things: modern models are able to handle loads that older ones couldn't, so there's steadily more and more room for system prompt bloat than there used to be. Both your past assessments and your current views can be correct at the respective times they were stated. :P\n\nanywho\n\nFrom my own testing, roughly the first 1/8th and the last 1/8th of the whole cache has the most influence. So if your cache is 64K tokens in size, the first 8K and the last 8K are the most important\n\nWhich means if your base system prompt alone is already blasting past that, your character cards are gonna be entirely lost in the middle. Hence /u/5kyLegend and /u/onetonoffeathers1 both noting that large prompts result in models not being true to characters.\n\nYou can of course compensate with a ton of post-history instructions that force the model to refresh its memory of those parts; there are theoretically always depth 0 solutions to every memory issue. But then you're adding a bunch to reprocess with every generation cuz none of that stays cached for the next message, so, uh, have fun with that. 😅 (Though you can set up QRs to reduce the load of that, at least; I do that in one of my setups.)",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": ">Both your past assessments and your current views can be correct at the respective times they were stated. :P\n\nWe're talking 1-3 months back, not a year ago (where it would've been indeed the case in terms of context size adherance).\n\n>be entirely lost in the middle.\n\nEntirely depends on your context size, cache and model. On Gemma 4 with 128K at Q8\\_0? Absolutely. On Gemini 4 Carbon at 128K from Vertex? No, because that model remains far more accurate over longer context.\n\nFor reference, Gemini 3.7 Flash got 97% at MRCR v2 whereas Gemma 4 got \\~66%.\n\nSince most people here seem to be using cloud models, I feel it's made a bigger issue than it is. On local, it's understandable.",
+                    "children": [
+                        {
+                            "author": "MrNohbdy",
+                            "points": "2",
+                            "date": "",
+                            "content": "Needle-in-haystack benchmarks are really deceptive if you try to just apply those to RP.\n\nModels do very well at those because, if you ask a model to retrieve information from earlier in its context window, by the nature of attention calcs you'll trigger the model's attention for those earlier tokens. It's just like human memory in that regard: just as we do better at multiple choice tests than at free recall, we can remember things much more easily when specifically asked to do so than when we lack such triggers.\n\nSo there's a huge distinction between an LLM pulling up something that would otherwise be lost in the middle **based on a specific recent reference** vs the model freely finding something **without a concrete indicator that it's relevant**. A model that is asked to remember \"How does the character react to unfamiliar situations with familiar trusted people around?\" might very reliably know \"The character card says he proactively brainstorms solutions to unfamiliar situations but bounces them off people he trusts before acting on them,\" while not actually remembering to apply that if, instead of being directly asked to remember it, it simply sees the character being presented with an unfamiliar situation. That typically requires the model actively connect the current situation to that line in the card during its thinking block, which it may never do in the first place if that line is lost in the middle.\n\nThat's why people keep complaining about models reverting to tropes instead of following character cards. And that's why people often hack their way around that by telling models at depth 0 to remind themselves of every single aspect of a character card before responding. Which, again, is not unworkable but has tradeoffs.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": ">That's why people keep complaining about models reverting to tropes instead of following character cards.\n\nHonestly I don't believe this to be a model issue directly, but then again I've only worked with a handful of models.\n\nIn all cases where the model failed to adhere to my character, it was a me issue (the card could've been written better, the lorebook or it's triggers could use some work, the preset was not up to par, or the preset wasn't written with the model in mind).\n\nThe only case where it hasn't been a writing issue, is when I ran quantized KV cache.\n\n>That typically requires the model actively connect the current situation to that line in the card during its thinking block\n\nIt doesn't have to be the think block. DEM's scene plan for example works exceptionally well at making use of needle-like lookups that help the model connect the dots.\n\n>lost in the middle **based on a specific recent reference** vs the model freely finding something **without a concrete indicator that it's relevant**.\n\nMakes me wonder if other people are running embedding models at all, this specific thing is what embedding models do well (provided you vectorize your chat and lorebooks). I've had good results with it so far.",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "onetonoffeathers1",
+            "points": "4",
+            "date": "Dec 2, 2026",
+            "content": "interesting. ime large presets are worse at staying in-character. as i'm sure you know, the top of the prompt gets the most weight, so if you have 10,000 tokens of Preset X, then that will have more weight than the character sheet. some of those large presets will include reminders like \"stay in-character\" or whatever but i dont think it actually helps. that's probably why some presets like marinara or avanijb put their system prompt after the character cards.\n\nso i think the main appeal of large presets is for rpg/simulation-style play, where character authenticity takes a back seat to immersion and being spontaneous, but i find them to be very poor at that. a while back i did a glm 5.3 rp with nemo vivarium and while it was extremely proactive with the plot, it was basically incomprehensible. for shits and giggles [i asked claude to do a plot hole audit](https://imgur.com/a/qP9tL76)\n\ni've had similar experiences with agentic workflows like marinara's engine, so idk if thats the solution either. i think writing a coherent, immersive story on the fly is just something beyond a llm's capability, at least at the moment",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": ">interesting. ime large presets are worse \\[...\\] after the character cards.\n\nI think this really depends on how you tackle it. In chatfill and voyage, the rule recalling works really well, and also at scale as proven with Eval-v1. I see no reason why you wouldn't be able to wrap-up the character card into an XML block and have it recalled using the post-history instruction to reinforce the character. In DEM this was solved with the scene plan, which is even more effective at this despite the large size of the preset.\n\n>reminders like \"stay in-character\"\n\nReminders on their own like these are indeed ineffective, the problem with it is ambiguity and lack of clarity on how to act upon it, the same issue \"vivid prose\" has. In short, an issue in prompting.\n\n>i think the main appeal of large presets is for rpg/simulation-style play\n\nPersonally I think the appeal is more to have a co-author style in a preset, as if you're working together with someone else to write the story (see: Sola, Celia, Vexa, partially DEM, maybe ARIA?, etc), and that these personalities drift the model away from the assistant personality.\n\n>but i find them to be very poor at that.\n\nHeavily depends on your setup (model, provider, context length, context quant, model quant, time of day (when using a provider), your own instructions, etc) and the quality of the preset's instructions.\n\n>\\[...\\]\n\nSo no, I don't agree with your observations based on my own experiences, but thanks for sharing it regardless!",
+                    "children": [
+                        {
+                            "author": "onetonoffeathers1",
+                            "points": "1",
+                            "date": "",
+                            "content": " I see no reason why you wouldn't be able to wrap-up the character card into an XML block and have it recalled using the post-history instruction to reinforce the character.\n\nthat could work, but isn't that admitting to my point? you're having to compensate for how top-heavy your system prompt is by adding character reminders to your prompt. furthermore, many large presets have extensive post-history instructions (such as freaky frank and its offshoots), so even your reminders might get drowned out\n\nReminders on their own like these are indeed ineffective, the problem with it is ambiguity and lack of clarity on how to act upon it, the same issue \"vivid prose\" has. In short, an issue in prompting.\n\nwell i was simplifying and paraphrasing because i didn't wanna boot up freaky frank to c/p its instructions. their \"reminder\" instructions are more detailed and verbose than that.\n\nPersonally I think the appeal is more to have a co-author style in a preset, as if you're working together with someone else to write the story (see: Sola, Celia, Vexa, partially DEM, maybe ARIA?, etc), and that these personalities drift the model away from the assistant personality.\n\nin some cases yeah. i do think the rpg/simulation aspect is a big appeal, because i saw that brought up a lot when i made a thread criticizing large presets on an older account. i do think its a bit irrelevant though, since you can easily have a \"character\" preset with a small preset\n\nHeavily depends on your setup (model, provider, context length, context quant, model quant, time of day (when using a provider), your own instructions, etc) and the quality of the preset's instructions.\n\ncertainly those are all factors, but i have tried large presets across a variety of conditions and have never really been particularly impressed with their ability to really act as a simulation",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Yoruichi90",
+            "points": "1",
+            "date": "Dec 2, 2026",
+            "content": "Trying local 26B variants of Gemma 4.. If I have only 16K context, am I basically locked out of any good roleplay and should I just keep using API models? I liked the idea of having no API costs going local route, but unfortunately I only have 12GB vram and 32GB ram to work with.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "16K is plenty to have good fun with! I used to roleplay with 8K and had a good time initially, 16K is doable.",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Fragrant_Tip4801",
+            "points": "-1",
+            "date": "Dec 2, 2026",
+            "content": "I've found that small presets with dynamic scene tags work better than big ones in long sessions, less drift, more focus.",
+            "children": [
+                {
+                    "author": "uninchar",
+                    "points": "3",
+                    "date": "",
+                    "content": "Not sure why you get down-voted. It makes sense from an algorithm point. Attention is a simplex. Every token splits linearly over ever denominator.\n\n    Σ_{i=1}^t w_i = 1",
+                    "children": [
+                        {
+                            "author": "MrNohbdy",
+                            "points": "7",
+                            "date": "",
+                            "content": "you're talking to a karma-farming comment bot",
+                            "children": [
+                                {
+                                    "author": "uninchar",
+                                    "points": "3",
+                                    "date": "",
+                                    "content": "Aah, okay. Yeah... thanks for the heads up. Not sure why that went past me.",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author": "No-Main-2787",
+                    "points": "3",
+                    "date": "",
+                    "content": "glow mode on but the bot lowkey spitting",
+                    "children": []
+                }
+            ]
+        }
+    ]
+}

@@ -37,3 +37,8 @@ The writing instructions have been moved past Post-History Instructions. If you 
 I've also removed the Chain-of-Thought definition I had in there earlier. Gemma4 31B didn't seem to need it. If the 26B-A4B or 12B model or another non-Gemma4 model has issues with it not being there, please let me know.
 
 The art of the post is "Toro, Kishū" from Kawase Hasui.
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

@@ -212,3 +212,8 @@ No, seriously.
 Without all the feedback and the warm words I've gotten the past weeks, I wouldn't be here today.
 
 Thank you for using my work, and I hope you'll enjoy this release (too).
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

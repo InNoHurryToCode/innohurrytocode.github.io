@@ -108,3 +108,8 @@ What matters most is writing the instructions in a way the model can easily unde
 ## That's it for now!
 
 Thank you for reading my ramble, and I hope it was insightful to you!
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

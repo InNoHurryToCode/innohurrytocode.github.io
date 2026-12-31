@@ -1,0 +1,345 @@
+{
+    "comments": [
+        {
+            "author": "Correct-Resolution91",
+            "points": "22",
+            "date": "Oct 20, 2026",
+            "content": "This is... super useful. Thank you very much for this, and I hope to see further insights into what, so far, has been largely a blackbox to me.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "6",
+                    "date": "",
+                    "content": "You're welcome, It was fun to do the writeup.\n\nIn case you want to learn more, I've written a basic guide here:\n[https://www.reddit.com/r/SillyTavernAI/comments/1wnv6d7/beginner\\_series\\_creating\\_your\\_own\\_preset/](https://www.reddit.com/r/SillyTavernAI/comments/1wnv6d7/beginner_series_creating_your_own_preset/)\n\nIt also contains many links to previous prompt discussion posts, my presets that (almost always) include findings, and generally contain comments from other preset makers as well.\n\nHopefully it'll motivate others at some point to learn and write posts like these too.\n\n\\[edit\\] I’ve just finished writing more info on the inner workings!\n[https://www.reddit.com/r/SillyTavernAI/comments/1xbfqpi/discussing\\_prompting\\_techniques\\_october\\_3/](https://www.reddit.com/r/SillyTavernAI/comments/1xbfqpi/discussing_prompting_techniques_october_3/)",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "ILuveBaraTiddies",
+            "points": "9",
+            "date": "Oct 20, 2026",
+            "content": "First off, thanks for making these threads. They’re super helpful, and reading them is always interesting. Ive been curious about J-Space stuff since you mentioned it in your last post, so this was a good read.\n\nVoyage is a wonderful preset. Been using it since it was ‘Moonlight’. I use it with Gemma/finetunes and I’ve added a few pieces of it to my personal presets for Opus and Argon. The ‘separate User/Model from {{user}}/{{char}}’ framing & ‘Affirmations’ have been especially effective in my tests! The writing is less stiff and they’re less likely to give me plot armor. Also indirectly helped with secret management, strengthening my ‘no omniscience’ prompt.\n\nI write my own preset for every SOTA model I use (with a few core rules I use in all of them), and tweak a Gemma-specific one for every Gemma finetune I use. I usually do slow-burn, character/plot-heavy roleplays.\n\nThat being said… I’ve been testing Argon and Opus 5.5 out after using GLM models for a year. Some findings:\n\n**Argon:**\n* I really love its writing style!\n* It’s not as censored as people say as long as you don’t do NSFL (I do not) or trip the filter with keywords (see next point). Even then, it has no problem writing realistic injuries during combat scenes or generating NSFW.\n* The filter is likely being triggered by specific keywords. For example, I had the word ‘erotic’ twice in one section during an NSFW test and that was making it go berserk and refuse even basic stuff, literally citing it in refusals. Check your prompt for explicit keywords and remove them for Argon.\n* Gemini follows prompts to the letter, sometimes too well. So a prompt like “don’t give me plot armor and enforce consequences” resulted in my chubby persona breaking a floorboard(???) and getting hurt in a post apocalyptic RP. Thanks, Gemini.\n* That said, it’s very smart and very knowledgeable of world terms (it *is* a Google model). If you want it to do something, there’s probably an example it can use as framework (e.g. `Injuries should be narrated clearly, not euphemistic but also not gratuitous. References: *Re:Zero* (psychological), *Blood Meridian* (physical).` has been working for me, but needs far more testing before I’d suggest using it. This is just an example. Pull positive examples of what you WANT to see from media you like!\n* Voyage v5.1 works great with it!\n\n**Opus 5.5:**\n* Very pleasing writing style. I hated Claude’s writing style in every model (besides 3.7) so much. This is the first I’ve liked since then.\n* Prone to repetition on longer roleplays. Can be fixed with prompting and by editing bot replies. (And a post history reminder).\n* Needs more steering for positivity bias, but it’s not as bad as GLM 5.X models.\n* Voyage v5.1 also works great with it!\n\nSorry for the wall of text lol. I hope some of this is helpful to anyone messing with either of these.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "4",
+                    "date": "",
+                    "content": "Thank you very much for this! I, I sadly don't have the time to test each model, so that writeup actually helps me a great deal.\n\nAnd please, keep the long reply style if you can. I enjoyed reading it and it's quite informative!\n\n[edit] also thank you for using my work for so long! I really appriciate it!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "MrNohbdy",
+            "points": "9",
+            "date": "Oct 20, 2026",
+            "content": "good observations overall\n\nunorthodox though it is, I'm curious to see what you get when trying out **actual** bullet points (`•`) for a list:\n\n• just\n• like\n• this\nbecause those are still associated with lists in old training data while not having the baggage of being what reasoning models typically use for their own reasoning blocks",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "7",
+                    "date": "",
+                    "content": "I'm getting lower quality results on Gemma 3 12B (`checkboxes` is showing higher, other desirable traits are lower), but it's suprisingly workable.\n\nIt seems to be: `*` \\> `•` \\> `-` in terms of ranking for that model.\n\nFor Gemma 4 however I'm not quite certain, I do know `*` will remain to be best for it as it heavily uses it inside it's own output.",
+                    "children": [
+                        {
+                            "author": "MrNohbdy",
+                            "points": "2",
+                            "date": "",
+                            "content": "You said `_checkboxes` loosely corresponds to \"not putting much reasoning effort into it\"? That does match my experiences with bullets on Gemma 4, so probably the same there. That's actually what I usually want: loose guidelines, not a bunch of tokens spent reasoning itself in circles trying to adhere to every little thing. Relying on latents is usually superior for this sort of stuff IMO (note how people here complain that roleplay outputs often seem to contradict reasoning blocks).\n\nBulleted lists of guidelines have worked quite well for me on the main models I actually use, though they're bigger (MiniMax, Monstral, etc) and trained quite differently — and the latter doesn't even have reasoning training — so it's hard to say what's going on under the surface in those cases. But as long as this seems to align with my intuitions I guess I'll keep doing it lol; thanks for the test \\^\\_\\^",
+                            "children": [
+                                {
+                                    "author": "MrNohbdy",
+                                    "points": "2",
+                                    "date": "",
+                                    "content": "I also honestly just think latent reasoning is more effective than CoT reasoning for general prompt adherence in this domain. I've actually found that [filler](https://blog.redwoodresearch.org/p/recent-llms-can-use-filler-tokens) with reasoning disabled works about as well as active reasoning does for multiple models, in that regard. (Obviously I'm **just** talking about general prompt adherence; you can't beat explicit reasoning for non-parallelizable tasks, like drafting out an iterative sequence of NPC actions.) So as long as the model's paying attention to something, even as a mere 'checkbox to tick', I think it's having more impact than one might expect by just reading the CoT.",
+                                    "children": [
+                                        {
+                                            "author": "Kahvana",
+                                            "points": "5",
+                                            "date": "",
+                                            "content": "Back in August u/lsennn had this suspicion (shared in the august prompt discussion post) and is now proven right, especially with the scene plan system from Deus Ex Machina.\n\nHonestly it makes me rethink a few things, especially wondering how I'll solve NPC perspectives and personality. Voyage v5.1 has been relying too much on CoT prompts, need to think of a better way.\n\nI'll be learning a lot from Deus Ex Machina, that's for sure!",
+                                            "children": [
+                                                {
+                                                    "author": "MrNohbdy",
+                                                    "points": "1",
+                                                    "date": "",
+                                                    "content": "just so you know, lsennn is a lowercase L, not an uppercase I 🙃\n\nBut yeah, models are moving toward stronger latent reasoning capability, especially with changes like [Astra's architecture](https://www.lesswrong.com/posts/PLisnSFir8y5AHkmP/how-concerned-should-we-be-about-astra-s-recurrent). (alignment researchers are panicking because they've relied on the extremely dangerous CoT monitoring method until now despite all the obvious issues with that lol, so I'm very happy about this finally giving them a wakeup call as to how stupid that was)",
+                                                    "children": [
+                                                        {
+                                                            "author": "Kahvana",
+                                                            "points": "3",
+                                                            "date": "",
+                                                            "content": "Thank you, I couldn't see the difference!",
+                                                            "children": []
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "author": "Kahvana",
+                                    "points": "3",
+                                    "date": "",
+                                    "content": ">You said \\[...\\] ?\n\nAye! The problem with checkboxes isn't that it's not reasoning (because it will regardless of what we do), it's how it reasons. It treats it as \"checkbox to tick\" instead of actually following on the instruction as written. Or in other words, misalignment.\n\nOn the other end of the spectrum, it can also mean it'll double-check later if it complies (see Gemma 4 12B's paranoia of making mistakes). Again, also not desirable because it's worrying over it.\n\nGlad the bullets have worked well for you! And thanks for the idea, I didn't think of it, was fun to try.",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "toothpastespiders",
+            "points": "7",
+            "date": "Oct 21, 2026",
+            "content": "Really interesting! One thing I always try to keep in mind is that LLMs aren't understanding language, they're extrapolating patterns. Which is functionally really close to it but not quite the same thing. Enough that quirks like this are inevitable barring severely uniform training data. There was a similar investigation recently on the stablediffusion sub that...I seem to have lost the link for. Ugh, thought I saved that or later reading.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "Oh nice! If you can find the link, I would love to give it a read.\n\nAnd yes, your thinking is correct there!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Erragon12",
+            "points": "5",
+            "date": "Oct 20, 2026",
+            "content": "If i understood it right, then this makes most ways people write their cards bad...including me XD. About stressing the model, Voyage 5.1 tends to get (at least on 26B from my experience) lost at what was the last message with the long chats, so you're definitely up to something there. Great findings!.",
+            "children": [
+                {
+                    "author": "Erragon12",
+                    "points": "13",
+                    "date": "",
+                    "content": "So...i decided to put your findings to the test, and modified one of my character cards, i made the whole text lower case (i think i saved a little tokens and made the model less confused), but more importantly i used asterisks instead of dashes and came up with a new template for my character cards:\n\n    source: (whatever series this character comes from)\n    name:\n    nicknames:\n    age:\n    birthday:\n    affiliation: (if any)\n\n    appearance:\n    (there you can describe what character looks like, what it wears etc.)\n\n    **traits**:\n    *\n    *\n    *\n\n    **likes**:\n    *\n    *\n    *\n\n    **dislikes**:\n    *\n    *\n    *\n\n    **quirks**:\n    *\n    *\n    *\n\n    **goals**:\n    *\n    *\n    *\n\n    **example dialogues**:\n    *\n    *\n    *\n\nIf it looks familiar, that's because at the beginning i just used the template provided by Sicarius for his Nemo models, it's great and i think with this new formatting the model follows it even better and takes less time in reasoning. Things like relationships or guidelines (if a card needs them) can be added freely too.",
+                    "children": [
+                        {
+                            "author": "Kahvana",
+                            "points": "3",
+                            "date": "",
+                            "content": "That's great! Good work!",
+                            "children": [
+                                {
+                                    "author": "Erragon12",
+                                    "points": "2",
+                                    "date": "",
+                                    "content": "Ayyy, thanks! i immidiately went to work on it after reading your post, and i have to say that this one character card started writing so much better (perhaps model finally started processing examples?) and overall it's not hanging on some card details anymore, the thinking block output is really neat. Which gives me high hopes for the next version of Voyage if you intend to use that formatting system!.",
+                                    "children": [
+                                        {
+                                            "author": "Kahvana",
+                                            "points": "4",
+                                            "date": "",
+                                            "content": "I do! Currently I am trying to figure out the minimum I need to fix in behaviour.\n\nBasically, my findings so far from using the J-lens:\n\n* Formatting and wording is extremely important\n* The shorter the prompt, the better\n* Prompts must have a goal and show how to reach the goal (e.g. \"Write directly. You do this by only stating what currently happens.\")\n* Emotional priming (the \"The Unknown TTRPG\" prompt) is VERY important early on\n* Don't think of what you want, but how to get it.\n* Eliminate examples unless there is no other way (e.g. slop names).\n\nIn Voyage 5.1 I leaned too heavily on exploring. I should make it obvious in ways the model can reason about it. Exploration should be done rarely, but is important regardless.",
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "Yes, you understood it correctly!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "BewilderedBrocket",
+            "points": "3",
+            "date": "Oct 23, 2026",
+            "content": "thank you for this, and all your posts in this vein! it was super fun to read and i decided to overhaul my preset (it's only about 2k tokens so it was easy) in terms of formatting only and saw a noticeable improvement in adherence to rules. i also changed up a character card like another commenter and got improvements there. i use opus 5.5 so it definitely seems effective regardless of model (at least anecdotally)!",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Glad to hear it's working well for you!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Loose-Pineapple-4337",
+            "points": "3",
+            "date": "Oct 20, 2026",
+            "content": "Can I mix Markdown and XML in the Preset?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Yes! That is no problem",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "jawbreaker_000",
+            "points": "2",
+            "date": "Oct 21, 2026",
+            "content": "Thank you, this is great. Some of these I already noticed by tweaking around but didn't really test it. Great work",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Thank you!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "ForsakenLemon2437",
+            "points": "2",
+            "date": "Oct 21, 2026",
+            "content": "I read some of it, but I'm still confused, can I get the TLDR?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "4",
+                    "date": "",
+                    "content": "What parts are you confused about? I don’t mind explaining it in a different way.\n\nI guess the tl;dr is that normal English grammar rules can be inefficient, and that models perform better when writing in a style it prefers.",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "ShunkBear",
+            "points": "2",
+            "date": "Nov 7, 2026",
+            "content": "Do you think we can create a prompt to make an LLM write a good prompt? You will still need general knowledge about prompt engineering in head since you need to read it and analyse it, but maybe it could do better. Because, most of the time, they make terrible prompts... Also, if there is a general prompt, it opens making prompts in other language because a good prompt has do and don't and if it's in english, it's not really helpful. What do you think?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "I don't think we can right now, but never say never!\n\nThe problem is that they lack the complete picture. It's prone to making very specific rules, writing it in an unclear way, or using fake / made up terminology.\n\nThe most success I had was writing a preset with \\~100 prompts in the prompt style I wanted, then feed it into DeepSeek and instruct it to use the same style. I did had to tweak rules and examples here and there though,\n\nMy Eval v1 is distilled from that experiment. It failed in the end, but I learned a ton from it.",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Bitter_Plum4",
+            "points": "2",
+            "date": "Oct 20, 2026",
+            "content": "I'll come back to this later when I can sit down and actually read everything properly, but thank you so much, this is great and fascinating 🩷",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Would love yo hear your thought once you find the time, and you're welcome!",
+                    "children": []
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Thank you for reading!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "DornKratz",
+            "points": "2",
+            "date": "Oct 20, 2026",
+            "content": "Is that \"Social Intention\" rule good at curbing \"hovering hand\" posts? You know, where NPCs will almost touch a shoulder, or at most grab a sleeve?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "For Voyage v5.1 it was, yeah!",
+                    "children": [
+                        {
+                            "author": "DornKratz",
+                            "points": "2",
+                            "date": "",
+                            "content": "Awesome. I still have to give it a good spin, may try this weekend. Thank you for your hard work!",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "boydev",
+            "points": "2",
+            "date": "Oct 20, 2026",
+            "content": "nice article",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Thank you very much",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "ActiveAd9022",
+            "points": "1",
+            "date": "Oct 21, 2026",
+            "content": "Say u/Kahvana, is it alright if I send you a preset I use for creative writing, not roleplay in here or by DM you to maybe check for what I could change or if it even works the way it is written?\n\nI've been trying for a few days now, and when it did improve far beyond what it was on the first day, it is still not that good (give an average response)",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "I wish I had the time for it! Currently busy with my own preset and life.\n\nYou can always send your preset in any of the prompt discussion posts or by making a new post, I'm sure others can also give you just as valuable advice.",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "eternalityLP",
+            "points": "0",
+            "date": "Oct 20, 2026",
+            "content": ">The reason why is that the model only has to parse the first part of the sentence, in order to understand if it applies to what it's doing. This results in freeing up the internal workspace for other tasks you want it to do.\n\nNot how LLMs work. They don't have 'internal workspace'. The difference most likely comes from just the fact that bulk of the training material is going to be plaintext, so they're better at parsing commas than more exotic formatting.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "5",
+                    "date": "",
+                    "content": "Your hypothesis on XML tags from last year under one of my previous posts has been proven wrong, and I think you are again with the Anthropic paper I linked.\n\nI recommend you give it a read in full, particularly the gates section.",
+                    "children": [
+                        {
+                            "author": "eternalityLP",
+                            "points": "-3",
+                            "date": "",
+                            "content": "What anthropic paper linked where? I don't see any in this post?\nEdit: Oh wait, are you the guy who thinks that because paper says same word you use, it automatically supports whatever nonsense you're saying?\n\nEdit: the coward blocked me, but in general the fact that he recites papers he doesn't understand and cares more about 'winning' a conversation than truth tells you everything you need to know about how reliable any of his posts are.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "5",
+                                    "date": "",
+                                    "content": "Between the words of professional scientists with reputable backing and their credits on the line, and a rando on the internet, I take theirs.\n\nThanks for letting me know you're not worth my time.",
+                                    "children": []
+                                },
+                                {
+                                    "author": "MrNohbdy",
+                                    "points": "4",
+                                    "date": "",
+                                    "content": "[linked](https://arxiv.org/html/2607.15495v1) in the prior post, not this one",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,382 @@
+{
+    "comments": [
+        {
+            "author": "ValiantNightshade",
+            "points": "13",
+            "date": "Dec 1, 2026",
+            "content": "So here are two thoughts I've been pondering, and they are tension:\n\n1) The prose of the preset affects response\n\n2) The most efficient prompting techniques read very mechanically to me\n\nDoes anyone have thoughts on how to balance these?  One thing I'm considering is that since Dice of the Lady has a few options for prose style, write the preliminary few instructions (prose style, GM role, etc) in the specified prose style and the more mundane-rule following stuff in a stripped down format.  Does that sound workable?\n\n\nAlso, happy birthday!",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "8",
+                    "date": "",
+                    "content": ">Also, happy birthday!\n\nThank you!\n\n>Does anyone have thoughts on how to balance these?\n\nI'm starting to think that the mechanical nature matters less, but the specific individual words you use matter a lot more.\n\nWhat I mean with it:\n\nIn Voyage I write my prompt as if it is a TTRPG book. In that writing style, I prime the model to think about TTRPGs which triggers a lot storytelling. Since A-Life internally is also associated with storytelling mechanics, I get more of that pulled in.\n\nThe initial 20 lines of a system prompt seem to be the most important. I prime the model's internal workspace and functional emotions by giving creative examples upfront about various scenarios, so it'll pull in more of those concepts as it reads further down.\n\nRegulating the model's functional emotions is extremely important for the model to keep attention. When I have dry rules but creative examples, it keeps the model engaged, creative, and frames how to apply the dry rules in a creative way.\n\nAs for specific words, I heavily rely on a J-Lens (e.g. [https://www.neuronpedia.org/gemma-3-12b/jlens](https://www.neuronpedia.org/gemma-3-12b/jlens) ) to discover which words work best (trigger the concepts I want it to trigger, and avoid concepts I want it to avoid). Some things you cannot discover without a tool like a J-Lens, like how using \"Being\" has a much wider activation range than \"NPC\" or \"Character\", and how it is affected by the rest of the sentences.\n\nIt is also really important that the rules are cohesive and fit within your prompt's theme. If I write a preset about deadly gods and then suddenly about fluffy loving plushies, it gets whiplash. Either it ignores the plushies (the internal workspace prevents loading of the concept), or focusses really hard on the plushies (the internal workspace is flooded with the concept), or gets lobotomy (starts following rules exactly as written, with hard shorcutting).\n\n>prose style, GM role, etc\n\nVoyage v6 is extremely specific about it's prompt order (DEUS EX MACHINA is too, in it's own way), to make sure it aligns as much as possible with the model's attention and how models themselves interpret text. In the 3rd october prompt techniques discussion I wrote in detail about how it works, and in more practical terms inside the voyage v6 retrospective.\n\nTo quickly summerize (please do read the rest later!):\n\n1. Model's low layers parses prompt\n2. Model's middle layers corrolates concepts\n3. Model's top layers formulate response\n\nIt is also good to know that models are trained to solve problems, so they want the problem statement first with the goal, followed by constraints, and finally additional information.\n\nThat means that you want to stack your rules in a specific order:\n\n1. Prime the functional emotions, this text should also explain the grand goal\n2. Talk core rules (basic terms, division in responsibiliy, constraints)\n3. Talk concepts (dice rolling, NPC behaviour, location creation, etc)\n4. Talk trackers (how to output them)\n5. Talk prose (how to write the narration)\n6. Talk output (how to write the response)\n\nThis way the model has an easier time understanding what you're describing, and has more space left for being actually creative. Especially writing in markdown is going to do yourself a favour.\n\n...there is a lot more to it, so I encourage you to read my prompt discussion post and my retrospective!",
+                    "children": [
+                        {
+                            "author": "ValiantNightshade",
+                            "points": "2",
+                            "date": "",
+                            "content": "Thanks!",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Pyrxpia",
+            "points": "8",
+            "date": "Dec 1, 2026",
+            "content": "Voyage-MD lul!\n\nYeah, honestly with how I write my prompts and work on Sola there is very little I can do to reduce/compress her without losing a great deal of personality. And I'm not alone, Threadbare by Prolix uses the same idea of heavy personality prompting (He's able to go deeper in the voice because he has one Stella and I have 8 Sola's... Had to keep a mostly neutral tone in the prompt cause I couldn't capture the voice of every Sola mind.)\n\nYes I could use stronger words but stronger words elicit stronger feelings from the AI and next thing you know its all 100% all the time and there is no quiet time... Or there is quiet time but it's silent.\n\nCold and Warm prompting. They have their benefits and downsides.\n\nThanks for the write up and I can't wait to do the little interview and see your questions you have. x3",
+            "children": [
+                {
+                    "author": "dptgreg",
+                    "points": "13",
+                    "date": "",
+                    "content": "“Stronger words illicit stronger feelings.”\n\nToo real.",
+                    "children": [
+                        {
+                            "author": "kinkyalt_02",
+                            "points": "9",
+                            "date": "",
+                            "content": "Bro, this is what I literally built the token-saving techniques of Realistic Frankenstein Douyin Edition and the two ARIA editions around.\n\nAlso, I de-Frankensteined the preset because I thought you'd never come back and thought it makes more sense to get rid of a dying foundation than to keep it around.",
+                            "children": [
+                                {
+                                    "author": "dptgreg",
+                                    "points": "6",
+                                    "date": "",
+                                    "content": "Yeah I’ve been watching all that unfold! It makes sense.\n\nI’m still here! Just… sanely active instead of wildly invested. 😅",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "fay_dream",
+            "points": "5",
+            "date": "Dec 1, 2026",
+            "content": "I really enjoyed writing about the principles behind the Scene Plan, thanks for giving me the space! I think it's genuinely a very useful prompt concept that more people should be aware of. It's not something that Deus Ex Machina invented, but it's very central to it and it does planning in a really specific and sequential way. I'll take this opportunity to expand a bit more on how it works in DEM.\n\nIt basically outputs a sequential list of small, well-defined tasks (17-30+ rows, around 700-1200 tokens) the model has to execute. What makes it different from other CoTs in my opinion is that it does everything outside the thinking box, directly in the response by default, and executes everything the modules need and plans the whole scene creatively, without the need for checks, and dynamically: only the active modules take part in the plan, and they only output crucial, focused sentences without going in circles. The modules depend on the knowledge the rows produce, so, for example, in terms of story progression, Undercurrents Apply is responsible for applying the routes that will shape the next turn. The results are filtered by the Constraints row and passed to the Story progression row, whose job is to tie up loose ends and define the shape of the progression. Then, near the end, it reaches the Prose Plan, which decides the order of events that will take place.\n\nEvery single module has its own shape and task within the plan, so the model is always generating new context that helps build the scene and progress the story. It also handles formatting, since it chooses colors and plans out HTML/CSS snippets. This is reasoning-like, but it strips away everything that does not directly contribute to the final output.\n\nThe order is crucial: since there's no reasoning and the model can't backtrack, every step needs to build toward the next one. Prompt-wise, it's very challenging, since a simple wording change in the plan rows can make or break a module.\n\nBasically, that's the core of it. A way to build all the context the model needs without complex reasoning chains and unnecessary sentences, and in a creative-writing, authorial shape rather than the pure logic that coding requires.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "4",
+                    "date": "",
+                    "content": "Another really interesting benefit of your scene plan system is that it takes full advantage of the (upcoming) looping models:\n\n* The extra time it gets to spend thinking inside it's internal workspace, you make sure it spends thinking about writing the story (which is what we want).\n* Relying on reasoning makes looping models think about solving the story instead (which is what we don't want).\n\nI really think DEUS EX MACHINA V2 (where you introduced the scene plan) was very forward thinking for it's time, and genuinely cool to read.\n\nThank you for sharing your work and for being the co-author on today's post!",
+                    "children": [
+                        {
+                            "author": "fay_dream",
+                            "points": "5",
+                            "date": "",
+                            "content": "Thanks! I did it because I was getting very frustrated with models not following my CoT instructions, or following them but doing something else in the actual response. Or overthinking like crazy and wasting thousands of tokens and many many minutes before they even started writing the response. Then I thought: what if I disable reasoning and output what I need directly in the response? And it worked!",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "JohnMolorov",
+            "points": "3",
+            "date": "Dec 1, 2026",
+            "content": "Happy birthday!\n\nI wonder if you have thoughts on how good a preset should be before one releases it publicly. I have my own kinda crappy thing, it isn't quite what I want it to be, but I also have kinda run out of steam to keep working on it for now. I personally prefer my own preset to others, but that's likely a low bar. Do you think there's value in releasing such things to the community (I'd probably also write my thought process in creating it).",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "Thank you!!\n\nI think there is always value to sharing, regardless of the quality. It's the sharing of one's work that keeps this place alive after all!\n\nMy first preset shared here (Moonlight) wasn't that good, but we all start somewhere. It did it's niche well (a TTRPG style preset for local models) because there was nothing else like it. Once released, I got a lot of useful feedback and started iterating.\n\nSo yeah, I would be happy to see your preset in a separate post, and how it came to be. Making a mascot for it to promote it is also quite fun too. Give it a try if you can find the time!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "pornjesus",
+            "points": "3",
+            "date": "Dec 1, 2026",
+            "content": "Yay! Your series is now the best thing I look forward to on reddit. :)",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Awww, thank you!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Kahvana",
+            "points": "2",
+            "date": "Dec 1, 2026",
+            "content": "Since I've included many people in this post, below I'll ping them in groups of three so they know they have been featured!",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "u/biotechie73\nu/xwsc\nu/ValiantNightshade",
+                    "children": [
+                        {
+                            "author": "dptgreg",
+                            "points": "4",
+                            "date": "",
+                            "content": "Wait. You tagged biotechie73. What did they do?? I swear that human has always had latent talent for this stuff and I need to see what they did.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "3",
+                                    "date": "",
+                                    "content": "He did Sun Rider v2's release recently, lots of interesting stuff in there",
+                                    "children": [
+                                        {
+                                            "author": "dptgreg",
+                                            "points": "6",
+                                            "date": "",
+                                            "content": "Awesome! I’m going to dive right in!",
+                                            "children": []
+                                        },
+                                        {
+                                            "author": "ValiantNightshade",
+                                            "points": "3",
+                                            "date": "",
+                                            "content": "Gah, I haven't even gotten to trying Sun Rider v1 yet!",
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "author": "ValiantNightshade",
+                            "points": "3",
+                            "date": "",
+                            "content": "I'm totally happy to chat",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": "Awesome! Added to my list!",
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "author": "xwsc",
+                            "points": "3",
+                            "date": "",
+                            "content": "Thanks for the feature! Also it seems the link to my Simulator Engine v1.2 goes to Voyage instead. I appreciate it still!",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "2",
+                                    "date": "",
+                                    "content": "Whoops, I copy-pasted the links wrong. I've corrected it now, thanks for letting me know!",
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "author": "biotechie73",
+                            "points": "2",
+                            "date": "",
+                            "content": "Thanks for the shout-out! Also happy belated birthday!!! That sucks about your preset but hopefully, you can bounce back!",
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "u/ayaseconpl\nu/LugerCarrier\nu/Deiomo",
+                    "children": [
+                        {
+                            "author": "Deiomo",
+                            "points": "3",
+                            "date": "",
+                            "content": "Hiya! Thanks for the feature 😁 but Voyage Of Hopes and Dreams V2 is out! Might wanna update your list just in case.\n\nAlso happy late birthday! 🎂",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "3",
+                                    "date": "",
+                                    "content": "Ah! Missed it! Updating ASAP!!!\n\n\\[edit\\] Done! And thank you :D",
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "author": "ayaseconpl",
+                            "points": "2",
+                            "date": "",
+                            "content": "Thanks for a ping and a feature in your post.\nLet me share a thought about preset architecture because in prototype stages (what AyaPrism used to be before maturing into it's own thing) I was switching between standard markdown to FrankenWIRE - and I have to agree on the creativity coming from FrankenWire as I came to this same conclusion. Chasing the absolute token floor is a trap and I get why you were interested with it as a local LLM user.\n\nFrankenWIRE definitely beats bloated (important, bloated) markdown on adherence. But if a syntax forces to choose between shaving 150 tokens and letting the model actually write creatively, the syntax is optimizing for the wrong bottleneck. Attention routing > raw token floor, especially when the LLM model has to do two jobs - first, do the math on the trackers and second the creative output.\n\nAlso if you'd like an interview my DMs are open.",
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "u/kinkyalt_02\nu/dptgreg\nu/CallMeOniisan",
+                    "children": [
+                        {
+                            "author": "dptgreg",
+                            "points": "7",
+                            "date": "",
+                            "content": "So first off. I would love an interview! Throw some questions at me and I’ll answer them.\n\nSecond: TeleWire TRP is technically FrankenWIRE. I gave it two names. Why? Because while I love marketing (it’s fun) I also know people have a love hate relationship with FF. So I wanted a secondary name if people wanted to use the prompting method but wanted to technically be disassociated with my preset line.\n\nI didn’t want my prompt formula avoided just because of the Frankenstein namesake. I spent too much time and I believe in it. It’s so effective for SOTA models. (Obvs not non-SOTA)\n\nWith that said, my boo Ryah (VEXA\nCreator and co-author extraordinaire) created TeleWire TRP-AO for Vexa. It’s his little spin on my prompting technique.\n\nTeleWire TRP = Telegraphic +Wire Frame + YAML + Tag Recall Prompting. So I just called it what it is.",
+                            "children": [
+                                {
+                                    "author": "dptgreg",
+                                    "points": "8",
+                                    "date": "",
+                                    "content": "Also, you losing Voyage 7 prompted me to back up FF6: Internal States alpha. Your loss, but you saved me. So thank you. That would be a devastating loss of work. I feel for you.",
+                                    "children": []
+                                },
+                                {
+                                    "author": "Kahvana",
+                                    "points": "6",
+                                    "date": "",
+                                    "content": "Awesome! It's going to take some time for me to work out the questions, but looking forward to interviewing you!\n\nAlso thanks for the info on Telewire and FrankenWIRE's branding. Didn't know the full name before.\n\nGlad you backed up your work, and I'm looking forward to full FF6!\n\nLosing my own work is whatever, there's always a better idea that pops up soon after I worked on something. So yeah, it can only get better the more time spend thinking about it.",
+                                    "children": []
+                                },
+                                {
+                                    "author": "Ok_Strategy_2420",
+                                    "points": "3",
+                                    "date": "",
+                                    "content": ">With that said, my boo Ryah (VEXA Creator and co-author extraordinaire) created TeleWire TRP-AO for Vexa\n\nYe ye, and it's a great blend imo of token compaction + still driving attention where I want it in massive presets with complex mechanics, since that's the main thing that Vexa is trying to accomplish ;D\n\nGreat work on FrankenWire frfr. It's a godsend.",
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "author": "kinkyalt_02",
+                            "points": "2",
+                            "date": "",
+                            "content": "Please DM me so that the interview doesn't get lost in the sea of other comments.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": "Will do!",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "u/Rayansaki\nu/goonerpos\nu/Chi-Bee",
+                    "children": [
+                        {
+                            "author": "Rayansaki",
+                            "points": "3",
+                            "date": "",
+                            "content": "Thanks for featuring Shiro 😄",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "2",
+                                    "date": "",
+                                    "content": "Thank you for releasing it! What did you like most about your current version, and what would you improve?\n\n(Also, if you're down to write a retrospective, I'm happy to feature it in another post. Really enjoy reading other people's experiences in making presets)",
+                                    "children": [
+                                        {
+                                            "author": "Rayansaki",
+                                            "points": "3",
+                                            "date": "",
+                                            "content": "Honestly, I'm not much of a preset maker. Shiro is mostly my favourite things from 2 great presets (Sola and Evening Truth) cobbled together and then tested ad-nauseam to fix niggles in writing and prevent rejections, so there really isn't much to say about it. I test 100 exchanges, send the chatlog to Opus together with a few bullet points of things I liked and things I didn't like and ask it for the potential causes, make a few edits based on the feedback, and then test another 100 exchanges.\n\nI'm a big critic of it though, so I really like the visuals, but I'm never really fully happy with the writing.\n\nCurrently working more on this relationship tracker extension that pairs well with it but can be used with any preset and is customizable.\n\nhttps://preview.redd.it/o627cgslsv4i1.jpeg?width=1907&format=pjpg&auto=webp&s=e061e8b8538e51593d097d309958101262362e01",
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "u/No-Bus-3618\nu/TM07P",
+                    "children": [
+                        {
+                            "author": "TM07P",
+                            "points": "2",
+                            "date": "",
+                            "content": "Thanks for the feature! It's always nice to read your discussions overall. Can't wait for Voyage v7!",
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "u/Pyrxpia\nu/fay_dream\nu/Ok_Strategy_2420",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Admirable-Hurry9439",
+            "points": "2",
+            "date": "Dec 1, 2026",
+            "content": "Can this preset be used for regular roleplay, rather than just for missions?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Which of the presets listed do you mean?",
+                    "children": [
+                        {
+                            "author": "Admirable-Hurry9439",
+                            "points": "1",
+                            "date": "",
+                            "content": "I’m currently using Voyage 6 for standard roleplay, but I’ve noticed that most other people seem to use it exclusively for adventure-style roleplay.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": "Voyage v6 sure can be used for normal roleplay! I do so too.",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Erragon12",
+            "points": "2",
+            "date": "Dec 1, 2026",
+            "content": "Holy! that's quite a lecture you written up here, buddy! i will have to do a double take on that, so much info...even though i settled on Voyage lately and just stopped caring a bit, just having fun with RP for once 😂. Eventually will get back to presethopping though, it always ends up like that.",
+            "children": []
+        },
+        {
+            "author": "Shermington",
+            "points": "2",
+            "date": "Dec 2, 2026",
+            "content": "I was thinking about one thing, not necessarily about prompting, but maybe prompting can improve it.\n\nAnticipation. It's frequently used everywhere. Big companies like to create hype, small kinds react stronger in peekaboo once you start to hide for longer, in relationship anticipation and preparation sometimes play a bigger role than event itself. Writers play with it too. Cliffhanger is a more crude approach, a more subtle is just rearrangement, when a strong hook isn't immediately resolved. Why llm don't use it much? It can be prompted, but it's not only about anticipation. Foreboding works exactly because people don't have a full control.\n\nIs it because llm doesn't understand feelings? But new big models are pretty smart. Maybe it's because they are given a different task? Writers constantly try to enhance reader's experience, polishing over and over again. But I don't think prompts like \"include anticipation/foreboding\" or \"write in a way to trigger emotions\" would actually work so well.\n\nWhy models don't use anticipation/foreboding to begin with?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "11",
+                    "date": "",
+                    "content": "Begone, bot!",
+                    "children": []
+                }
+            ]
+        }
+    ]
+}

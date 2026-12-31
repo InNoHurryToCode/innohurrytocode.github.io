@@ -133,3 +133,8 @@ That way llama.cpp / koboldcpp knows how to handle the dual GPU setup.
 * Get 2x NVIDIA RTX 5060 Ti 16GB + ASUS PROART X870E-CREATOR WIFI + AMD Ryzen 5 9600 AM5 + 96GB (2x48) DDR5 6000MHz RAM if you want to run \~120B MoE (Q4\_K\_M) models in the future with CPU offloading of experts while still being able to run \~30B dense models at decent speed.
 
 Hopefully this infodump was helpful to you! Let me know your questions or thoughts down below, I'll be happy to help where I can.
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

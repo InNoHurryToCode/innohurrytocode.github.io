@@ -1,0 +1,171 @@
+{
+    "comments": [
+        {
+            "author": "ROS_SDN",
+            "points": "3",
+            "date": "Apr 26, 2026",
+            "content": "Yeah I have two 7900xtx with less then one slot of spacing between them. Seem to be running just fine in my torrent.\n\n\nSo youve missed a very possible alternative of 7900xtx, and I think you're overselling the need for spacing (though my case is one of the best standard air cooled cases) if you UV/OC them half well and stability test them and check for output distributions aren't pumping errors from your tuning.\n\n\n\nMaybe I wouldn't want it to do a 3hr job unattended incase of thermals, but ive never seen it spike above 70 degrees mem temp at the moment on qwen27b q8 150k context.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "On 7900xtx: I was running out of space on the post body, so some GPUs had to make the cut. Good call though! It goes for \\~1000EU used in the Netherlands, same price as the RTX 3090.\n\nRegarding spacing: I wouldn't feel confident in recommending people slapping two RTX 3090's with no spacing against each other, it's not something I would do (especially since I run batches 24/7 for a month straight on those cards).\n\nBesides the case design, it also depends on the GPU design. For example, my card has half of it's back open for air passtrough, and exhaust heat through the side vents.\n\nhttps://preview.redd.it/fia0nqy50hxg1.png?width=700&format=png&auto=webp&s=5f7dc3d789a13011e20c19cac5ce8cb677658a53",
+                    "children": [
+                        {
+                            "author": "xeeff",
+                            "points": "2",
+                            "date": "",
+                            "content": "1k EUR? wow i'm glad I got mine for £570 a few days ago even though that did hurt my wallet",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": "Yeah feel the same, got my RTX 5060 Ti 16GB's for 470 EU and the later one around 590 EU. They sell close to 600EU new here. But to be fair, tech in the Netherlands is especially expensive compared to other regions like Germany.",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Zyj",
+            "points": "2",
+            "date": "Apr 26, 2026",
+            "content": "Excellent guide! You only missed talking about RAM speeds (both VRAM and RAM) and perhaps native hardware support for various number formats in different GPU chip generations.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Thank you!\n\nI wish I had more space to include it all! To answer all your questions:\n\nFor RAM: you want the highest frequency possible with your budget / system. DDR5 will be much faster than DDR4. I went with DDR5-6000 because it aligns directly with the infinty fabric clock of the Ryzen 5 9600X, but that's more important for gaming than LLMs. If I wanted fast CPU inference, I would look for DDR5-8000 if possible (and the motherboard being stable with that clock, most X870E motherboards only can handle 7600! HardwareUnboxed tested it: [https://www.youtube.com/watch?v=keJHego7neI](https://www.youtube.com/watch?v=keJHego7neI) ).\n\nFor VRAM: look at your GPU's bandwith. The higher bandwith wins. One card with slightly lower bandwith will win over two cards with slightly higer bandwith due to slow PCIE 5.0 comminucation. For the RTX 3090 specifically this can largly be mitigated using NVLINK bridge.\n\nHarware support for formats on the consumer side:\n\n* Only Blackwell (RTX 50 series) support MXFP4 / NVFP4 natively.\n* Ada Lovelace (RTX 40 series) and RDNA 4 (RX 9000 series) introduced FP8 support.\n* Ampere (RTX 30 series) and RDNA 2 (RX 6000 series) and newer support BF16 natively.\n\nFor Intel I don't know, I haven't been interested in their cards as they are still too unstable.",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Xp_12",
+            "points": "2",
+            "date": "Apr 26, 2026",
+            "content": "I run 9600x w/ 2x 5060ti 16gb and 64gb ddr5. I use it in a pcie4 x8/x1 config. You really don't need pcie5 x8/x8 unless you're maxing out concurrency in vllm with multiple threads in multiagent environments. When you're in llama.cpp using pipeline parallelism you won't notice at all. For single threaded tasks I'm leaving only a small portion on the table. Paid 100 for the board.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Sounds really nice!\n\nWhat numbers are you getting for Qwen3.6 27B and Gemma4 31B at 100k context for processing and generation in llama.cpp?\n\nAnd what board are you using?",
+                    "children": [
+                        {
+                            "author": "Xp_12",
+                            "points": "2",
+                            "date": "",
+                            "content": "I get ~33tok/s in 27b nvfp4 vllm at 175k context. Not sure how well that holds at full context. Asus Prime b650m-a ii.",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "gfe86",
+            "points": "1",
+            "date": "Apr 26, 2026",
+            "content": "I'm like very new, I use chat gpt plus all the time, and claude based on the issue, cause I run out of credit, the question here will 2 rtx 5060ti enough or the r9700 will the experience be similar on the long term, I'm planning to keep gpt but dunno I feel kinda all models paid or free make u feel like you stuck in a loop with zero productivity like they are fooling us somehow, humans help!!!",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Ask yourself if you want raw performance and more expandability, or less energy cost and less noise.\nIf the former is important: get one R9700, leaves you room to expand later if needed.\nIf the latter, get the two 5060 ti 16GB (the asus prime model in quiet mode is really good!).",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "GMerton",
+            "points": "1",
+            "date": "Apr 26, 2026",
+            "content": "I’m trying to buy a Mac. But always fascinated by how fast discrete cards run…",
+            "children": []
+        },
+        {
+            "author": "Skyline34rGt",
+            "points": "1",
+            "date": "Apr 26, 2026",
+            "content": "Funny thing with MoE models.. they are just a little worse (Qwen3.6 35b-a3b, Gemma4 26-a4b) and works faster even at used PC worth fully like 600EUR (with Rtx3060 12Gb, 32Gb RAM etc)",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Can't say much for Qwen3.6 36B-A3B personally but a friend of mine did find noticable differences in output quality. He said it essentially reached the same conclusions in the same time period as Qwen3.6 27B but required far more tokens and a bit more steering to get there.\n\nFor roleplay I found Gemma4 26B-A4B significantly worse than 31B because it wasn't able to pick up nuance or specific subtle character traits/behaviours/speech patterns, etc.\n\nSo no, I can't fully agree with that regarding quality. But in terms of speed, yeah a MoE model will absolutely help those older systems.",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "CodeDominator",
+            "points": "1",
+            "date": "Apr 26, 2026",
+            "content": "Intel's B60 is still hands down best bang for buck for those who can't spend 4 figures on GPU.\n\nIntel's GPUs are also more stable and performant on Linux. Why would anyone use Windblows for LLMs in the first place?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "On linux: because I'm using my PC more than only LLMs.\n\nVisual Studio 2022 virtualized is NOT fun, some games I play don't run on Linux (like Ghost of Tsushima multiplayer), dual booting had my boot partition nuked multiple times with Ubuntu 20.04. I'v learned my lesson!\n\nWonder if it'll be faster to use WSL2 or the container version of llama.cpp vs running in windows directly.",
+                    "children": [
+                        {
+                            "author": "CodeDominator",
+                            "points": "1",
+                            "date": "",
+                            "content": "If you are using Visual Studio, then you must be developing Windows desktop apps, otherwise I just don't see any solid reasons. In terms of games, the situation is day and night difference from the days of Ubnuntu 20.04. Valve has moved mountains in terms of Windows game compatibility on Linux. Basically the only games that don't work now are the ones that require this bullshit retarded invasive kernel level anti-cheat crap. Last time I tried WSL2 on a shitty work Windows laptop it absolutely sucked ass.\n\nUltimately as others have said already (this thread or another) - Linux is first class citizen in terms of running LLMs, whereas Windows is definitely not.",
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "For the Intel B60: It's 800EU new over here (not bad!), but from what I've read before the user experience was quite bad ( [https://www.reddit.com/r/LocalLLaMA/comments/1qsenpy/dont\\_buy\\_b60\\_for\\_llms/](https://www.reddit.com/r/LocalLLaMA/comments/1qsenpy/dont_buy_b60_for_llms/) ). Has it changed much since?",
+                    "children": [
+                        {
+                            "author": "CodeDominator",
+                            "points": "1",
+                            "date": "",
+                            "content": "Base price is actually 700 euro. I've ordered mine on LDLC and paid 759 euro only because of their top notch support and EU-wide shipping. Gonna take it for a spin tomorrow. The choice for me was simple - I just don't have the budget to pay Nvidia tax at the moment, so it was either a B60 or nothing.",
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "I wrote that all by hand you know!",
+                    "children": [
+                        {
+                            "author": "HopePupal",
+                            "points": "2",
+                            "date": "",
+                            "content": "my apologies, deleting 😅",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": "No worries! I get it, the bold text, the headers and the bullet lists tripped you up likely. I did those because the post would be hard for me to read back later",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

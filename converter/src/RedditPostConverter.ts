@@ -1,4 +1,6 @@
 import { FileSystem } from "../../shared/src/FileSystem.ts";
+import { CommentExtractor } from "./CommentExtractor.ts";
+import { CommentParser } from "./CommentParser.ts";
 import { ContentProcessor } from "./ContentProcessor.ts";
 import { ImageHandler } from "./ImageHandler.ts";
 import { MetadataExtractor } from "./MetadataExtractor.ts";
@@ -15,6 +17,8 @@ export class RedditPostConverter
     _slugifier: Slugifier;
     _metadataExtractor: MetadataExtractor;
     _contentProcessor: ContentProcessor;
+    _commentExtractor: CommentExtractor;
+    _commentParser: CommentParser;
     _imageHandler: ImageHandler;
     _outputWriter: OutputWriter;
 
@@ -23,6 +27,8 @@ export class RedditPostConverter
         slugifier: Slugifier,
         metadataExtractor: MetadataExtractor,
         contentProcessor: ContentProcessor,
+        commentExtractor: CommentExtractor,
+        commentParser: CommentParser,
         imageHandler: ImageHandler,
         outputWriter: OutputWriter
     )
@@ -31,6 +37,8 @@ export class RedditPostConverter
         this._slugifier = slugifier;
         this._metadataExtractor = metadataExtractor;
         this._contentProcessor = contentProcessor;
+        this._commentExtractor = commentExtractor;
+        this._commentParser = commentParser;
         this._imageHandler = imageHandler;
         this._outputWriter = outputWriter;
     }
@@ -77,17 +85,28 @@ export class RedditPostConverter
         const inlineImages = this._imageHandler.findInlineImages(sourceFolder, baseName);
         this._imageHandler.copyInlineImages(inlineImages, assetsFolder);
 
+        // extract and parse comments
+        const commentLines = this._commentExtractor.extract(lines);
+        const comments = this._commentParser.parse(commentLines);
+        const hasComments = comments.length > 0;
+
         // process content (strip header, strip comments, demote headings, replace image urls)
         const content = this._contentProcessor.process(lines, assetsPath, inlineImages);
 
         // write output files
-        this._outputWriter.writeMetadata(pageFolder, metadata, assetsPath, coverExtension, markdownFilename);
-        this._outputWriter.writeContent(pageFolder, content);
+        this._outputWriter.writeMetadata(pageFolder, metadata, assetsPath, coverExtension);
+        this._outputWriter.writeContent(pageFolder, content, hasComments);
+
+        if (hasComments)
+        {
+            this._outputWriter.writeComments(pageFolder, comments);
+        }
 
         // log
         const coverStatus = coverExtension !== "" ? "cover" : "gradient";
         const inlineStatus = inlineImages.length > 0 ? `, ${inlineImages.length} inline` : "";
-        console.log(`  ${pageName}/ (${coverStatus}${inlineStatus})`);
+        const commentStatus = hasComments ? `, ${comments.length} comments` : "";
+        console.log(`  ${pageName}/ (${coverStatus}${inlineStatus}${commentStatus})`);
     }
 
     convertAll(sourceFolder: string, pagesFolder: string, prefix: string): void

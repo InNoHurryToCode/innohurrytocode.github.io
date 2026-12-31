@@ -90,3 +90,8 @@ Also, yes, Beegu's umbrella has become a boat in this version!
 ## Thank you!
 
 All the feedback has been genuinely helpful, and it's been a lot of fun to work on this! If you have any questions, suggestions, ideas or feedback regarding the preset, I would love to hear it.
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

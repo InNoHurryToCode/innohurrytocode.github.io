@@ -200,3 +200,8 @@ If it's okay, I want to give shout-outs to:
 If you want to help out or contibute, please let me know which version you like the most and what options you enable/disable or rework. All the feedback (including if you would do things completely differently, and if so how) and ideas are welcome.
 
 The artwork is "Himeji Castle" by Hasui Kawase ([link](https://moku-hanga.org/kawase-hasui/artwork/himeji-castle-1952)) and upscaled in multiple ways using [bigjpg.com](http://bigjpg.com) .
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

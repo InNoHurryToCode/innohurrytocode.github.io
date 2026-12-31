@@ -95,3 +95,8 @@ I recommend you run the local models using koboldcpp, though I personally use an
 Once again, thanks everyone for your feedback and posts. Please let me know if I missed something.
 
 The artwork is "Enoshima Island" by Hasui Kawase ([link](https://moku-hanga.org/kawase-hasui/artwork/enoshima)) and upscaled in multiple ways using [bigjpg.com](http://bigjpg.com) .
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

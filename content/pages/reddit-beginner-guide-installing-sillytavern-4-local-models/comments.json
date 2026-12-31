@@ -1,0 +1,87 @@
+{
+    "comments": [
+        {
+            "author": "MazieMeanders",
+            "points": "8",
+            "date": "Nov 26, 2026",
+            "content": "Just saying, appreciate these guides. You’re the type of person we need more of in the world. I hope both sides of your pillow are cool and you are blessed with all the best luck!",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "They were indeed, thank you!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "KitanaKahn",
+            "points": "4",
+            "date": "Nov 28, 2026",
+            "content": "BLESS this guide came just in time. i've officially joined the local gang with the humble rx 9060xt 16gb, not super amazing but enough to try out gemma4 26b, using a finetune and you know what... the writing is really not so much worse than what I'm used to from API models (then again, i never touched gemini 4 or claude). Its actually somewhat refreshing, obviously not super smart or fast, it's probably going to drop off faster, but prose wise its different.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "4",
+                    "date": "",
+                    "content": "Glad it worked well for you! Was the guide helpful? Also, I can recommend you try out Gemma 4 12B Q8\\_0 as well!",
+                    "children": [
+                        {
+                            "author": "KitanaKahn",
+                            "points": "3",
+                            "date": "",
+                            "content": "it was very helpful, thank you! I can actually understand \\*some\\* words now :) I'll check out the 12b too. If you've used both, do you think its worth versus running a q4 26b?",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "3",
+                                    "date": "",
+                                    "content": "Yeah! While 26B-A4B has more knowledge overall, it is a tad dumber due to having less active parameters. 12B is able to handle more details and corrolations because it goes through all layers. Also has the benefit that you can use MTP with it on your machine!\n\nIf it doesn't fully fit, Q6\\_K and the QAT versions of 12B are also really good.",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Perfect-Island-4619",
+            "points": "2",
+            "date": "Dec 1, 2026",
+            "content": "Thanks for this, exactly what a neewbie needs! But one question; what for Mac users with 32Gb of RAM (shared) What would you recommend?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Try Gemma 4 26B-A4B IT QAT!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Aphid_red",
+            "points": "1",
+            "date": "Dec 4, 2026",
+            "content": "Cool. I would say something about bandwidth requirements. You can home in on what kind of hardware you'd wnat/need more easily with some estimation. If you're thinking of purchasing hardware: Outside of renting a GPU to try it out (which would be step 2), step 1 is to do some basic calculation.\n\n=====\n\n1. How many parameters does my model have?\n2. How fast is my memory?\n3. Divide (1) by (2) to get a tps cap. Realistically you will see about 70% of that.\n\nSo, for example, with 1TB of DDR4 at 3200 MHz running a 600B Q8 with 40B active, it's streaming 40GB/token through a 240-ish GB/s bus that's probably going to cap at 180 GB/s, so you get 4.5 tps per stream.\n\nBut what's 4.5 tps? Take 40x of that to get rough WPM. So 180 WPM. Will that feel acceptable? It's likely faster than you can type at least. A typical reader is 240 WPM but that includes slower elderly people, a person in their prime probably averages around 300. Some can go as high as 400-500. It'll feel a bit slow compared to reading so you're waiting on the output. It's why people tend to target say 10 tps as a benchmark for 'good', with 5 being 'barely acceptable'.\n\nSo 'if I buy a terabyte of second-hand DDR4 to run deepseek (v3.x), is it going to be fast enough for my roleplay?', the answer to that is probably 'No, should've bought DDR5 a year ago when it was $5/GB instead of $40'. (Though if it's any consolation, the sheer volume of memory in servers probably means the second hand market will have to crater once DDR6 comes out)\n\n=====\n\nNext, Compute *can* be important to depending on how you roleplay. If you use engines and/or lorebooks a lot, or roleplay with many characters and hide their text when off-scene, or do various other things that can cause the top of the context to change often, caching isn't nearly as effective. I think it's important to at least mention this or you end up in a situation where a model is running off the CPU at a barely acceptable 3-5 tps, but it takes *a literal hour* before it starts to answer once the context fills up with a longer story.\n\nTTFT **is** important. As a general benchmark I would say 'give it a 64K token prompt, does it answer within a minute or two?' Otherwise it feels like correspondence chess, not roleplay.\n\nBefore the big MoEs (which I don't have the memory to run), with dense models a decent estimation of it was 4X the size of the model converted to FLOPs compared to the rated FLOPs of the card or CPU used is roughly the speed you can expect if everything is well-optimized. Iirc at the time for llama.cpp it didn't matter if you had a GPU for it much, if some of the model is in the regular RAM, it's slow. This might be better now...\n\nBut here a *lot* depends on the engine and settings... and it gets very, very confusing very fast. Everyone's now vibecoding too and these models gaslight and lie all the time, so *who knows* how fast things really are? Are there shortcuts with tradeoffs being taken? What really matters? Is it really wise to spend $40K on a pair of RTX 6000 pro, or can you build something with 2 4xV100 boards instead? (probably not, and probably yes but getting the software to work properly will be hell, and LLM coding isn't improving things, just making things more confusing).",
+            "children": []
+        },
+        {
+            "author": "Far_Philosopher_4933",
+            "points": "1",
+            "date": "Dec 19, 2026",
+            "content": "heyy do you mind helping me in dm so we don't flood the comments here? basically i'm about to build a pc strong enough for local ai, so I'm curious about your gemma 4 setup and whether it could run smoothly on my planned specs, as well as some other things. ty!",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "I sadly don't have time to sit down in DMs due to the holidays, but I hope this comment will help!\n\nWhile a bit old, these discussions can give you a starting point:\n[https://www.reddit.com/r/SillyTavernAI/comments/1svuf1e/building\\_a\\_desktop\\_pc\\_that\\_can\\_handle\\_gemma\\_31b/](https://www.reddit.com/r/SillyTavernAI/comments/1svuf1e/building_a_desktop_pc_that_can_handle_gemma_31b/)\n[https://www.reddit.com/r/LocalLLaMA/comments/1svwx1x/guide\\_on\\_building\\_a\\_system\\_for\\_30b\\_dense\\_models/](https://www.reddit.com/r/LocalLLaMA/comments/1svwx1x/guide_on_building_a_system_for_30b_dense_models/)\nAnd this contains more recent numbers for performance:\n[https://www.reddit.com/r/LocalLLaMA/comments/1x7xbf0/llamacpp\\_has\\_come\\_a\\_long\\_way/](https://www.reddit.com/r/LocalLLaMA/comments/1x7xbf0/llamacpp_has_come_a_long_way/)\n\nMy current build is:\n\n* CPU: AMD Ryzen 5 9600X\n* RAM: dual DDR5-6000 CL30 48GB (96GB total)\n* GPU: dual NVIDIA RTX 5060 Ti 16GB (32GB VRAM total)\n* MB: ASUS ProArt X870E Creator Wifi\n* PSU: BeQuiet! Dark Power 13 850W\n* Boot NVME: Kingston Fury Renegade 1TB (in NVME 3 slot)\n* LLM NVME: Kingston Fury Renegade G5 2TB (in NVME 1 slot)\n* OS: Ubuntu 26.04.1 LTS\n\nFor the text model I use:\n\n* Model: Gemma 4 31B IT QAT (Unsloth, Q4\\_K\\_XL, MTP Q4, MMPROJ BF16)\n* Context: 32K F16\n\nFor the embedding model I use:\n\n* Model: embeddinggemma 2 (Unsloth, BF16, MMPROJ BF16)\n\nIt takes roughly 25.5 GB VRAM, leaving some (\\~5.5GB) for running image models and ASR/TTS.\n\nPerformance in sillytavern at 32K context:\n\n* Engine: llama.cpp v1.1.1 cuda-13.5, tensor parallel, 8192/2048 batch, unified kv, mtp max 4\n* Prefill: 1200 t/s\n* Generation: \\~60 t/s\n* Thinking: \\~15 seconds\n* Total time: \\~45 seconds\n\nPersonal notes:\n\n* NVIDIA CUDA is the best you can afford, especially NVIDIA 50 series for the hardware accelation. AMD ROCm support can be a hassle but got a lot better than last year. Intel GPUs aren't worth the effort.\n* I'm really happy with my setup. I can run 32B dense really fast, or 120B MoE at decent (\\~20 t/s) speeds.\n* The RTX 5060 Ti is specifically very useful for it's PCIE 5.0 x8 wiring, so you can run PCIE 5.0 x8x8 with tensor parallel on prosumer motherboards, which makes it generate super fast. Though tensor parallel isn't always supported on llama.cpp (takes time to support new models / features).\n* I designed my build specifically for least noise / heat / energy comsumption (120w average, 350w peak) while still getting good performance.\n\nToday, I would buy an AMD Radeon AI R9700 Pro 32GB (about the same price as two of my cards) with a cheap PCIE 5.0 x16 MSI motherboard (EZ Debug LED support) and my current CPU, undervolt the GPU to 200W. About the same price, but 32GB continuous memory makes fitting large models like MiniMax H3 easier on ComfyUI and no need to deal with the complexities multi GPU.\n\nFor a cheaper build with CUDA support, AMD Ryzen 5 5600 with dual RTX 4060 Ti 16GB and ProArt B550-CREATOR could be something to check out. Make sure to check if you get PCIE 4 x8x8 when you add an NVME drive as well, otherwise check the X570 variant.\n\nFinally, used Mac Studio could be an idea, but I've never used those myself so can't say anything useful about them. I know people over at r/LocalLLaMA sometimes use them. Get at least an M4 Max / M5 Max with 48GB RAM or more, the memory bandwidth is REALLY important and those chips are fast enough.\n\nI really advise you to not go below 32GB VRAM total whether possible, even if it means saving up a bit longer. I know I would've regretted it if I went for 24GB VRAM total. The 8 extra VRAM really makes a difference in which recent models can fit in the quality I want them.",
+                    "children": []
+                }
+            ]
+        }
+    ]
+}

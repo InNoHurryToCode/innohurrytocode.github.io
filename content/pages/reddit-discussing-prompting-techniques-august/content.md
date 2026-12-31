@@ -148,3 +148,8 @@ It's really just like humans: overwhelm it with multiple homework assignments, a
 ## ...And that's it for now!
 
 Thank you for reading, and would love to hear what you've been experimenting with! I'll edit the post if I've missed anything.
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

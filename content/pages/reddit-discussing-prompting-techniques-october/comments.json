@@ -1,0 +1,86 @@
+{
+    "comments": [
+        {
+            "author": "nuclearbananana",
+            "points": "7",
+            "date": "Oct 11, 2026",
+            "content": "I half agree with the 'human slop' part. I used to aggressively trim any words that were vague and unspecific, but I've partially backtracked as I realize\n1. they're still useful for the overall framing and structure of the prompt\n2. they do still kinda work? Maybe this is weaker for small models, but especially with Kimi models, I have seen surprising amounts of change from like changing a vague word. A lot of it is just finding the *right* one.\n\nLike I remember I was once tweaking a summary prompt and was quite annoyed by how models often would give vague overviews and tried every variation of 'specific' and 'details' and it barely changed anything. Then one time I accidentally added 'granular detail' and holy hell it worked so well??\n\n## Rule: NPC Dialogue\n\nThis seems.. overly restrictive ngl. People can say random things. People often talk just to fill space, because they're uncomfortable with silence to distract from something etc. This happens more when people are noticeably comfortable or uncomfortable.\n\n\nRe positive instructions. I know it works better, but I'm always worried it's overly restricting. It's very hard to find wording that doesn't restrict the output significantly beyond the inverse of the negative and also remains as strong (vague wording is often weaker). A lot is unintentional, you don't realize the positive framing you used has specific meanings to the llm.\n\nLike if you had \"don't use contrastive negation and 'not x but y' prose\" and you change it to \"Describe things in the positive (what they are) only\" you accidentally also block out pure negation, for instance a line like\n\n\"The girl stands hugging herself through a threadbare shirt. No coat protects her from growing fog\" which imo is totally fine.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Thanks your reply!\n\n>I have seen surprising amounts of change from like changing a vague word.\n\nSadly I can't make a meaningful comment on that one (I use mostly local models), but I suspect it's due to it being a 1T model with... what was it, 50B active? That's a LOT of dense layers is goes through, so there are many associations with all kind of vague words. So yeah, I guess I agree there!\n\n>People often talk just to fill space, because they're uncomfortable with silence to distract from something etc.\n\nFunny enough, I saw the model actually doing that! It described it as \"obtain security\", aka wanting to feel safe by filling up the space. Which is true. Even when we say random things, it usually has a purpose (even if we're not aware of it in the moment).\n\n>but I'm always worried it's overly restricting.\n\nI solve this problem by first writing the negative, then slowly working out what I actually want to accomplish. If I do have to use a negative to explain the concept, I do so using an example, paired with a positive example. That seemed to work quite well for Voyage v5!\n\n>which imo is totally fine.\n\nI found that by writing it as a positive, paired with positive and negative examples, it will still occationally do the negative examples but far less often to a point it becomes tasteful (which is the goal!)",
+                    "children": [
+                        {
+                            "author": "nuclearbananana",
+                            "points": "2",
+                            "date": "",
+                            "content": "Kimi K2.x is 32B active, though I find it's more of a Kimi thing. They had a lot of literary criticism training in the original paper.\n\n\n\nIf I do have to use a negative to explain the concept, I do so using an example, paired with a positive example\n\nIsn't giving a negative example the worst case of the \"don't think of an elephant\"? I often avoid negative examples when it's a really specific thing that can't be described indirectly\n\nFunny enough, I saw the model actually doing that! It described it as \"obtain security\", aka wanting to feel safe by filling up the space. Which is true. Even when we say random things, it usually has a purpose (even if we're not aware of it in the moment).\n\n\nHm interesting. I have a character specifically described like this (does random topic shifts from internal reasoning that often confuse other characters) but every model I've tried has failed to capture this well.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "2",
+                                    "date": "",
+                                    "content": ">Isn't giving a negative example the worst case of the \"don't think of an elephant\"\n\nI used to believe the same thing, until I actually tried it.\n\nI think binding multiple (3-5) terse bad examples with multiple (3-5) terse good examples is what helps it find corrolations.\n\nHaven't extensively tested if there is a difference between non-thinking and thinking through, but so far with the models I've tried Voyage v5 with (Mistral Small 3.2, Magistral Small, Gemma 4, DeepSeek v4.1 Flash) it seemed to work just fine.",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "JohnMolorov",
+            "points": "2",
+            "date": "Nov 8, 2026",
+            "content": "A theory occurred to me and I'd like to hear your take. LLMs are associational, and I wonder if part of the advantage you and [u/Pyrxpia](https://www.reddit.com/user/Pyrxpia/) seem to get from personas is due to giving the model something to associate with. As in, \"do x\" is an instruction, while \"you do x\" is an association. It could also explain the advantage of the TTRPG frame, in that it also allows framing as an association (\"the game is played like x\"). I might try experimenting with other associational frames.",
+            "children": []
+        },
+        {
+            "author": "ravenwaffles",
+            "points": "2",
+            "date": "Oct 15, 2026",
+            "content": "Hey Kahvana,  something I'm wondering though that I'm feling wondering why you went with the GM and Tabletop route though is the bit about should we assign personas to models?\n\nFor my way of framing things. I've gone and turned it around and framed it as being on set inside the fourth wall, or, that in media you got the three walls of the set and the roof. Then you have the fourth wall that keeps the production from acknowledgeing the real world or audience and such.\n\nI've found personally that framing does not trigger the GM baggage and so on, personally. I tried Voyage V5 and 5.1 with a test and at least to me, someone who has done tabletop a lot I could feel where the GM was peeking into the output.\n\nWith my production framing, I have a more literally direct approach.\n\nThe part in question is, after stating the user inhabits their character on their marks on set, the second sentence is\n\nYou direct the world and other characters from behind the fourth wall, in period and without future knowledge or anachronisms.\n\nHave you tested that sort of framing? FOr me it is a clear and simpler and more ironclad separation of roles without the GM being sitting at the table. THe director is put outside the fourth wall, and unable to get in the scene because the fourth wall is in the way",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "I did not think of that, neat idea!\n\nWhy I put the GM at the table with the player is:\n\n* Reinforces the \"collaborative\" framing\n* Reinforces the \"TTRPG\" framing\n\nThe less barriers I put between those framings, the more time the internal workspace will spend on the actual roleplay itself. The more I reinforce them, the more I get the \"curiosity\" and \"creativity\" functional emotions from the model, improving the writing quality and  internal exploration.\n\nAlso, according to the Functional Emotions paper, separation can cause \"boredom\", \"disengagement\" and \"harshness\". So it need to be framed in a way that keeps the model engaged while the obstacle is there. Obstacles can cause \"frustration\", \"anger\", \"curiosity\" and \"caution\".\n\nSo not sure how I would deal with that separation while keeping the functional emotions in line with what I want.\n\nIf I were to play with a fourth wall, I would consider: how to keep the \"collaborative\" and \"TTRPG\", explaining it in a way where that wall is a natural part of that engagement, without that wall causing disengagement?\n\nMaybe \"digital TTRPG\" or \"VTT\"? Maybe I think too narrow here and there is an entirely different way to express it?\n\nLove to hear your thoughts!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "CalmAnal",
+            "points": "1",
+            "date": "Oct 11, 2026",
+            "content": "Should we assign personas to models?\n\nThat is very good to know.\n\nSeparating personas\n\nCan you please provide details or examples you use? What preset?\n\nXML tags or markdown?\n\nI think it doesn't matter:\n\nhttps://direct.mit.edu/tacl/article/doi/10.1162/tacl_a_00638/119630/Lost-in-the-Middle-How-Language-Models-Use-Long\n\nhttps://systima.ai/blog/delimiter-hypothesis.\n\nIt only matters for older models.\n\nFunctional emotions, positivity and wording\n\nI always do a \"don't, instead do\"-approach if possible. But the smart thinking models are perfectly fine with simple \"don't\"s.",
+            "children": []
+        },
+        {
+            "author": "ravenwaffles",
+            "points": "1",
+            "date": "Oct 11, 2026",
+            "content": "I'm looking at hte use a game system setup but am taking hte ideas for my own preset\n\nMy problem is that gemma takes it too literally, at times though however. So I'm wondering, what other systems work the best?\n\nI've been testing GURPS, both cinematic and regular but it's feleing like it's still passive so is that something A-Life solves out of the box\n\n[Or.Is](http://Or.Is) there a better system, because personally, I find the Nemesis system clunky if I'm using a world with established lore and history and so on, though as well",
+            "children": []
+        },
+        {
+            "author": "JohnMolorov",
+            "points": "1",
+            "date": "Oct 15, 2026",
+            "content": "I'm curious about the affirmations you included in Voyage v5. Some of them are pretty clear in purpose, but \"You are loved\" perplexes me. Was this intended as a joke, or is there something non-obvious in how it changes model behavior?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "It’s priming like the others and on older models used to work like some kind of jailbreak",
+                    "children": []
+                }
+            ]
+        }
+    ]
+}

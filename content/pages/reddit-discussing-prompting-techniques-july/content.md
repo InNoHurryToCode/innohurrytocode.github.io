@@ -81,3 +81,8 @@ I wish I could include more, but I'm approaching the limit of what I can write. 
 In any case, thank you for your time!
 
 Please let me know what you tried for your presets or system prompts. What worked? What didn't? What do you want to try? What do you think of the above? Etc.
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

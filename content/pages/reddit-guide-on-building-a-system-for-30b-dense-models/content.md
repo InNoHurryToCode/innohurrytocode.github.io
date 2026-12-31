@@ -144,3 +144,8 @@ Gemma4 31B
 ## That's it!
 
 Hopefully this infodump was helpful to you! Let me know your questions or thoughts down below, I'll be happy to help where I can.
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

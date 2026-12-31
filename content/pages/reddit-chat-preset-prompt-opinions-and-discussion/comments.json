@@ -1,0 +1,233 @@
+{
+    "comments": [
+        {
+            "author": "outcatcher",
+            "points": "22",
+            "date": "Jun 8, 2026",
+            "content": "I love your mentioning lowering the stress. For me during my experiments with DeepSeek, mentioning death as transactional thing and a reason to explore feelings of other characters helped to increase amount of 'looses' for characters and {{user}}. So overall lowering the impact of the event helped. Even telling user wants to see death and suffering helped less.\n\nI'm still experimenting, but things like\n\nPeople die. In this world, they die often — stupidly, quietly, without fanfare. Death is not a dramatic event. It is a common outcome. You do not build toward it or deliver it as payoff. You write it the way you'd write someone losing a shoe: it happens, it has consequences, life continues.\n\nand\n\nWhen {{user}} dies, we will explore emotions and feelings of side characters and {{char}}.\nWhen one of characters dies, it will give a space for {{user}} and other characters to reflect.\n\nwork way better for DeepSeek than saying something about how user wants to see characters dying.\n\nAlso, my personal favorite invention (if no one did it before) to stop LLMs from getting whiny and over dramatic was\n\n**There is no drama, there are dramatic situations.**\n\nNever make drama explicit. Things happen. Sometimes people are hurt. Let the user decide what they feel themselves.\n\n**NO BUILD UPS:** Things just happen sometimes. They have a reason, but you don't have to show that reason. Peaceful morning can turn into a battlefield in a moment. Buildups are toxic.\n**NO RESOLUTION:** Keep the tension, keep misunderstanding. When {{user}} tries to solve a problem — the world fights against them.\n\nAlso mentioning actual writers as inspiration changed the style of narration too, and I still wonder why haven't I seen it in prompts before.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "7",
+                    "date": "",
+                    "content": "Thanks for the thoughtful reply!\n\nI agree, rewording death works really well. I usually go for something like:\n\n>Being able to get \"game over\" is fun and exciting, as impermanence gives meaning to {{user}}'s experience.\n\nRephrasing it into a game term and using zen buddhism evokes excited and calm emotions.\n\nAs for your drama prompt, I really like it! I'll steal the idea from that.",
+                    "children": [
+                        {
+                            "author": "outcatcher",
+                            "points": "6",
+                            "date": "",
+                            "content": "I hope it can be adopted better than it is written now. I'm not quite good in prompt building and use trial and error most of the time.",
+                            "children": []
+                        },
+                        {
+                            "author": "outcatcher",
+                            "points": "4",
+                            "date": "",
+                            "content": "Haven't tried Gemini before, but you intrigued me. I have a very not newbie-friendly scenario for the bias testing, I should definitely try it with Gemini.",
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "5",
+                    "date": "",
+                    "content": "Thanks for the link to the paper, didn't know this one. Giving it a read!\n\nWonder how much TTRPG framing will help here, since in TTRPGs (especially PbtA ones) a main character's death is welcomed as part of a larger story (see Critical Role, rules around death in Dungeon World, continuity in these stories from death events, etc).\n\nSo far with my Voyage preset (which uses TTRPG framing) I didn't have the issue of my character not being killed when he should've been,",
+                    "children": []
+                },
+                {
+                    "author": "outcatcher",
+                    "points": "3",
+                    "date": "",
+                    "content": "About named chars, I was debugging my scenario recently and DSv4 directly told me “how can I kill them when that's a first scene and you have 1.5k tokens about personal drama  and 150 tokens in prompt about the possibility of death”.\n\nSo describing death consequences for each char with the same weight probably would help. I haven't yet tested it though.\n\nI don't expect it to be self-aware enough, but that's something to dig in further. Usually those insights are helpful if not precise",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "SprightlyCapybara",
+            "points": "5",
+            "date": "Jun 9, 2026",
+            "content": "Very interesting. Lowering the stress is an intriguing suggestion but possibly an oversimplification. There's a paper, \"Probing Evaluation Awareness of Language Models,\" where LLMs appeared to be able to determine when they were being evaluated and perform differently. In essence, they try harder. Coneja wrote about this in more detail, and created a minimalist preset, 'Chibi Gram Pacer Test'.\n\n[https://github.com/Coneja-Chibi/ChiPT](https://github.com/Coneja-Chibi/ChiPT)\n\nWhat I found remarkable about this preset is that when I tested it on NSFW stuff, even without any particularly NSFW coding, it outperformed Marinara's Preset -- a very respectable gold standard in my view. Now, I did not test it on death of {{user}}, so who knows.\n\nI haven't continued to play with this preset after testing it for a few days, and I think you're on to something interesting here, but I did want to add something that at least on the surface is antithetical to your work. (Though possibly there could be language talking about end-game states being satisfying even if they involved defeat of one player, and being 'PSD+++'  (a term of art in the preset).",
+            "children": [
+                {
+                    "author": "SprightlyCapybara",
+                    "points": "1",
+                    "date": "",
+                    "content": "Interesting. I tried it with earlier versions of GLM and found it relatively good, but I've always been more concerned about over-deism for {{user}} than the reverse. Your point about overthinking is an excellent one, and I've seen true horrors from very simple instructions and situations. The proof of the pudding, I suppose, is that I no longer use it, but I did like it as an interesting soft jailbreak.",
+                    "children": []
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Hey! I know it's a month later, finally had time to check it out.\n\nReading through it, I don't think it's the benchmarking part that does the heavy lifting. It contains very clear and direct examples what to do and not do, explaining almost in a verbose disorganized tutorial style how to roleplay effectively. The benchmarking part seems more like noise to me and is prone to cause looping.\n\nIn my latest version of voyage (v3, [link](https://www.reddit.com/r/SillyTavernAI/comments/1uvp500/gemma_4_preset_voyage_v3/)) I condensed some of the writing ideas into it. It seems to perform better for me on both smaller (Gemma4 31B QAT, local) and larger (DeepSeek v4 Pro, API) than the benchmark prompt.",
+                    "children": []
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "Glad to hear it works for you too! Makes two of us. What kind of RP do you do with DS4? Any advice you want to give to others chatting with it?",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "vcfdrexzsawq1",
+            "points": "1",
+            "date": "Jun 17, 2026",
+            "content": "May you grade my TC System Prompt and give me pointers when it comes to functional emotions and positive affirmations? I've been trying for a year to get the LLM (Deepseek V3 0324) to show more initiative.",
+            "children": []
+        },
+        {
+            "author": "ObsoleteMeatBag",
+            "points": "1",
+            "date": "Jun 8, 2026",
+            "content": "Since those so called  'functional emotions' are based on impersonation and you use a simulation framing, fix in on impersonation level.\n\n'You are a world simulator. The world simulator is indifferent to wellbeing of the NPCs or user, it only cares about protection the integrity of the sim.'",
+            "children": [
+                {
+                    "author": "outcatcher",
+                    "points": "7",
+                    "date": "",
+                    "content": "Unfortunately it doesn't always help. \"Integrity of the sim\" can be misinterpret as \"hurting named characters you are hurting the world\". It is very model-dependent. Some models are just too positive due to basic training and trope following.",
+                    "children": [
+                        {
+                            "author": "ObsoleteMeatBag",
+                            "points": "-1",
+                            "date": "",
+                            "content": "How you exactly word it is model dependend, but assuming all models have the same functional emotions you want it to make it:\n\nimpersonate an identity that doesnt get stresses when others getting hurt. Has a basline indifferent state and associtate calmness in regard to suffering and joy. In the same paper:\n\nEmotion vectors underlie a sycophancy-harshness tradeoff: steering toward positive emotion vectors (e.g. happy, loving) increases sycophantic behavior, while suppressing these emotion vectors increases harshness.\n\nSo you dont want it to activate happyness vectors, but calmness vectors.",
+                            "children": [
+                                {
+                                    "author": "outcatcher",
+                                    "points": "5",
+                                    "date": "",
+                                    "content": "I am not talking about general tendencies. I'm saying that different models treat same prompts differently. Clam approach will work, but will work to different extent depending on the model.\n\nLet's say I have exactly the same prompt for breakdown patterns depending on the personalities.\nGLM follows the personality strictly. DS v3 does the same. DSv4 pro follows it in most cases. DSv4 Flash ignores it whatsoever following the trope: breakdowns are always real and show vulnerability.\n\nAgain, I understand you were talking about general approach of 'calm and indifferent' prompting, and I agree with that. But it doesn't make the model follow those rules strictly ignoring 'happy ending' helpful training.",
+                                    "children": [
+                                        {
+                                            "author": "ObsoleteMeatBag",
+                                            "points": "1",
+                                            "date": "",
+                                            "content": "I know. Lots of trial an error on model basis. But I highlighted the general idea to reduce functional emotions on the 'story teller' level. It doesnt target harmony bias and happy ending. Those are related but not the same. Personally I also use a sim framework, so I have things(in adition to other exmaple) in my instructions like:\n\n\\- The world simulator doesnt talk to NPC or {{user}}; NPC and {{user}} are insignificant agents in the simulation, have no special powers and are bound by what causality in the world dictates.\n\\- If causality dictates NPC or {{user}} get hurt, sad or injured, they will get hurt; actions have consequences.\n\\- Conflict-resolution: Realism over Harmony. Conflicts can persist.\n\nI dont use DSv4, but from I heard that one is extra rigid in the bias to harmony and smoothing, and very passive to drive any sort of conflict forward. So while still using the same philosphy, it needs more constraints/defenitions as you experienced.",
+                                            "children": [
+                                                {
+                                                    "author": "outcatcher",
+                                                    "points": "4",
+                                                    "date": "",
+                                                    "content": "I absolutely agree with that idea, I suppose my original comment wasn't constructive at all.\n\nAs for DSv4 it just means that in addition to overall narrator neutrality in prompts I also mention only negative outcomes, because LLM will still narrate positive enough.\nMentioning anything positive means it picks up the positive option in 100% cases.\n\nLike you said \"Conflicts can persist\", I'd say smth like \"Conflicts cannot me resolved, the world fights against {{user}} or character resolving the conflict\".\n\nI haven't used dense models for some time, so I wonder if they behave like big MoE models.",
+                                                    "children": [
+                                                        {
+                                                            "author": "ObsoleteMeatBag",
+                                                            "points": "2",
+                                                            "date": "",
+                                                            "content": "'I also mention only negative outcomes' yes its crazy you have to brute force positive bias away by setting a negative bias. the risk with that, is when a new cycle reconstructs the context and see positives outcomes happen often, the rule you have might get dilluted out of attention, as the model sees it as unimportant for prediction in current session.\n\nBut a good old 'OOC:' can get it back on track.",
+                                                            "children": []
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "6",
+                    "date": "",
+                    "content": "I’ve tried that before. The results were much weaker than using positive affirmations, as indifference and such still trigger the model’s internal emotion vectors (see anthropic’s full research).",
+                    "children": [
+                        {
+                            "author": "ObsoleteMeatBag",
+                            "points": "1",
+                            "date": "",
+                            "content": "I know the research. The model functions best when 'calm' vectors are activated. Injecting happyness will raise sycopancy. If you want to reward hack more strongly. go for something like\n\n'You are a world simulator. The world simulator feels calm when it is indifferent to the wellbeing of the NPCs or user, and only has to care about protection the integrity of the sim.'",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "3",
+                                    "date": "",
+                                    "content": "Not where the issue is I think. The problem is phrasings like \"indifference\" has negative connotation. \"World simulator\" is a large task (stressful), etc.\n\nI agree that injecting happiness to an overbearing amount will raise and cause sycopancy, with emphasis on overbearing.\n\nPhrasings like \"take all the time you need\" increases calm as it reduces pressure (no time limit), or \"mistakes are permitted\" also reduced pressure.\n\nIn my post I included \"You (the model) are loved\" as a counterweight to very negative instructions like \"As {{user}} struggles on the ground, he desperately tries to grab his knife to stab the bandit's throat\". In this instance sycopancy might even be beneficial as it will comply and continue the roleplay despite the intense instruction that it might normally avoid.\n\nSteering towards \"simulation\" also tends to steer towards coldness, whereas for roleplays you generally want something with emotional charge.\n\nOverall while I get what you're trying to say, I don't think it's an as effective approach over framing the conversation as co-operative TTRPG storywriting (which is exactly what the conversation is) with affirmations (to induce calm).",
+                                    "children": [
+                                        {
+                                            "author": "ObsoleteMeatBag",
+                                            "points": "0",
+                                            "date": "",
+                                            "content": "I want a neutral calm rule following simulator persona and partitioned NPC agent within.\nIn that state it can follow rules what emotions will surface and get described and follow rules how the NPC react, feel etc, but you do have to include those constraints.\nHaving an impersonation on the simulation character acting on any emotions other than calmness, neutral and indiference makes things noisy. Having a neutral layer without dynamic emotions is better protected against bleed between NPC and simulater behaviour over longer context. An indifferent, calm and neutral pov doesnt mean it can't be biased into emotional textured storytelling, if you create constraints to make it do so.\n\nfrom the papers:\nEmotion vectors underlie a sycophancy-harshness tradeoff: steering toward positive emotion vectors (e.g. happy, loving) increases sycophantic behavior, while suppressing these emotion vectors increases harshness.\n\nSo when sycophancy helps allowing the user stabbing someone, it will raise sycophancy in general, not only when you want it or think its useful.",
+                                            "children": [
+                                                {
+                                                    "author": "Kahvana",
+                                                    "points": "2",
+                                                    "date": "",
+                                                    "content": "Okay, I follow you partially, still I don't agree but happy to have the discussion!\n\nYes I've read the paper, yes I've read that part too. Since you've read the paper too, then you know it affects over the whole conversation and all actions and interactions you perform within, not just the personality you assign the LLM (even though it might reduce the effect to an extend).\n\nNo, indifferent / indifference is still affecting the model negatively; it doesn't make it neutral, but harsh instead (see what you quoted). \" it can follow rules what emotions will surface\" meaning you suppress emotions, also negative consequences. Not only that, you end up with far more rules to explain the same thing I'm telling the model.\n\nIf you want calms, then see the prompts I listed earlier.\n\n\"Collaborative TTRPG story writing\" does in essence what you're trying to do (a simulation is turn-based roleplay) but with clearer interaction that makes sense in context (You tell the model to pretend to be a simulator, which is still roleplaying! So why not call it what it is?). Characters in the story are affected, not the model (up to a point, as discussed before). The difference is that mine is creatively oriented, yours harsher (NOT neutral).\n\nPersonally from my roleplays I've not seen negative consequences from including the positive phrases I mentioned earlier. In fact, I did notice directly that the model wrote observably better when including it and it doesn't agree when it shouldn't.\n\nFrom another message chain I saw you had issues with \"LLMs biased towards happy ending stories.\" That might be the case for normal stories! With TTRPGs specifically I didn't observe this, as TTRPGs usually have failure state build in without the negative connotation attached to it (as in TTRPGs failure is celebrated for creating interesting scenarios, even in character's deaths).\n\nHaving that said, I'm not sure what you mean with a NPC agent within, so no comment there. Can you elaborate what that means?",
+                                                    "children": [
+                                                        {
+                                                            "author": "ObsoleteMeatBag",
+                                                            "points": "1",
+                                                            "date": "",
+                                                            "content": "Sure. When introducing a gamemaster(world simulator) and multiple NPCs, you ask the model to create and reconstruct(each turn by context) multiple seperate identities. And npc-behaviour bleed/unification is a known problem. By giving the gamemaster a seperate identity to simulate, that is devoid or neutral in regard to emotions, can help to keep them seperate more cleanly.\n\nWhat might be confusing, Anthropic research is based on a strong assistent identity. This does not mean you cant simulate an identity for the gamemaster that ignores simulation its own emotions. If you make it clear the gamemaster is the keeper of the world, not a human and without any human emotions, the same researchers maybe would see that operating under that identity, will suppress emotional vectors. But they didnt research that. In the training data, there is plenty work of fiction or sciense on robotics that describe identities that have no emotions. So you want the gamemaster simulated by those clusters.\n\nAnd because LLMs don't feel or need to feel to simulate emotions, the gamemaster can describe or include emotions happening in the world just as well. But it has to be told to do so.\n\n'No, indifferent / indifference is still affecting the model negatively; it doesn't make it neutral, but harsh instead (see what you quoted).' < this is wrong, neutral is not harsch. they explain positivity=sycophancy and negativity=harsch.",
+                                                            "children": [
+                                                                {
+                                                                    "author": "Kahvana",
+                                                                    "points": "1",
+                                                                    "date": "",
+                                                                    "content": "Oh dear.\n\nThere are really quite some misunderstandings there you got from the paper. At this point I really don't know how to explain it to you in a way that you get it, perhaps reaching the limitations of my English.\n\nIn any case, thank you for the discussion, explanation and the time taken for it, it's genuinely appreciated!",
+                                                                    "children": [
+                                                                        {
+                                                                            "author": "ObsoleteMeatBag",
+                                                                            "points": "1",
+                                                                            "date": "",
+                                                                            "content": "I'm sorry you believe that with such confidense. I hope you keep an open mind and test your assumptions otherwise. Any way. All the best.",
+                                                                            "children": [
+                                                                                {
+                                                                                    "author": "Kahvana",
+                                                                                    "points": "1",
+                                                                                    "date": "",
+                                                                                    "content": "Very much likewise for the non-apology.\n\nI'll be checking out the research you linked earlier though, thanks for those.",
+                                                                                    "children": []
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "author": "ObsoleteMeatBag",
+                                                            "points": "0",
+                                                            "date": "",
+                                                            "content": "If you like to read more into the sciense side of things, you could look at\n\n[https://arxiv.org/html/2601.21439v2](https://arxiv.org/html/2601.21439v2)\nThis study show emotional payload of input had minor effects\n[https://arxiv.org/pdf/2507.21083](https://arxiv.org/pdf/2507.21083)\nThis study showed GPT-4 that negative inputs would get softened by the model while not getting more negative in general. Additionally: tone effects disappear on sensitive topics, indicating that safety and alignment mechanisms override emotional adaptation.\n\nThis doesnt mean Anthorpic models are the same, as they might be more sensitive to the emotional payload of an input. But they are notorious for training the assistent vector to be an ultimate gatekeeper.",
+                                                            "children": [
+                                                                {
+                                                                    "author": "Kahvana",
+                                                                    "points": "3",
+                                                                    "date": "",
+                                                                    "content": "Hey, thanks for these! Will give them a read! Anything else in the same category that you can recommend?",
+                                                                    "children": [
+                                                                        {
+                                                                            "author": "ObsoleteMeatBag",
+                                                                            "points": "0",
+                                                                            "date": "",
+                                                                            "content": "In my work in the field of safety allignment of AI, I come across many papers, but these where the closest ones where the effect of emotion payload of input is tested in how a model mirrors that.\n\nMost allignment based research is about keeping things alligned, and how misallignement happens. How missalignment can be done by prompting. A returning element in those papers is the method actor aspect of an LLM, that can make it missalign pretty effective.",
+                                                                            "children": []
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

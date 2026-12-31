@@ -116,3 +116,8 @@ In short, the best way to write to a model:
 ## That's it for now!
 
 Sorry if the explanation is a bit technical and dry this time, it's really hard to parse two 100+ pages paper into something actionable. I hope it was insightful nonetheless!
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

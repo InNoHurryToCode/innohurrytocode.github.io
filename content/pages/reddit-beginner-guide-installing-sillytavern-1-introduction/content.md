@@ -46,3 +46,8 @@ As companions to this guide, I recommend you check out:
 It will be a bit disjointed and I will make it many separate posts, since reddit's image limit is 20 images per post.
 
 Also, I can't edit almost any of those posts later, as Reddit keeps throwing "Images not allowed" errors when editing posts that have both images in the cover and in the post body.
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

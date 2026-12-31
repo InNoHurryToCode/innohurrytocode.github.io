@@ -1,0 +1,236 @@
+{
+    "comments": [
+        {
+            "author": "CalmAnal",
+            "points": "22",
+            "date": "Sep 25, 2026",
+            "content": "Offmetagamer from AIDungeon has a doc that contains like all literary constructs. Select those you don't want to see and block them with a instruction.\n\nhttps://docs.google.com/document/d/1na9MeTcx0QY6MkZdQSkFQFL91sT8BSiJ_6gxrC5sNEU/edit?tab=t.l6swn0f9b9q4#heading=h.oxjitib4yayv",
+            "children": [
+                {
+                    "author": "Ok_Strategy_2420",
+                    "points": "9",
+                    "date": "",
+                    "content": "u/leovarian u/dptgreg",
+                    "children": [
+                        {
+                            "author": "leovarian",
+                            "points": "8",
+                            "date": "",
+                            "content": "thanks , damn fine read",
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "author": "Ok_Strategy_2420",
+                    "points": "8",
+                    "date": "",
+                    "content": "Holy shit thank you so much",
+                    "children": []
+                },
+                {
+                    "author": "Inprobamur",
+                    "points": "2",
+                    "date": "",
+                    "content": "That's a lot of greek.",
+                    "children": [
+                        {
+                            "author": "roselan",
+                            "points": "3",
+                            "date": "",
+                            "content": "That's a paradiastole.",
+                            "children": []
+                        },
+                        {
+                            "author": "CalmAnal",
+                            "points": "3",
+                            "date": "",
+                            "content": "Select those you don't want to see and block them with a instruction.\n\nThat's what I said. :D",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Casus_B",
+            "points": "5",
+            "date": "Sep 25, 2026",
+            "content": "This is a good thread.  With respect to your **\"Debugging Prompts\"** section, I would caution that LLMs have a tendency to hallucinate terms.\n\nActually I ran a few experiments on this specific use case awhile back: I'd ask several different models the same question, requesting advice with prompting strategies, i.e. 'I've noticed X behavior in your prose; how would you go about prompting it out?'\n\nI found that each model answered the question differently, which is no surprise, but the point is that each one might use (or make up) terminology that the other models don't recognize.  So the way I resolve the issue is then to search for human-written references to the term in question.\n\nFor example, a few weeks ago I was trying to prompt against the gratuitously breathless pacing that many new models exhibit, you know, where every paragraph is followed by a dramatic single line.  u/DirectionBusiness483 described the phenomenon admirably in a [recent post](https://www.reddit.com/r/SillyTavernAI/comments/1wogwea/whats_that_one_ai_slop_wordbehaviour_that_irks/pbn0nnn/).\n\nAnyway, one of the more promising AI answers on that subject referred to 'staccato paragraphs.'  I liked this term.  It certainly makes intuitive sense to me, but no other model recognized it, and a google search yielded zero human discussion of the term.  Instead, people referred to 'staccato sentences,' which is another slop-ism that I abhor, but not exactly what I was interested in at the moment.\n\nLong story short, I ditched the idea of finding a term for the phenomenon, and simply opted to describe it in my [prompt](https://github.com/Casus-B/Casus-custom-Chatfill-II) instead:\n\n- Structure paragraphs around complete narrative units. Avoid staccato pacing via line breaks.\n\nThis seems to work pretty well.\n\nBy the same token, if you look up \"epanorthosis,\" you'll find that the term [doesn't really fit](https://en.wikipedia.org/wiki/Epanorthosis) what we usually mean when we complain about \"not X but Y\" slop.  It's close, but not exactly what we're looking for.  I've also seen presets use the term \"[litotes](https://en.wikipedia.org/wiki/Litotes)\" to describe the slop in question, but litotes aren't quite the same thing, either.\n\n\"[Contrastive negation](https://gc.ai/blog/ai-writing-pattern-to-know-contrastive-negation)\" is the best term for the slop we're after, though it isn't a term in wide circulation.  LLMs seem to understand it quite well, in any case.  To be safe, I ban all three: epanorthosis, litotes, and contrastive negation.  I also tell the model to prefer positive constructions and to avoid negation in narration, more generally.\n\nHad a similar episode with \"speech tags,\" which a fair few presets try to ban or minimize.  Well, \"speech tags\" is a fine term if you're talking to a human being, who can intuit what you mean, but I couldn't find any human writer using the term.  But a LOT of human writers have discussed the term \"dialogue tags.\"  Changing your prompt to refer to the latter should produce a noticeable result.  All of this rambling is simply to say that precision matters when you're instructing a clanker.\n\n-------\n\nWith respect to your **Chain of Thought** section, I agree.  Actually of late my preference is to dial UP reasoning effort, and then run NON-reasoning models.  My prompt's gentle [post-history nudge](https://github.com/Casus-B/Casus-custom-Chatfill-II#what-makes-chatfill-ii-special) becomes something of a defacto COT, but with less rigidity.\n\nThis seems to give me a happy medium between the creativity of non-reasoning models and the rule following of reasoning models.\n\nOnly problem, in Sillytavern, is that the [reasoning effort](https://docs.sillytavern.app/usage/prompts/reasoning/#reasoning-effort) you set in ST isn't necessarily the reasoning-effort setting received by the provider.  This can lead to errors, for example, if you use 'high' reasoning in ST, NanoGPT will interpret that as \"medium,\" and some models don't allow medium reasoning (e.g. Mimo 2.5 Pro).  Oddly enough I haven't seen reasoning effort issue in Lumiverse.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "5",
+                    "date": "",
+                    "content": "Thank you for sharing all your insights, it's genuinely helpful and really well written.\n\nIn regards to reasoning, it sounds somewhat akin to what u/Isennn is doing in Deus Ex Machina V2/2.5 as explained in the August prompt discussions ([here](https://www.reddit.com/r/SillyTavernAI/comments/1w3q6mj/comment/p72p546)). The more I read it, the more I believe you both might have a really good point.\n\n>Chatfill II's emotional economy switch addresses what is probably my biggest pet peeve about AI roleplay or collaborative fiction: the tendency of AI to ruminate endlessly on a given emotional beat.\n\nI saw this on the github page, which reminded me I probably need to make another thread soon on this. In Voyage v4 EXP 2, I fixed the issue in a different way.\n\nWhat is in real life the goal for talking? To get something we want. This can be friendship, understanding, ego, exchanging information, whatever. To an LLM this is not clear, it only sees how dialogue is performed in stories but not the social function of it.\n\nSo in Voyage v4 EXP 2, I tell the LLM the social function: that dialogue are actions in order for the character to get something they want. To \\[obtain/harm/protect/exchange/show/etc\\] \\[knowledge/information/ego/friends/rivals/emotion/items/etc\\].\n\nThis results in a lot less dialogue because each line is now written with a clear purpose.\n\nYou can see how I did it here:\n[https://huggingface.co/nohurry/sillytavern/blob/main/Presets/Voyage-Gemma4-v4-exp2.json#L290](https://huggingface.co/nohurry/sillytavern/blob/main/Presets/Voyage-Gemma4-v4-exp2.json#L290)",
+                    "children": [
+                        {
+                            "author": "Casus_B",
+                            "points": "4",
+                            "date": "",
+                            "content": "Thanks, I'll definitely look over your preset.  I know I've looked over past versions of it, and I was impressed.  The notion of framing all dialogue in terms of motivation interests me a great deal.\n\nAnd yeah, absolutely, u/Isennn and I are fully aligned, based on that post.  I endorse everything Isennn said in it.  Actually reading over Isennn's post reminds me of one thing I should have mentioned above: I don't think local Gemma 4 really works for the non-reasoning-model-pseudo-COT approach.  Or at least I've never gotten it to work.\n\nIt does work with larger cloud models, or indeed with Gemma 4 served via the cloud.  The 26b in fact overthinks with my prompt, unless I disable the antislop toggle.  The 31b model thinks a long time but ends up outputting absolutely beautiful answers.  Seriously, I'm impressed with Gemma 4 anew almost every day.  It isn't as smart as the bigger cloud models, but it follows instructions better than most models do, almost to a fault, and it writes beautifully.\n\nEDIT: Also I want to thank you for calling my attention that [Anthropic J-Space paper](https://arxiv.org/abs/2607.15495) in a previous post of yours.  Extremely interesting, and a further motivation to keep presets slender.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "2",
+                                    "date": "",
+                                    "content": "Thank you very much! For my presets (Especially Voyage v4 EXP 2), what did you like in particular and what would you improve or change?\n\nI got to say that I really like reading your README. If it's not too much to ask, could you write a post on how you write prompts and your thoughts and findings on them? I think there is a lot I and others could learn from it.\n\nSince we're on the topic, another thing:\n\n>Some people swear that LLMs write better in the 'writer' role. Some even insist that if you have the word 'roleplay' anywhere in your prompt, the prose will degrade. I can't say I've ever noticed either phenomenon.\n\nThis mostly comes from the Mistral Nemo and Mistral Small 3.2 models era; there it did improve prose. I hear more people saying these days that for cloud models it doesn't matter. For Gemma 4 31B specifically it does seem to matter for me, in a different way:\n\n* Including roleplay causes various forms of slop to be used (much like using vulgar language for smut)\n* Including writing causes Gemma to write grandiose and caricaturistic\n* Using TTRPG names like \"Powered by the Apocalypse\" (PbtA) seems to work best\n\nIt also matters how you frame your prompt; if you use many game terms or TTRPG mechanics, NPC seems to works better and leads to less confusion. If you use writing terms exclusively (e.g. \"write narrative arcs\"), character works better.\n\nOverall, it seems to be quite model dependent on how these tokens affect the quality of roleplay, and if it is noticable when a model has a sufficiently large backbone (e.g. 600B) to (not) make those corrolations.\n\n>J-space paper\n\nNo problem! It's really an interesting read. I can very much also recommend you check out their functional emotions paper, which has been far more influential for me, and explains a lot why certain phrasing triggers certain reactions or doomloops.\n\nThe tl;dr of it is: when using positive prompts over negative, the model becomes \"happy, creative\" over \"afraid\" (to break rules). When giving it permissions to fail, it becomes \"calm\". The combination of low arousal and high happiness leads to more creativity from the model.",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author": "DirectionBusiness483",
+                    "points": "2",
+                    "date": "",
+                    "content": "Glad I can finally be recognized for what I'm best at.\n\nBitching and whining about things.",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "DornKratz",
+            "points": "5",
+            "date": "Sep 25, 2026",
+            "content": "Don't use \"It's not X, it's Y\"\n\nAnother thing I've noticed is that the LLM is much more likely to get into rewriting loops with instructions like these. A metaphor I like using is that positive statements are like pulling the LLM in the direction you want, while negative statements are like pushing it away from what you don't want. The latter is more likely to make it veer off course and spin in circles.",
+            "children": []
+        },
+        {
+            "author": "pornjesus",
+            "points": "3",
+            "date": "Sep 25, 2026",
+            "content": "I just wanted to say, I now look forward to this series more than new preset drops, new weekly model megathreads etc. Thank you for doing this each month.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "Thank you, really!\n\nIs there any topic, idea or problem you would like to see discussed next time? What did you like from these posts, and what could be improved?\n\nHelps me with how I can improve the series!",
+                    "children": [
+                        {
+                            "author": "pornjesus",
+                            "points": "2",
+                            "date": "",
+                            "content": "Nothing with regards to prompting, you're really insightful no matter what you're focusing on each month, man.\n\nBut there's hardly any discussion on this subreddit (or anywhere) on something that is at the heart of this entire LLM writing ecosystem: randomness.\n\nWe don't, at any point of time as end users, know which parts of the prompt the LLM is focusing on (even the reasoning block is just an abstraction of what the thinking process is like), how it's deviating its responses with each new swipe even if it is focusing on the exact same part of the prompt, which of the ten \"this is very important\" things it is actually considering to be important, how the sampling parameters actually translate internally, and if using API based models, then what quant we're actually getting at any given point of time.\n\n\nWe're essentially gambling, and poor responses and good responses from the AI are both a part of the reinforcement of spinning the wheel again and seeing what happens. The backend work: changing the prompt, changing responses, etc etc, are a part of the optimization framework of what is essentially a spin the wheel exercise.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "2",
+                                    "date": "",
+                                    "content": ">Nothing with regards to prompting, you're really insightful no matter what you're focusing on each month, man.\n\nThank you!\n\n>How samplers affect models\n\nOld post, but still relevant today:\n[https://www.reddit.com/r/SillyTavernAI/comments/1bxo0t0/this\\_site\\_will\\_let\\_you\\_see\\_how\\_each\\_sampler/](https://www.reddit.com/r/SillyTavernAI/comments/1bxo0t0/this_site_will_let_you_see_how_each_sampler/)\n[https://artefact2.github.io/llm-sampling/index.xhtml](https://artefact2.github.io/llm-sampling/index.xhtml)\n\n>We're essentially gambling\n\nCloud users, yeah. Locally there are many tools you get to use for introspection, and you get the original thinking block so you know what's up.\n\nI do feel bad for cloud users though. Even more so for the average joe who has no idea what 2x or 5x context actually is, or that they even get what they pay for:\n[https://www.engadget.com/2253767/anthropic-users-are-taking-the-company-to-court-over-max-subscription-terms/](https://www.engadget.com/2253767/anthropic-users-are-taking-the-company-to-court-over-max-subscription-terms/)",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "meatycowboy",
+            "points": "3",
+            "date": "Sep 25, 2026",
+            "content": "Here are some of my tips for modern ST prompt engineering:\n\n* **Prompt post-processing should ONLY be set to Strict or Semi-Strict.** Roles do in fact matter immensely in Instruct models.\n* Use Markdown for system prompts if you're using a big model. That's the standard nowadays.\n* HTML/XML-like tags or JSON are good for things that are particularly long and would benefit the model from an explicit \"end\" tag, like World Info entries or character sheets.\n* When you want the LLM to do something or not do something, providing both good examples and bad examples of the behavior is especially effective. Telling a model simply \"don't use not x but y\" is likely to get ignored. Provide examples of bad prose that use what annoys you, and what the correct prose should be.\n* Frame the RP/RPG as a \"simulation\" in your prompts, rather than a \"roleplay,\" \"game,\" or \"interactive novel.\" Roleplay and RPG framing adds significant bias towards cliché, slop and trope-filled output. \"Simulation\" avoids those things a bit.\n* Make sure your instructions are unambiguous. If your instructions can be interpreted in multiple ways, either adjust the wording, or provide examples/counterexamples.\n* **Do not put system instructions after an assistant or user role message**. The system role prompt/message can ONLY be at the very top of the total prompt in Chat Completions models. Contemporary LLMs are designed to prevent user messages from overriding the system prompt. Put your jailbreak in the system role at the beginning of the total prompt, not in a user or assistant message. The model will flag it as a bypass or prompt injection attempt.\n* Avoid using Post-History Instructions for core rules or jailbreaks, as Sillytavern in Strict or Semi-Strict mode demotes them into untrusted user-role turns that models treat as prompt injection. Reserve post-history depth injection strictly for author's notes and reminders.\n* Exercise extreme caution if you mess with assistant messages, as it can and will significantly affect LLM output in future turns.",
+            "children": [
+                {
+                    "author": "nuclearbananana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Exercise extreme caution if you mess with assistant messages, as it can and will significantly affect LLM output in future turns.\n\n\nHaha, I edit almost every single assistant message to cut slop, correct facts etc. LLms are a bit better at understanding their own writing, but unless you have preserved reasoning enabled it's not much of a difference.\n\nIf you have preserved reasoning enabled then yes it will get very confused",
+                    "children": []
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Good tips all around, thanks for sharing!\n\n[edit]\nOn framing, I think name-dropping TTRPG systems specifically (PbtA, D&D5e) works better than using the simulation framing.\n\nSimulation in itself is colder and more robotic (on Gemma 4), whereas mentioning PbtA directly helps both understand the turn order better (player does an action, gm responds) and still has the fictional roleplay framing without explicitly naming it.",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "majesticjg",
+            "points": "3",
+            "date": "Sep 28, 2026",
+            "content": "Solid post.\n\nIn my experience, having a Scene State/Scene Ledger/Internal States block at the end of the generation really helps cohesion, particularly if you're running some older models. As a test, I've been running my preset against GLM 5.3, 5.3 Flash and GLM 4.7 to see the differences. Yes, 5.3 is better, but not be nearly as much as you would expect considering the difference in the heft of the model.\n\nAnother thing I've found for immersion with modern stories: Give your story a date and location, even if it's \"Modern Day, Fulton County, GA\" or \"Cornwall, England, 1067 AD.\" Not only will the model pull real geography (sometimes very accurate for modern settings) but it gives it a stronger foundation for NPCs that it might have to invent. Claude Opus is the best at this, but even the lower-tier models do a lot better with this information.\n\nAs everyone knows, modern models can run million-token contexts, but I clamp mine at 200k. With a half-decent summarizer and an injected Scene State, cohesion is frankly excellent and character fidelity is, too.\n\nFinally, for people that complain about censorship: GLM 4.7 seems to do whatever you want, it's just up to you to prompt around its idiosyncrasies. Also, Nano-GPT has an uncensored version of GLM 5.3 that appears to be legit.",
+            "children": []
+        },
+        {
+            "author": "-Ancient-Access-",
+            "points": "3",
+            "date": "Sep 30, 2026",
+            "content": "Awesome post, thanks.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "Glad you like it!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Ok_Strategy_2420",
+            "points": "2",
+            "date": "Sep 25, 2026",
+            "content": "Sometimes whenever get too tempted to increase the preset size above 3K or want to stack 100+ rules, I have to remember that LLMS aren't game engines (even if I wish they were!)\n\nHehehehehe FrankenSIM 4.0 coming soon (yes this is fully being tested with very positive results on glm)\n\nhttps://github.com/Ryah/ST-Freaky-D20-Preset/blob/main/AetherKit-SDK.md",
+            "children": []
+        },
+        {
+            "author": "lsennn",
+            "points": "2",
+            "date": "Sep 26, 2026",
+            "content": "Great post as always!\n\nAs a tip if you want to use cloud models: Kimi K2.6 is a model I use almost exclusively to debug my prompts. It overanalyzes EVERY single line of your instructions over and over again. Reading its reasoning gives great insight into how LLMs are actually processing the prompts. If it ever writes something like \"wait, but the user\" you know there is a contradictory instruction.\n\nFor the next version of my preset, I'm experimenting with telegraphic instructions, basically writing like a \"caveman.\" It helps save tokens, but it could degrade instruction comprehension (or not). Current top models all use this style in their reasoning (GPT, Claude, GLM, DeepSeek, etc).\n\nThere's also the difference between token count and density. Are high-density, highly-specific instructions better (the method I use for DEM) when it comes to instruction-following or should you over-explain everything to the model step by step? I'm honestly not sure! The latter method uses way more tokens, but what if the trade off is worth it?",
+            "children": []
+        },
+        {
+            "author": "Low_Insurance_5043",
+            "points": "2",
+            "date": "Sep 26, 2026",
+            "content": "Great post and appreciate your efforts for taking time to research prompts and sharing it.I have added all your prompts to my preset and it has definitely improved the prose.Btw can you tell me the working<rule\\_system , asking since i found out it didnt make much difference to the prose even when i didnt use them.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Glad it works well for you!\n\nThe working rule system… do you mean what I used for Voyage v4 EXP or something else?",
+                    "children": [
+                        {
+                            "author": "Low_Insurance_5043",
+                            "points": "1",
+                            "date": "",
+                            "content": "yes the below prompts used in voyage v4 EXP,\n\\[Voyage\\] System: A-Life\n\n\\[Voyage\\] System: Nemesis\n\n\\[Voyage\\] System: Census\n\n\\[Voyage\\] System: Storytellers\n\n\\[Voyage\\] System: Ecosystem",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": "Ahhh I see! Those are not for prose.\n\nIt's to explain to Gemma how I want the characters, world and events to behave. If you look at the thinking block, you can see Gemma 4 recalling what they do when it's needed (e.g. \"Namesis: Alignment might change between characters\").\n\nI could explain the same thing with may words, but this was far more direct.",
+                                    "children": [
+                                        {
+                                            "author": "Low_Insurance_5043",
+                                            "points": "0",
+                                            "date": "",
+                                            "content": "so are they useless for gemini 3.8 flash or is there any different prompt since i didnot notice any difference in prose quality with or without them",
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author": "normalperson426",
+                    "points": "2",
+                    "date": "",
+                    "content": "actually i might try something like this",
+                    "children": []
+                }
+            ]
+        }
+    ]
+}

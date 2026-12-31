@@ -585,3 +585,8 @@ S.T.A.L.K.E.R. Clear Sky Radio - Loners ([link](https://www.youtube.com/watch?v=
 * 2026-10-18 15:25+02:00 Added NoPussyFooting v1, and censoring names that contained vulgar words.
 * 2026-10-16 14:10+02:00 Added 
 * 2026-10: Added Chatfill (knew I forgot something!), Stab's Directives, Floris v0.1, FrankenGarage, Moon, Wandlight, Voyage v5, Sola v3, Voyage v5.1, Worldhopper v1.2, Floris v0.2, Dice of the Lady v1
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

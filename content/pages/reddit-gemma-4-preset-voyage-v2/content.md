@@ -90,3 +90,8 @@ Your feedback really helped me identify issues, work out the kinks and gives ins
 Please let me know what you think of it, and hope you enjoy!
 
 The art in the picture is "Lake Near The Mountains" by Kawase Hasui, my favorite ukiyo-e artist.
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

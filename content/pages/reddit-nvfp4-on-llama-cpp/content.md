@@ -21,3 +21,8 @@ I guess my questions are:
 Sorry if my questions are a bit unclear, English isn't my native language.  
 Please correct me if I make mistakes!  
 And thank you for reading, your advice would be really appreciated.
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

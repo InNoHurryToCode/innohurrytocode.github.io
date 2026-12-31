@@ -53,3 +53,8 @@ You can find my work on illarin.
 From Fay ( u/fay_dream ), Pyropia ( u/pyrxpia ) and me, **thank you for everything, truly.**
 
 We hope to see you on discord!
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

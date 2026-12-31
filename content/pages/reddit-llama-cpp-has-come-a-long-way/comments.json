@@ -1,0 +1,176 @@
+{
+    "comments": [
+        {
+            "author": "Kahvana",
+            "points": "6",
+            "date": "",
+            "content": ">That's a wild progression, the jump from Nemo on a 7800 XT to dual 5060 Tis with tensor split is night and day\n\nIt's about the same:\n\n* The jump from Mistral Nemo to Mistral Small\n* The jump from Magistral Small 2509 to Gemma 4\n* The jump from Gemma 4 on release to Gemma 4 QAT with fixed template.\n\nAll of them feel like night and day!\n\nSame on the hardware support side from 16GB VRAM to 32GB VRAM, and from slow 32GB VRAM to very fast 32GB VRAM.\n\n>Also funny how the common wisdom about FP8 and VLLM-only features keeps getting outdated within months, llama.cpp devs move fast\n\nThe wisdom in context made sense, it held up for two years prior at least. Local LLMs didn't improve rapidly from 2023 to late 2025 besides coherence and context length.\n\nNo one could've predicted that DeepSeek's thinking idea (from DeepSeek R1) made models so much more capable a year later of introduction (Gemma 4, Qwen3.5, GLM 5, etc), to a point it accelerates everything around them (like optimizing hardware support).\n\nAround the time of that wisdom, making a snake game was the benchmark because models genuinely struggled with it. Unthinkable when you look at models now.\n\n>Your English is perfectly fine by the way, reads naturally\n\nThank you very much!",
+            "children": []
+        },
+        {
+            "author": "brainExploded99",
+            "points": "76",
+            "date": "Oct 17, 2026",
+            "content": "\\> English is not my native language, but I write in my own words without assistance. So please let me know if any sentence flows weird, etc.\nThis is better than most native speakers lol, especially the young ones today (as one of them)",
+            "children": [
+                {
+                    "author": "Zaev",
+                    "points": "15",
+                    "date": "",
+                    "content": "I love this phenomenon of ESL people writing absolutely perfectly, while so many natives can't even get \"there/their/they're\" or \"could've\" right",
+                    "children": [
+                        {
+                            "author": "Kahvana",
+                            "points": "9",
+                            "date": "",
+                            "content": "For me it is the desire to communicate, and understanding the reality that almost no one else on the internet can speak Dutch hahaha\n\nAnd the better you write, the more you are being taken seriously and heard.",
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "author": "_supert_",
+                    "points": "12",
+                    "date": "",
+                    "content": "That's how you know he's Dutch.",
+                    "children": []
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "20",
+                    "date": "",
+                    "content": "Thank you very much! I strive to improve each time!",
+                    "children": [
+                        {
+                            "author": "ComplexType568",
+                            "points": "2",
+                            "date": "",
+                            "content": "You have! I've seen your posts over time and your English is very good",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": "Very happy to hear, thank you!",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author": "hirak99",
+                    "points": "5",
+                    "date": "",
+                    "content": "I work with some models, like Kimi. They have a different flavor of English - it's technically English, but alien. Hard to understand. Especially if it prefers to stick to those words when we are trying to diagnose if there's an issue with something it did.\n\nNot using assistance is a good default stance when writing. It keeps the prose different from GPT flavored \"and the best part which no one states?\" cringe and really keeps it refreshing to read.",
+                    "children": [
+                        {
+                            "author": "Kahvana",
+                            "points": "2",
+                            "date": "",
+                            "content": "On the second part I agree, in order to learn something you must do it. If a tool does it for you, you won't learn. Or at least, I believe so.\n\nA major part also has been all the feedback I've gotten here and in other subreddits over the months. I really appreciate it and wouldn't have been able to write like this without it!",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "toothpastespiders",
+            "points": "4",
+            "date": "Oct 17, 2026",
+            "content": ">It's genuinely been amazing to witness the progress the past 1.5 years\n\nIt is. There are areas I'm not thrilled about of course. I'm sure we all have those pet niche interests that aren't getting much corporate attention. But for the most part we can ridiculously far in a short amount of time. Not just in LLMs but how they're increasingly capable as plugin components within larger systems.\n\n>I started using both tensor split and MTP from this point on. Now I was getting 40 t/s gen and 980 t/s pp. Llama.cpp would crash occasionally, but it was well worth the speed increase.\n\nI had worse luck with that one. Gemma's mtp was bugged for a long time with my setup in llama.cpp. I vibe coded a way around it like two days before a new PR showed up and was merged. Still, that got me prepped to try vibe coding optimizations for my jank system which got me some really solid leaps further ahead in performance. Which opened up a lot of new fun stuff.\n\n>Since one of my hobbies is TTRPGs but my friends rarely had time to play, I decided to try it out by SillyTavern with koboldcpp. There wasn't much it could do, but roleplaying the make-belief stories I had was a lot of fun. I've been using SillyTavern ever since, slowly replacing playing video games with it.\n\nIf you haven't ventured into integrating LLMs with video games yet I REALLY suggest trying. We've been seeing steady improvements in game disassembly which opens all kinds of possibilities to do it with older closed source games. And with open source? There's so many amazing possibilities. Someone posted a whole instance of warcraft NPCs run by LLM. After seeing that I tried setting up competing parties in an old MMO I used to play that had an open source (if in japanese) server. Gemma 4 31b's been chugging along with the translation while I've got gemma 4 26b running the competing characters. It's just really fun watching the LLM bringing the whole setting to life like that. I've been tinkering with openmw too, and I can't even begin to list how much having AI tools has expanded what I've been able to play around with there.\n\n>I genuinely cannot predict what the future holds\n\nYeah, I realized that with the gemma 4 release. I think about a month before that I had gotten to a point where I was unsure if there even would be a gemma 4 and because of the controversy with Senator Blackburn 'and' how locked down gemma 3 was, that it'd be \"safe\" to the point of being unusable or unreliable. Then it came out as one of the least locked down models we have. My reasoning was valid, but that drove the lesson home even harder. I have no ability to predict the future here no matter how much data might point in any given direction. There's just too many variables and too many of them within black boxes.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": ">I'm sure we all have those pet niche interests that aren't getting much corporate attention.\n\nTo me it's surprising how easy it is these days to create a functional workaround one way or another.\n\nFor example Gemma 4 31B doesn't have enough knowledge on S.T.A.L.K.E.R. to faithfully represent the world. But with SillyTavern's lorebook system and running an embedding model, it bridges the gap in knowledge to something workable.\n\n>If you haven't ventured into integrating LLMs with video games yet I REALLY suggest trying.\n\nAs stupid as it might sound, the more I roleplay in SillyTavern the less interested I get in playing video games. The fun for me has been to create worlds and play inside them in a way that my imagination can do the rest. Text is a very convenient format for that.\n\nIt does sound fun to try RimWorld, Stardew Valley or the likes with LLMs though!\n\n>it'd be \"safe\" to the point of being unusable or unreliable.\n\nI think around that time there was a lot of controversy around LLMs in general, especially around GPT-4o and \"AI psychosis\" induced from sycophancy.",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "i5031337",
+            "points": "5",
+            "date": "Oct 17, 2026",
+            "content": "I just got my second 5060 Ti, pls post llama config",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "13",
+                    "date": "",
+                    "content": "Sure! I'm also quite certain you can optimize it further (and would love to hear suggestions!):\n\nRouter params:\n\n    .\\bin\\llama-v0.7.0-bin-win-cuda-13.4-x64\\llama-server ^\n    --list-devices\n\n    .\\bin\\llama-v0.7.0-bin-win-cuda-13.4-x64\\llama-server ^\n    --host 0.0.0.0 ^\n    --port 5001 ^\n    --api-key \"YOUR_API_KEY_HERE\" ^\n    --webui-mcp-proxy ^\n    --offline ^\n    --cache-ram 8192 ^\n    --ctx-checkpoints 32 ^\n    --models-max 1 ^\n    --models-preset ./configs/llama-multimodal.ini\n\n    pause\n\nModel config:\n\n    [*]\n    parallel = 1\n    load-mode = none\n    mmproj-offload = off\n    prio = 2\n    device = cuda0,cuda1\n    split-mode = tensor\n    tensor-split = 1,1\n    batch-size = 8192\n    ubatch-size = 2048\n    threads = 6\n    fit = off\n    flash-attn = on\n    kv-unified = on\n    cache-type-k = bf16\n    cache-type-v = bf16\n    cache-type-k-draft = q4_0\n    cache-type-v-draft = q4_0\n    reasoning = on\n    reasoning-preserve = off\n\n    [gemma-4-31b]\n    model = ./models/gemma-4-31b/gemma-4-31B-it-qat-UD-Q4_K_XL.gguf\n    mmproj = ./models/gemma-4-31b/gemma-4-31B-it-qat-UD-mmproj-BF16.gguf\n    model-draft = ./models/gemma-4-31b/gemma-4-31B-it-qat-UD-mtp-Q4_0.gguf\n    fit-ctx = 32768\n    ctx-size = 32768\n    predict = 24576\n    image-min-tokens = 1120\n    image-max-tokens = 1120\n    spec-type = draft-mtp\n    spec-draft-n-max = 4\n    spec-draft-p-min = 0.1\n    temp = 1.0\n    top-k = 64\n    top-p = 0.95\n    min-p = 0.1\n\n    [qwen-3.8-27b]\n    model = ./models/qwen3.8-27b/Qwen3.8-27B-UD-Q4_K_S.gguf\n    mmproj = ./models/qwen3.8-27b/Qwen3.8-27B-mmproj-BF16.gguf\n    cache-type-k = q4_0\n    cache-type-v = q4_0\n    fit-ctx = 200000\n    ctx-size = 200000\n    predict = 200000\n    image-min-tokens = 1024\n    image-max-tokens = 1024\n    spec-type = draft-mtp\n    spec-draft-n-max = 4\n    spec-draft-p-min = 0.1\n    temp = 1.0\n    top-k = 20\n    top-p = 0.95\n    min-p = 0.1\n    presence-penalty = 0.0\n    repeat-penalty = 1.0\n    reasoning-preserve = on\n\nI am using Unsloth's quants for both. Gemma 4 can run at 128K Q8\\_0, but I rarely need more than 32K context. I run EmbeddingGemma 2 with Gemma 4:\n\n    .\\bin\\llama-v0.7.0-bin-win-cuda-13.4-x64\\llama-server ^\n    --host 127.0.0.1 ^\n    --port 5002 ^\n    --offline ^\n    --no-ui ^\n    --parallel 1 ^\n    --load-mode none ^\n    --no-mmproj-offload ^\n    --prio 2 ^\n    --device cuda1 ^\n    --batch-size 4096 ^\n    --ubatch-size 4096 ^\n    --threads 6 ^\n    --fit off ^\n    --flash-attn on ^\n    --kv-unified ^\n    --cache-type-k bf16 ^\n    --cache-type-v bf16 ^\n    --model ./models/embeddinggemma-2/embeddinggemma-2-BF16.gguf ^\n    --mmproj ./models/embeddinggemma-2/embeddinggemma-2-mmproj-BF16.gguf ^\n    --embedding ^\n    --pooling mean\n\n    pause\n\nThat should be everything!\n\nI can recommend you give Gemma 4 12B also a try, since it has full modality support (audio, image, video) with reasoning. It's genuinely a fantastic model to have. E4B and E2B are also great for smaller tasks.\n\nAlso good to note for Qwen3.8 27B is that I'm trading precision for context length. It does make the model more confused at times. I personally don't mind it.",
+                    "children": [
+                        {
+                            "author": "tmvr",
+                            "points": "2",
+                            "date": "",
+                            "content": "I would set the Qwen3.8 27B KV to q8\\_0 and drop context to 160-170K or if you want to keep it closer to 200K then keep mmproj in system RAM and maybe set spec-draft-n-max to 3.",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "HanHeld",
+            "points": "6",
+            "date": "Oct 18, 2026",
+            "content": "I just spent the last ~24 hours setting it up and I'm amazed at how much I can do with it.\n\nThe key thing -for me, that you don't hear much about is llama-server. That gives you a front end which is pretty capable. You can browse your model list (but can't download), apparently can hook into mcp servers (I have literally no idea about that -it's a feature I noticed but haven't used) and even chat directly.\n\nBasically 90% of what I did with LM Studio's bionic, without the overhead of another program.\n\nI'm hardware poor (4gb vram) so I'm not sure how much use I'll get out of it practically speaking -but if I get priced out of API usage in the future it's comforting to know I'll still have some sort of local AI to use and play with.",
+            "children": []
+        },
+        {
+            "author": "zomerbk",
+            "points": "4",
+            "date": "Oct 17, 2026",
+            "content": "One useful comparison would be tokens per second at the same model, quant, context length, and batch settings for layer split versus tensor split. That would make it easier to see how much of the jump came from the new parallel mode versus MTP and other llama.cpp changes. Either way, seeing a setup go from 20 to 60+ t/s locally is a pretty striking snapshot of how quickly the tooling has improved.",
+            "children": [
+                {
+                    "author": "obnoxious-rat717",
+                    "points": "1",
+                    "date": "",
+                    "content": "Somewhat unrelated, but would you think people would be interested in a sort of tool built specifically for llama.cpp that would allow them to automate the setup of different engines and benchmark the performance of any model under different conditions? I'm working on something like this and I'm just asking around to see if there would be any merit in sharing what I'm making!",
+                    "children": []
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "For Gemma 4 31B IT QAT on the first day of support for MTP with tensor parallel, I think it was:\n\n* Layer: \\~20 t/s gen\n* Tensor: \\~30 t/s gen\n* Tensor+MTP: 40 t/s gen\n\nI know for certain that I used Q4\\_0 context and quant for the drafter, and that it was Google's quant for the model and the drafter. Context was 32K BF16, 2048 ubatch and 8192 batch,\n\nA few weeks later switched to Unsloth's quant. Didn't give a meaningful performance gain but it did give higher accuracy for my tasks.",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Emotional_Type_3629",
+            "points": "1",
+            "date": "Oct 26, 2026",
+            "content": "I'm running 30 tokens a second on 80B P40 rtx 3060 xenon x99 2699 llama.cpp",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "Everything up to Gemma 4 (non QAT) is layer split, yes. From Gemma 4 QAT it is all with tensor split enabled. You can see my config in this comment section.\n\n\\[edit\\]\nI've modified the post so it hopefully show it clearer now!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Silver-Champion-4846",
+            "points": "1",
+            "date": "Oct 17, 2026",
+            "content": "You're making me griev at being unable to get a gpu-supported build more and more",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": ">P.S. Any more downvotes, the spirits of the Underworld would haunt you!\n\nI can appreciate the company! The more, the merrier.",
+                    "children": []
+                }
+            ]
+        }
+    ]
+}

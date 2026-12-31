@@ -1,6 +1,5 @@
 import { ComponentLoader } from "../ComponentLoader.ts";
 import type { RedditComment } from "../RedditComment.ts";
-import { RedditCommentParser } from "./RedditCommentParser.ts";
 
 // ================================================================
 // Patterns
@@ -18,12 +17,10 @@ const GREATER_THAN_PATTERN = />/g;
 export class RedditCommentsGenerator
 {
     _componentLoader: ComponentLoader;
-    _commentParser: RedditCommentParser;
 
-    constructor(componentLoader: ComponentLoader, commentParser: RedditCommentParser)
+    constructor(componentLoader: ComponentLoader)
     {
         this._componentLoader = componentLoader;
-        this._commentParser = commentParser;
     }
 
     escapeHtml(text: string): string
@@ -115,11 +112,8 @@ export class RedditCommentsGenerator
         return html;
     }
 
-    process(markdown: string, community: string, sourceUrl: string): string
+    renderWithTree(comments: RedditComment[], community: string, sourceUrl: string): string
     {
-        // parse comments from source markdown
-        const comments = this._commentParser.parse(markdown);
-
         if (comments.length === 0)
         {
             return "";

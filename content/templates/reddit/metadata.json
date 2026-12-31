@@ -10,6 +10,6 @@
         "cover-banner": "__COVER_BANNER__",
         "community": "__COMMUNITY__",
         "source": "__SOURCE__",
-        "reddit-comments": "__REDDIT_COMMENTS__"
+        "reddit-comments": "<!-- REDDIT_COMMENTS -->"
     }
 }

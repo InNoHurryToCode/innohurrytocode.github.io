@@ -147,3 +147,8 @@ The artwork is "Chuzenji Temple, Utagahama" by Hasui Kawase ([link](https://moku
 ## Changelog
 
 * \[2026-10-27 16:55\] Reposted with a different title (original was Voyage v4 post-mortem), didn't know post-mortem was associated with death. I know the term from video game development, where post-mortems (e.g. [https://blog.codinghorror.com/game-development-postmortems/](https://blog.codinghorror.com/game-development-postmortems/) ) are reflections on development. The rest is unchanged from the original post!
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

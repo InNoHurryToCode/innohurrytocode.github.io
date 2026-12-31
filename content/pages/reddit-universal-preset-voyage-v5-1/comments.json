@@ -1,0 +1,295 @@
+{
+    "comments": [
+        {
+            "author": "LeRobber",
+            "points": "11",
+            "date": "Oct 14, 2026",
+            "content": "I love the art.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "Thank you very much!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Kahvana",
+            "points": "11",
+            "date": "Oct 14, 2026",
+            "content": "https://preview.redd.it/ld30tkq2ffvh1.png?width=1344&format=png&auto=webp&s=293202512f52a5a4e5a36c3056c7d750ccf6046b\n\nJust noticed I forgot to include this in the main post! Here is the character reference sheet of Coco, created from my physical Coco plushie.\n\nThe original plushie doesn't have the vertical seam over the face or back of the head, but I just had severe skill issue in removing it. (Very new to ComfyUI!)",
+            "children": []
+        },
+        {
+            "author": "AchronalStep",
+            "points": "3",
+            "date": "Oct 24, 2026",
+            "content": "Every release since eval has been peak. My only complaint, and this is a problem I have with a lot of presets, is that NPCs feel like they have different rules for interacting with each other than the player. Ex. When the player lies, NPCs do a good job thinking it through. When an NPC lies, no matter how ridiculous, other NPCs often accept it as fact without any kind of consideration or doubt or confrontation. So basically, NPCs don't bicker and fight amongst themselves as much as I feel like they should. I've been experimenting adding rules to the NPC Chain-of-Thought but I'm still testing.",
+            "children": []
+        },
+        {
+            "author": "Erragon12",
+            "points": "3",
+            "date": "Oct 14, 2026",
+            "content": "And here i was thinking yesterday to write about the problem with Gemma writing my dialogues for me sometimes, gonna have to check it out. Also the previous version was kinda suffering from the \"not x, but an y\" and rule of three 😅.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "4",
+                    "date": "",
+                    "content": ">rule of three\n\nIf you mean \"\\[adj\\], \\[adj\\] \\[noun\\]\" then I have to disappoint, I can't fix that. When I tried, Gemma 4 12B and 26B-A4B will legit doomloop 100% of the time. It's too deepfried into Gemma 4's brain. You're better off running the styletune finetune of 31b/26b-a4b/12b.\n\n>\"not x, but an y\"\n\nSame issue here. Also really hard to patch out without dedicating 500+ tokens to it because its deepfried in Gemma's brain. It's not worth it for me. In the previous thread I did share how to do it if you *really* wanted to ([link](https://www.reddit.com/r/SillyTavernAI/comments/1x2m4oj/comment/pf511p7/))! But again, running styletune would be a much quicker fix.\n\n>problem with Gemma writing my dialogues for me sometimes\n\nShould be fully fixed now in this version! The problem was how I made Gemma reason about the scene, oops! It now reasons from the NPC perspectives and goals instead of GM scene continuity.",
+                    "children": [
+                        {
+                            "author": "Erragon12",
+                            "points": "3",
+                            "date": "",
+                            "content": "The thing with running finetunes is...i would be sacrificing QAT, and that's not really worth it in my opinion. I can't run Q4 K\\_M of non-QAT quants because of my limited ram at the moment, i would simply have to go down with the context size. If it's really not something that we can fix without making the preset bigger, then i will just have to deal with it aomehow myself.\n\nI still find it impressive, how you and now apparently Pyrxpia with that new light Sola preset managed to tame Gemma so well, we really came a long way since the release. I hope Gemma 5 will come sooner than later, tho 😂 i am kinda starting to see the writing patterns.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": ">I can't run Q4 K\\_M of non-QAT quants\n\nWould Q4\\_K\\_S fit? That quant is still of acceptable quality. IQ4\\_XS is a bit finnicky but can work depending on the imatrix used, the one from bartowski works well. What is the context size you use currently?\n\n> If it's really not something that we can fix without making the preset bigge\n\nHmmm... thinking of it, you can try a regex. Some patterns are quite well defined like \"He/She/It/They doesn't/don't \\[...\\]. Instead, He/She/It/They do...\".\n\nAnother thing would be much more expensive to do, but possible: loop back the original response into a Gemma 4 agent (you can use E2B for this on CPU) and have it remove the slop before sending it to sillytavern. There might be an extension for it, unsure.\n\n>light Sola preset managed to tame Gemma so well\n\nAwesome! In what ways does it tame Gemma well?\n\n> I hope Gemma 5 will come sooner than later\n\nMakes two of us, but it's likely going to be somewhere around march/april again if Gemma 3/4 release dates are an indicator. I rather have them cook than to get something half-baked!\n\n>i am kinda starting to see the writing patterns.\n\nThe older I got, the more I realized there is only one way to deal with it.\n\n# E M B R A C E _ T H E _ S L O P\n\nResistance is futile! Surrender your prompts! 🤣",
+                                    "children": [
+                                        {
+                                            "author": "Erragon12",
+                                            "points": "1",
+                                            "date": "",
+                                            "content": "I am using 24k context length, i don't think my 16gb of ram will be able to accomodate 32k, lol. q4 k\\_s could work, yeah...i also downloaded Boulesis finetune in iq4\\_xs, it works alright too. Interesting approaches, i might have to look into them or i will just embrace it, as much as it hurts me to do 😂. I agree 100% with the cooking part, as long as we will get it in 2027 i will be contented. Oh...and while we are at it, i wanted to ask...how do you approach RPG cards and what should i turn on or off in Voyage to make a good setup for that? i am thinking about trying it lately, i am kinda burning out on the classic one on one character cards and being at the center of attention in the stories.",
+                                            "children": [
+                                                {
+                                                    "author": "Kahvana",
+                                                    "points": "1",
+                                                    "date": "",
+                                                    "content": ">how do you approach RPG cards and what should i turn on or off in Voyage to make a good setup for that?\n\nMy character cards are usually barebones. Generally just a handful of tags, like so:\n\nhttps://preview.redd.it/fcexbrxtlfvh1.png?width=301&format=png&auto=webp&s=ee9494891a571cced55cf9ee7c4bffd30346d792\n\n...and literally nothing else. Not even lorebooks.\n\nThe reasons for it:\n\n* Voyage presets acts like a narrator out-of-the-box, so no need to write that into the card\n* The less information you give the model, the more creative the model can be and the less it will latch on to things\n* More usable context!\n\nThe formatting I use here is specifically to match Voyage v5's markdown formatting. For Voyage v4-exp and older I would wrap it inside an XML block instead.\n\nThe only moment I start using lorebooks is when I need to move the character/location sheets Voyage generated into them for persistency.\n\nIf I did want to build my own world before I play (e.g, make my own isekai world), I would make a barebones lorebook. Keep location names, very brief descriptions and how they connect to each other. Same for characters. Voyage will flesh them out for you! (see the hidden character/location sheets)\n\nHaving roleplayed with 8K context in the past really makes you appreciate being concise!",
+                                                    "children": [
+                                                        {
+                                                            "author": "Erragon12",
+                                                            "points": "1",
+                                                            "date": "",
+                                                            "content": "That's way more simple than i thought, i wonder how well it works for less known series xD are you letting Voyage write for your character since it's an RPG or maintain the standard \"user agency\" from normal RPs and write your own dialogues and actions?. Sorry for the bother 😅.",
+                                                            "children": [
+                                                                {
+                                                                    "author": "Kahvana",
+                                                                    "points": "1",
+                                                                    "date": "",
+                                                                    "content": ">Sorry for the bother 😅.\n\nYou're not bothering at all! In fact, I've really enjoyed our conversations ever since you commented on voyage v3. So please don't hesitate if you have any other questions!\n\n>i wonder how well it works for less known series\n\nDepends on the model and how old the series is I guess, I feel like there is a recency bias of 2014-2020. Things from that range work usually quite decent.\n\n>User agency or no User agency\n\nI always write my own character's actions, and never let it be rephrased UNLESS it has to do with PbtA roll results (so the GM deciding I can't do something or there being consequences to my actions).\n\nI never let the GM write my character's dialogue though.",
+                                                                    "children": [
+                                                                        {
+                                                                            "author": "Erragon12",
+                                                                            "points": "2",
+                                                                            "date": "",
+                                                                            "content": ">You're not bothering at all! In fact, I've really enjoyed our conversations ever since you commented on voyage v3. So please don't hesitate if you have any other questions!\n\nIt goes both ways! always nice to see a fellow Stalker enjoyer in the wild, as a Polish guy...those games are iconic here, especially since we had a great dub for the first three entries. The only other games that come close are either Gothic or HoMM 😁.",
+                                                                            "children": []
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "author": "Erragon12",
+                                                            "points": "1",
+                                                            "date": "",
+                                                            "content": "Hmm...now that i think of it, i wonder if putting source tags in the normal character cards wouldn't make them follow the source material better...\n\nAnd i wanted to ask if you encountered a very specific issue with 26B, where if the context is reaching above 10k after some chatting the reasoning starts slipping, it's completely random. The only thing to make it go away is rerolling until the thinking block appears again.",
+                                                            "children": [
+                                                                {
+                                                                    "author": "Kahvana",
+                                                                    "points": "1",
+                                                                    "date": "",
+                                                                    "content": "That is new to me, never had this before! Are you using koboldcpp?",
+                                                                    "children": [
+                                                                        {
+                                                                            "author": "Erragon12",
+                                                                            "points": "1",
+                                                                            "date": "",
+                                                                            "content": "Yup, koboldcpp with Vulkan.",
+                                                                            "children": [
+                                                                                {
+                                                                                    "author": "Kahvana",
+                                                                                    "points": "1",
+                                                                                    "date": "",
+                                                                                    "content": "Okay, can you give llama.cpp 0.7.0 a try?\n[https://github.com/ggml-org/llama.cpp/releases?page=4#release-b11669](https://github.com/ggml-org/llama.cpp/releases?page=4#release-b11669)\n\nHere is how I start the server (`run.bat`):\n\n    .\\bin\\llama-v0.7.0-bin-win-cuda-13.4-x64\\llama-server ^\n    --list-devices\n\n    .\\bin\\llama-v0.7.0-bin-win-cuda-13.4-x64\\llama-server ^\n    --host 127.0.0.1 ^\n    --port 5001 ^\n    --api-key \"YOUR_API_KEY_HERE\" ^\n    --offline ^\n    --cache-ram 8192 ^\n    --ctx-checkpoints 32 ^\n    --models-max 1 ^\n    --models-preset ./configs/llama-multimodal.ini\n\n    pause\n\nHere is how I configured the model in `llama-multimodal.ini`:\n\n    [*]\n    parallel = 1\n    load-mode = none\n    mmproj-offload = off\n    prio = 2\n    device = cuda0,cuda1\n    split-mode = tensor\n    tensor-split = 1,1\n    batch-size = 8192\n    ubatch-size = 2048\n    threads = 6\n    fit = off\n    flash-attn = on\n    kv-unified = on\n    cache-type-k = bf16\n    cache-type-v = bf16\n    cache-type-k-draft = q4_0\n    cache-type-v-draft = q4_0\n    reasoning = on\n    reasoning-preserve = off\n\n    [gemma-4-26b-a4b]\n    model = ./models/gemma-4-26b-a4b/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf\n    mmproj = ./models/gemma-4-26b-a4b/gemma-4-26B-A4B-it-qat-UD-mmproj-BF16.gguf\n    model-draft = ./models/gemma-4-26b-a4b/gemma-4-26B-A4B-it-qat-UD-mtp-Q4_0.gguf\n    fit-ctx = 32768\n    ctx-size = 32768\n    predict = 24576\n    image-min-tokens = 1120\n    image-max-tokens = 1120\n    spec-type = draft-mtp\n    spec-draft-n-max = 4\n    spec-draft-p-min = 0.1\n    temp = 1.0\n    top-k = 64\n    top-p = 0.95\n    min-p = 0.1\n\nHere is a link to the model I would use:\n[https://huggingface.co/unsloth/gemma-4-26B-A4B-it-qat-GGUF](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-qat-GGUF)\n\nI am using dual RTX 5060 Ti 16GB, so you want to remove these a single GPU setup or alter it to fit your own dual GPU setup:\n\n    device = cuda0,cuda1\n    split-mode = tensor\n    tensor-split = 1,1\n\nIf you need help with the commands, I can send you over what I got and give suggestions what to tweak.\n\nIf you use Q3 or below, it is entirely possible it came from quant damage.\n\nKoboldcpp can have issues with parsing for Gemma specifically.\n\nFor now, avoid using a finetuned model if you did or any other model than the QAT model link provides, just to make sure it's not the finetune or your quant causing it.",
+                                                                                    "children": []
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Hey man! I'm working on the new version of Voyage right now! Can you give me your feedback? I'll look into it!",
+                    "children": [
+                        {
+                            "author": "Erragon12",
+                            "points": "2",
+                            "date": "",
+                            "content": "For sure, though i have to say, that aside for those sloppy constructions we can't eliminate Voyage 5.1 was working quite nice, the only thing i encountered is that problem, where Gemma tends to get confused sometimes when it starts to hit above 10k context and goes something like \"the message in the previous turn was (some old message), no wait...it was (some even older message)\" and then it settles for another that's wrong too 😂i regret i didn't made a screenshot, it goes away after one or two regens. Honestly the only thing i modified for myself is the Adult Topics switch (that part where it states the user is a consenting adult and what not) with the prompt from Sola.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "2",
+                                    "date": "",
+                                    "content": "Yeah in your case specifically I really think that is due to quant damage. Poor model. I'm surprised it works at all!\n\nThanks for the extensive testing!",
+                                    "children": [
+                                        {
+                                            "author": "Erragon12",
+                                            "points": "1",
+                                            "date": "",
+                                            "content": "I think so too, at least when it works it's still smart, so i can live with it until Gemma 5 appears on the horizon xD no way i am returning to the Nemo models! i would rather use 12B of G4 🤣.",
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Zverevgen",
+            "points": "2",
+            "date": "Oct 21, 2026",
+            "content": "Hi!\nPreset it’s absolutely wonderful and works wonders when paired with \"Mimo 2.6 Pro.\"\nI’ve tested just about everything else out there—FF, RF, FS, Writer's Block, DEM, Chatfill, Ancient Access, and many more.\nIt’s truly surprising how effective this preset is, given its small footprint.\nHere are a few things I couldn't quite figure out, or that didn't behave as I’d hoped:\n1. There’s no consistent format for the \"hidden tracker.\" The model ends up improvising its own tracking method each time; sometimes it works well, other times not so much.\n2. I tried adding a custom rule to expand \"Summaryception,\" but for some reason, the model stubbornly refuses to include it when listing points in the \"Reasoning\" section—which is quite strange.\n3. Compared to other presets that place a strong emphasis on this, I’ve noticed that this model tends toward a \"positive bias,\" softening a character’s negative traits unless I explicitly point them out via OOC (out-of-character) instructions.\n4. The plot sometimes stalls, requiring another nudge via OOC to get things moving again.\n5. Occasionally, the model gets stuck in an excessively long \"thinking loop\" that can span tens of thousands of tokens—though I suspect this might be related to the specific provider I’m using (I have a \"Nano\" subscription).\n\nOverall, despite these points, I’m genuinely impressed by how well such a compact preset performs.\nThanks! I’ll be looking forward to future versions.\nApologies if anything sounds a bit off—English isn’t my native language, so I used a translator.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Thank you so much for all the feedback! That's genuinely really helpful as I'm currently working on the next version.\n\n* Trackers: Personally I don't use any, and the mechanic wasn't originally intended for it. Any trackers and format you prefer?\n* Summaryception: never used it. Can you send me your custom rule? I'll experiment with it!\n* Negative traits: I feel somewhat conflicted on how to handle this; it's very model dependent. For Gemini and Gemma it would be far too much, but for other models it's too soft. I opted for not specifying it as to avoid extremities.\n* Plot stalling: This is likely because I don't have phasing rules (deliberately). My intention was for the NPCs and the world, and your interaction with them, to drive the story. This works great for Gemma and Gemini, but it seems that Mimo has issues with it. I'll take a look at if I can find a road in the middle!\n\nI really appriciate you reaching out despite the language barrier! It's genuinely one of the most useful comments I've had in this thread. Thank you!",
+                    "children": [
+                        {
+                            "author": "Zverevgen",
+                            "points": "2",
+                            "date": "",
+                            "content": "1. No, perhaps I didn’t express myself clearly. It’s not exactly a \"tracker\" that’s needed; rather, the issue is that the `## Rule: Hidden Text` section is interpreted differently by the model each time—sometimes it includes more significant or useful information, and sometimes it doesn’t. Furthermore, both the content and its format can change quite drastically over the course of a chat.\n2. Yes, of course.\n## Rule: Story Memory\n\n<%# Summary extension integration. Requires sc_summary extension. %>\n\n<story_summary>\nNOTE: This summary is a COMPRESSED AID for long-term context. It is NOT the primary source of truth. Recent chat messages always override this summary. Use only for events that have left the visible chat window.\n\n{{getvar::sc_summary.assembled}}\n</story_summary>\n\nEntry set to \"Relative\" position, placed before the Chat History.\n\nThank you very much for your response; I’m glad the feedback proved useful to you!",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "eastwest88",
+            "points": "2",
+            "date": "Oct 22, 2026",
+            "content": "Sounds good. Lemme give it a spin",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "The values I use are included in the preset!\n\nNothing special through, its Google's recommended values for Gemma 4:\n\n* Temp: 1.0\n* Top K: 64\n* Top P: 0.95\n* Min P: 0 (disabled)",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Critical-Rope-5636",
+            "points": "2",
+            "date": "Oct 14, 2026",
+            "content": "More gifts? Well I never...\n\nI tried the version before this, and it made Gemma much more enjoyable! The \"x but y\" was heavily reduced to like 1 or 2, which can be easily edited out.\n\nWill try this one out too, thank you!",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Thank you for liking my work!\n\nPlease let me know what you like from the preset and want see improved, so I can make Gemma or other models even more enjoyable!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "LeRobber",
+            "points": "2",
+            "date": "Oct 14, 2026",
+            "content": "**>Improved PbtA rolling**\n\n**Can you easily pick the attribute set? Like monsterhearts 2 vs DW vs other stuff?**",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Currently my preset doesn't work with attributes because I found Gemma 4 12B and 26B-A4B would fail basic math due to self-doubt in reasoning, causing it to doomloop more frequently.\n\nIf you do want it, the easiest thing to do would be to:\n\n1. Use manual ability check\n2. Add a new rule block: attribute sets (explain which ones you want)\n3. Modify manual roll inside ability check to make it use the active attribute sets\n\nSo your setup would look like:\n\n    [...]\n    ON: pbra manual\n    ON: pbta attr: dw\n    OFF: pbta attr: motw\n    OFF: pbta attrb: mh2\n    [...]\n\nIf you want to use use automatic rolls for this, you'll need to modify both the automated roll to use numbers (range 2-12 to simulate 2d6), and to modify the ability check to use numbers with the attributes.\n\nHope that helps!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "LittleLocoCoco",
+            "points": "2",
+            "date": "Oct 14, 2026",
+            "content": "Heck yeah. Been running v5. Looking forward to try!",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Thank you for enjoying my work since Voyage v2! Would love to hear what you like and want to see improved!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "ideasmachine",
+            "points": "2",
+            "date": "Oct 14, 2026",
+            "content": "ok this seems to solve the writing for user that was happening on the original v5 release, thanks!",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Glad to hear! Anything else you like or want to see improved?",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "desparish",
+            "points": "1",
+            "date": "Oct 15, 2026",
+            "content": "I've noticed the thought looping issue myself. In 31B also... it's impossible.\n\nFrom my understanding, having any CoT section which repeats rules is just clutter though if you're not using reasoning?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Now that's a first! Can you share me the thinking block and message where it occurred with Gemma 4 31B? It's fine if it's redacted.\n\nTelling a model to explore still functions inside their internal workspace when thinking is enabled, like how they can do math without having reasoning enabled.",
+                    "children": [
+                        {
+                            "author": "desparish",
+                            "points": "1",
+                            "date": "",
+                            "content": "Sorry, I haven't tried your preset yet. I am going to look at it soon and see how it works.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": "Ah, sorry, I misunderstood you!\n\nTried replicating, got it to do so now too.\n\nAdding this in the post history instruction with Voyage v5.1 caused a doomloop:\n\n    <!--\n    Avoid absolute adjectives such as absolute, perfect, unwavering, total, utter, insane, superior.\n    -->\n\nBecause my prompts are positively worded, a negative instruction is a lot more prominent to the model's attention, and Gemma 4 has very strong tuning to post-history instructions. Those two combined causes Gemma to overthink and doomloop.\n\nCheck if you have conflicting instructions, or \"negative\" instructions.",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,267 @@
+{
+    "comments": [
+        {
+            "author": "beduwin",
+            "points": "25",
+            "date": "Dec 26, 2026",
+            "content": "This post was good enough.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "4",
+                    "date": "",
+                    "content": "Thank you very much! How do you look back on 2026?",
+                    "children": [
+                        {
+                            "author": "beduwin",
+                            "points": "5",
+                            "date": "",
+                            "content": "Wild year. Local models finally got genuinely useful on modest hardware. Running Gemma4 e4b on my 4GB laptop card while actually carrying real work now?! That would've sounded crazy a couple years ago.\n\nAlso, Nvidia and AMD became Eskimo brothers, plugging the same motherbored.",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Viktri1",
+            "points": "22",
+            "date": "Dec 26, 2026",
+            "content": "Qwen 3.8 27b was the inflection point. It literally caused the price of GPUs to explode. I was planning on getting the 48gb 4090s and I watched the prices on Taobao tick up every day after it was released. Crazy.",
+            "children": [
+                {
+                    "author": "jikilan_",
+                    "points": "3",
+                    "date": "",
+                    "content": "Did you buy? I still monitoring til this day from 20k RMB",
+                    "children": [
+                        {
+                            "author": "Viktri1",
+                            "points": "5",
+                            "date": "",
+                            "content": "No, I ended up getting 2x m5u 256gb instead. I was hesitating with the gpus because I was trying to figure out the motherboard, PSU, etc and how many gpus and outlet can support. The m5u is just a much simpler solution",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "PooMonger20",
+            "points": "7",
+            "date": "Dec 26, 2026",
+            "content": "This is indeed the year of Local LLM, at least for me. I attempted doing quite a few with previous models but Qwen3.8 27b + pi was where it was actually \"good enough\" to do proper coding projects locally on hardware some might actually have. Then came Qwen4 and now Muse Glimmer, I like telling them to cooperate and build something together.",
+            "children": []
+        },
+        {
+            "author": "jacek2023",
+            "points": "6",
+            "date": "Dec 26, 2026",
+            "content": "In the week of Muse Glimmer 1.5 and Mistral NemoChonk releases the top posts on r/LocalLLaMA were about Claude Code and Anthropic. This is my whole summary of 2026 LocalLLaMA.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "4",
+                    "date": "",
+                    "content": "Outside of LocalLLaMA, how do you look back on 2026? I saw you posted many interesting model releases throughout the year.",
+                    "children": [
+                        {
+                            "author": "jacek2023",
+                            "points": "3",
+                            "date": "",
+                            "content": "Local models and local ecosystem are in the good shape. In the past I was happy I could generate some C++ hello world game with opencode now I can do magic with pi running multiple local agents. With the same hardware we can do much more each year. But the true community moved from LocalLLaMA to github, huggingface and X.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "4",
+                                    "date": "",
+                                    "content": "Yeah I've been noticing the same thing on sillytavern as well. It got brain drain somewhere early 2026. It seems most knowledgeable people moved to discord instead and simply didn't want to bother dealing with reddit  anymore... which I fully get.\n\nAs for the \"true community\", any recommendations?",
+                                    "children": [
+                                        {
+                                            "author": "jacek2023",
+                                            "points": "5",
+                                            "date": "",
+                                            "content": "Well you mentioned the discord yourself :) reading pull requests in llama.cpp is more enjoyable than reading 2026 LocalLLaMA. I also follow various HF profiles. The new thing this year are translated posts on X. You can read a lot of Chinese people there discussing tech from their pov.",
+                                            "children": [
+                                                {
+                                                    "author": "Fuckinglivemealone",
+                                                    "points": "3",
+                                                    "date": "",
+                                                    "content": "Hi, as someone that is still eager for knowledge and high quality technical discussion (as older localllama was) instead of memes and low effort posts, what sources would you recommend specifically? I don't usually use X and only know of a few discords such as localllm, so kinda out of the loop, any specifics would be super useful.",
+                                                    "children": [
+                                                        {
+                                                            "author": "jacek2023",
+                                                            "points": "5",
+                                                            "date": "",
+                                                            "content": "Github is for the technical discussions, the only problem is big number of claude code posts. On X start following model creators like Qwen, Gemma, Mistral, Meta, LFM, etc",
+                                                            "children": [
+                                                                {
+                                                                    "author": "Fuckinglivemealone",
+                                                                    "points": "2",
+                                                                    "date": "",
+                                                                    "content": "thanks a lot!",
+                                                                    "children": []
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Square-Employee2608",
+            "points": "5",
+            "date": "Dec 26, 2026",
+            "content": "Great effort writing this!",
+            "children": []
+        },
+        {
+            "author": "jikilan_",
+            "points": "5",
+            "date": "Dec 26, 2026",
+            "content": "Just need 1 small generic model <= 120B that good in coding,chatting. Native mxfp4 with QAT. Also trained with up to date information. Able to update its knowledge by replacing some files.",
+            "children": [
+                {
+                    "author": "taylorvuyer",
+                    "points": "15",
+                    "date": "",
+                    "content": "calling 120b a small model is probably the best summary of 2026.",
+                    "children": []
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "The last point sounds like a pipe dream, but I really hope we get it.",
+                    "children": [
+                        {
+                            "author": "Previous_Care_6191",
+                            "points": "2",
+                            "date": "",
+                            "content": "with looping and engram,it will be possible by that it will match opus 5.5 that will be awesome",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Appropriate-Rip6784",
+            "points": "4",
+            "date": "Dec 26, 2026",
+            "content": "Qwen 3.8 27B is was the best thing about the year. Then the DeepSeek 4.1 and the unexpected bi-monthly updates to it.  It was enough. No more frontier models for regular tasks.  But my hardware was too small for that. Now I managed to fit Mistral 5 nano in my oldish but what I have hardware M1 Max 64GB. With that, I finally have an orchestrator and don't need much of them frontier closed labs except for their latest features if I need them. But mostly I don't.",
+            "children": []
+        },
+        {
+            "author": "goldcakes",
+            "points": "4",
+            "date": "Dec 26, 2026",
+            "content": "2026 was a great year, we were definitely eating on both the LLM / agentic front, but also Minimax H3 is when imho local video gen and eiting became good enough. Esp if you let an agent iterate over it",
+            "children": []
+        },
+        {
+            "author": "BigWideBaker",
+            "points": "4",
+            "date": "Dec 26, 2026",
+            "content": "Very nice write-up! Thanks for the years in review",
+            "children": []
+        },
+        {
+            "author": "aarong691",
+            "points": "3",
+            "date": "Dec 26, 2026",
+            "content": "tts got good fast this year, so the audio understanding gap looks odd by comparison",
+            "children": []
+        },
+        {
+            "author": "DiamondHandsDarrell",
+            "points": "3",
+            "date": "Dec 26, 2026",
+            "content": "Llama's tensor split was huge for me, until basalt's release. I hope basalt supports that spoon.",
+            "children": []
+        },
+        {
+            "author": "wanderer_4004",
+            "points": "3",
+            "date": "Dec 26, 2026",
+            "content": "To add, the former head of Qwen Junyang Lin founded his own company and got several $100M of venture capital.\n\nThen my personal take on 2026: Qwen 3.6 35B was a huge step together with Pi. Pi itself was a huge step forward. Then came 3.8 which needed a lot less guidance than 3.6. Then QFN which was again a huge step forward and finally Q4 35B in bundle with basalt. The latter allows for local inference on a beefy laptop for professional software development. All in all 2026 was an incredible ride. I have an M1 Max and when it was produced it could not have dreamt of what it will be capable one day.\n\nI can't predict what 2027 will bring, personally I think a little slow down wouldn't harm. Still waiting for a frontier model to run on my Casio watch!",
+            "children": []
+        },
+        {
+            "author": "Federal-Setting-3014",
+            "points": "3",
+            "date": "Dec 26, 2026",
+            "content": "2026 has been amazing yeah, both for frontier AI (which whether we like it or not, sets the standard for local models) and local AI. I'd say the \"good enough\" point arrived with Qwen 3.6 35BA3B (at least for my hardware) but yeah, I agree with the sentiment. My prediction is that looping and related machinery will have a breakthrough in 2027 beyond experimental or one-off models like reasoning did in 2025.",
+            "children": []
+        },
+        {
+            "author": "AssistantOriginal611",
+            "points": "1",
+            "date": "Dec 26, 2026",
+            "content": "The Gemma 4 point rings true for me at the small end too. I've got the E2B running locally on an M4 as a little desktop agent and it's honestly fine once the task is narrow, the failures are more about format than understanding. And yeah, ASR quietly getting good is underrated. Mine is a separate Qwen3-ASR step feeding text in, and I barely think about it anymore, which is kind of the highest praise for that part of the pipeline.",
+            "children": [
+                {
+                    "author": "stylome-ai-detection",
+                    "points": "2",
+                    "date": "",
+                    "content": "**Notice:** This comment appears to be AI generated.\n\n**AI-generated** · confident · [scan results](https://stylome.io/r/d6ab42eaba1a8040)",
+                    "children": []
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "Thank you! Though, how was it slop? I wrote it all by hand. It is somewhat of a braindump.",
+                    "children": [
+                        {
+                            "author": "_supert_",
+                            "points": "3",
+                            "date": "",
+                            "content": "It was clearly human written, and thank you for that.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "2",
+                                    "date": "",
+                                    "content": "Thank you too for giving it a read! How do you look back on 2026?",
+                                    "children": [
+                                        {
+                                            "author": "_supert_",
+                                            "points": "1",
+                                            "date": "",
+                                            "content": "The year that APIs were good enough for most things, then not much later, local was good enough for most things.",
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "throwawayerectpenis",
+            "points": "-9",
+            "date": "Dec 26, 2026",
+            "content": "ai slop text",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "6",
+                    "date": "",
+                    "content": "Why do you think it is AI slop? I wrote it all by hand.",
+                    "children": []
+                }
+            ]
+        }
+    ]
+}

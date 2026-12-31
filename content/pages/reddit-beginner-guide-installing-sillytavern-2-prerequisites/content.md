@@ -85,3 +85,8 @@ The defaults are fine here. Ready to install!
 ## That's it for now!
 
 Next up: Installing SillyTavern itself.
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

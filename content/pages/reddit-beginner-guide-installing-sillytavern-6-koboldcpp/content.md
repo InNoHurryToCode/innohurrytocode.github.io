@@ -153,3 +153,8 @@ One more thing, you can also hook up the embedding model under the Vector Storag
 Congratz, you just ran a local model on SillyTavern!
 
 Next up, using other people's presets.
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

@@ -1,0 +1,66 @@
+{
+    "comments": [
+        {
+            "author": "MeaningEast5011",
+            "points": "1",
+            "date": "Nov 30, 2026",
+            "content": "i have encounter a  problem regarding it installation it tell me error cannot find module is-fullwidth-code-point and it require stack string-width/index. js   cliui and yargs have i done something wrong?..",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "If I understand your issue correctly, you didn't install nodejs correctly! (forgot to install NPM).\n\nGo back to the prerequisite tutorial and install nodejs again. Make sure you have the correct settings applied!\n\nIf the issue persists, restart your PC and try launching sillytavern again.",
+                    "children": [
+                        {
+                            "author": "MeaningEast5011",
+                            "points": "1",
+                            "date": "",
+                            "content": "I have review again the prequisite follow the guide to the letter in installing  the prerequisite nodjs  but the error still persist if it is okay   can i sent you an image of the  cmd perhaps  a full image can assist better on the situation  cause again i reinstall nodes and the git too..",
+                            "children": [
+                                {
+                                    "author": "MeaningEast5011",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": "im replying here to inform that it got fix after reviewing i just needed  to redownload sillytarven.  sorry for the inconvenience i have cause",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Linkpharm2",
+            "points": "1",
+            "date": "Nov 25, 2026",
+            "content": "You could just run\n\ngit clone https://github.com/sillytavern/SillyTavern\n\nno need for notepad or saving the cmd file.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "I could, but: I'm assuming most sillytavern users have never touched a terminal in their lives (could be wrong tho!).\n\nI would also have to explain to them how to use the terminal, and how they can navigate to the right folder, and handle exception cases such as spaces in user profiles.\n\nIn the end it was quicker to teach them how to do it from notepad, with the added bonus of them using tools they already know (notepad, copy-pasting files to the right place).\n\nAnd yes, if it were up to me I would just launch powershell, but I've also been a programmer for 15 years, so... not the average user experience.",
+                    "children": [
+                        {
+                            "author": "Linkpharm2",
+                            "points": "1",
+                            "date": "",
+                            "content": "I would recommend clicking the address bar in file explorer in the preferred directory. Or just choosing their directory for them.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": "That would still involve having them to use a terminal, and thus an additional new tool which increased learning difficulty, something I'd rather avoid.\n\nAs my \"normie\" friends described it to me once: \"As soon as I need that hacker window for anything, I'll be calling you and not do it alone!\"",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

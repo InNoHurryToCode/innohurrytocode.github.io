@@ -1,0 +1,96 @@
+{
+    "comments": [
+        {
+            "author": "Kahvana",
+            "points": "12",
+            "date": "May 27, 2026",
+            "content": "In case you're wondering, the art is \"Summer Moon at Miyajima\" from Tsuchiya Koitsu. He has made some really pretty ukiyo-e art!",
+            "children": [
+                {
+                    "author": "akram200272002",
+                    "points": "7",
+                    "date": "",
+                    "content": "almost every post that interests here or on local llama i find you",
+                    "children": [
+                        {
+                            "author": "Kahvana",
+                            "points": "4",
+                            "date": "",
+                            "content": "I take it as a compliment! Got too much free time on my hands, hopefully my comments are of added value.",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "nexmorbus",
+            "points": "6",
+            "date": "May 27, 2026",
+            "content": "This is actually really cool, Gemma 4 has so much potential but can be difficult to work with, great job, keep it up! Love the image.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Thank you very much! I will!\n\nAnd yeah, it seems like Gemma4 likes exact wording and specific framing.\n\nAnything you feel like I should look into for the preset? (improve, remove, etc)",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "HungryAd7742",
+            "points": "4",
+            "date": "May 28, 2026",
+            "content": "I'm going to test your preset in Gemma 4 26b a4b because the 31b, while I can run it, it will be slow to answer. So, do you tink it will be better to try the standard standard Gemma 4 26b a4b Q4\\_K\\_M or an uncensored version, like the ultra uncensored heretic?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "Hope it will work out, and let me know if you have any feedback!\n\nAs for the model, I would go for Bartowski's standard Gemma4. It's very uncensored by default, heretic's lack of refusals can result in characters refusing you less and it's less smart as alliteration causes brain damage without healing it (finetuning afterwards).",
+                    "children": [
+                        {
+                            "author": "HungryAd7742",
+                            "points": "2",
+                            "date": "",
+                            "content": "Tested on Gemma 4 26b a4b Q4\\_K\\_M of Bartowski on SillyTavern Staging, pretty raw, with only your preset on set, no plugins, no regex.\n\nI reacts to my text, more akin to a collaborative writer than a GM. The mere mention of my character expecting trouble brought it to the narrative eldricht abominations followed by well rounded and plausible combat, full of action.\n\nI don't know if this collaborative writing tendency was a deliberate choice of yours but I enjoyed a lot. Gemma 4 wrote a detailed combat scene with few slops. It even had the sophistication to put a barking dog in the background of the set, something I've seen very few LLMs doing.\n\nThe only problem is that, once it finds a text structure, it stays with him to the halt. with few variations. Still, the prose is vivid, although I think it will be even better with a prose polisher plugin.\n\nWhat I conclude is that Gemma 4 follows instructions to the letter and Google maybe trained the model in less AI slop than their competitors?\n\nNeverthless, keep the good job! I'll follow your developments in presets with interest now.\n\nhttps://preview.redd.it/oofhlrb7tx3h1.png?width=1202&format=png&auto=webp&s=a0aaad2cf54e1a4ebf0b92406cca1f09d22a1478",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "2",
+                                    "date": "",
+                                    "content": "Thank you for the feedback!\n\n>I don't know if this collaborative writing tendency was a deliberate choice of yours\n\nIt was, I found that directly mentioning roleplay, fiction or novel to decrease quality. Simulation framing gave moderate success, but not enough. I assume tying collaborative writing with TTRPGs (like Dungeons and Dragons) reduces low-quality writing as there simply not as much it trained on.\n\n>Gemma 4 wrote a detailed combat scene with few slops.\n\nthis might be due to \"Dungeons and Dragons\" giving it perspective how to approach it. I wonder if \"Dungeon World\" will be better since that TTRPG system is designed around narration.\n\n>The only problem is that, once it finds a text structure, it stays with him to the halt. with few variations.\n\nYeah... Gemma4 in general is really stubborn about this. I'll try to see if I can give it more tools to break it up!\n\n>Google maybe trained the model in less AI slop than their competitors?\n\nBelieve me, the slop is there. It takes a lot of careful wording to reduce it. Still, the smell of the ozone lingers with a predatory smile...",
+                                    "children": [
+                                        {
+                                            "author": "HungryAd7742",
+                                            "points": "2",
+                                            "date": "",
+                                            "content": ">It was, I found that directly mentioning roleplay, fiction or novel to decrease quality. Simulation framing gave moderate success, but not enough. I assume tying collaborative writing with TTRPGs (like Dungeons and Dragons) reduces low-quality writing as there simply not as much it trained on.\n\nA solid choice. This would mean more control to the user into the story rather than to the LLM. This gives me positive nostalgic vibes when I rolled combat by myself then asked to suit the narrative accordingly to my results. I think this could be the best for those who use to RPG. And it is a way to slide out the positive bias in the narrative (after all, you control it!), although in character to character interactions that would demand more... User fine tweaky.\n\n>this might be due to \"Dungeons and Dragons\" giving it perspective how to approach it. I wonder if \"Dungeon World\" will be better since that TTRPG system is designed around narration.\n\nYes, I think Dungeon World will be far better than D&D, due to the latter stick much more to formalized set of rules than DW. But, still, when the fight started, I genuinely said \"whoa, pretty direct\". For me, who loves combat-heavy scenes and complains in how other models takes pains in inserting conflict with serious risks for everyone involved and moving the story, was pretty meaty.\n\n>Yeah... Gemma4 in general is really stubborn about this. I'll try to see if I can give it more tools to break it up!\n\nI hope you can achieve that. From what I could evaluate, Gemma 4 is absolute in following instructions. The problem here is to give the right one, since it will be needed to absolute precion with no margin for errors. \"Be careful for what you wish for\" could be this LLM hidden motto.\n\n>Believe me, the slop is there. It takes a lot of careful wording to reduce it. Still, the smell of the ozone lingers with a predatory smile...\n\nYep, Elara of Aelthegard and his companion, Thorne of Maven are still lurking it, their voices barely above a whisper, following us like a moth to the flame... Jokes apart, I've remember that I saw here that Gemma 4 had a bit more careful than his concourrents in overusing these common patterns, I just don't remember how it was discovered and where it is here in SillyTavern Reddit.",
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "DapKelantan",
+            "points": "2",
+            "date": "May 31, 2026",
+            "content": "How to use this preset? Do I need to have local LLM?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "It’s designed for usage with running gemma4 31b running locally, but can work without.\n\nYou can see in sillytavern’s documentation how to import chat completion presets!",
+                    "children": []
+                }
+            ]
+        }
+    ]
+}

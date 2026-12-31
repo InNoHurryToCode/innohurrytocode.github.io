@@ -1,0 +1,26 @@
+{
+    "comments": [
+        {
+            "author": "Kahvana",
+            "points": "3",
+            "date": "Nov 25, 2026",
+            "content": ">(Yes, the interface is the old theme, I forgot to toggle it on, oops!)\n\n...I knew I forgot something! Can't edit the post because \"Images not permitted\" error on reddit. Grrrr...\n\nIn any case: under vector storage, change \"Transformers\" in the dropdown to \"Koboldcpp\". Then, enable \"WorldInfo\" for matching.\n\n>On windows GPUs,\n\nShould've been \"On Intel GPUs\", but I can't edit the post due to a reddit bug (\"Post can't contain images.\").",
+            "children": []
+        },
+        {
+            "author": "xenn__11",
+            "points": "-4",
+            "date": "Nov 26, 2026",
+            "content": "karma farming",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "6",
+                    "date": "",
+                    "content": "I dare you to write a better guide than I do and publish it here.",
+                    "children": []
+                }
+            ]
+        }
+    ]
+}

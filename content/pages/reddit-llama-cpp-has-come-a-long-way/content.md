@@ -29,3 +29,8 @@ It's genuinely been amazing to witness the progress the past 1.5 years, and how 
 One constant I've noticed is that doom posts (regarding regulations or AI labs) often have been wrong, and that I genuinely cannot predict what the future holds. So far it's been more amazing than I can imagine, with the exception to hardware pricing and availability.
 
 Sorry if it was a bit long winded, I hope you enjoyed reading it.
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

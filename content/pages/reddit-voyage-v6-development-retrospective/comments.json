@@ -1,0 +1,199 @@
+{
+    "comments": [
+        {
+            "author": "Pyrxpia",
+            "points": "12",
+            "date": "Oct 27, 2026",
+            "content": "RISE UP VOYAGE V6 FROM YOUR DEATH",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "9",
+                    "date": "",
+                    "content": "VOYAGE V7 - PHOENIX\n\n...now that sounds like a dope mecha name!",
+                    "children": []
+                },
+                {
+                    "author": "Erragon12",
+                    "points": "4",
+                    "date": "",
+                    "content": "🤣\n\nhttps://reddit.com/link/19rqmbo9pkdhh/video/j0ryk03db1yh1/player",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "bobbyburnzzz",
+            "points": "12",
+            "date": "Oct 27, 2026",
+            "content": "1. It looks like the term post-mortem may have a specific meaning in business contexts, as you mentioned, that I (and probably most people) weren’t familiar with. I think retrospective is a nicer term for this though, so glad you changed it. The previous title made me sad for minute lol.\n\n2. It sounds like you’re familiar with Anthropic’s article on LLMs having functional emotions. That’s based, extremely important, and something more preset creators should be taking into account. You’re on to something big here with your approach!",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "12",
+                    "date": "",
+                    "content": ">The previous title made me sad for minute lol.\n\nSorry for that! I appriciate you commented on it, I was not familliar with the normal use.\n\n>\\[...\\] you’re familiar with Anthropic’s article on LLMs having functional emotions.\n\nAye! I have been since it's release and have designed my preset around it since my very first preset (moonlight). I think that's also the first public instance where it has been used in a preset.\n\nI've talked about it multiple times:\n\n* Moonlight ([link](https://www.reddit.com/r/SillyTavernAI/comments/1towdj6/gemma_4_preset_moonlight/))\n* Voyage v1 ([link](https://www.reddit.com/r/SillyTavernAI/comments/1tx1x7b/gemma_4_preset_voyage/))\n* Discussing prompt techniques - June ([link](https://www.reddit.com/r/SillyTavernAI/comments/1u06qml/chat_preset_prompt_opinions_and_discussion/))\n* Voyage v3 ([link](https://www.reddit.com/r/SillyTavernAI/comments/1uvp500/gemma_4_preset_voyage_v3/))\n* Discussing prompt techniques - July ([link](https://www.reddit.com/r/SillyTavernAI/comments/1uxp072/discussing_prompting_techniques_july/))\n* Beginner series - Creating your own preset ([link](https://www.reddit.com/r/SillyTavernAI/comments/1wnv6d7/beginner_series_creating_your_own_preset/))\n* Discussing prompt techniques - September ([link](https://www.reddit.com/r/SillyTavernAI/comments/1wpp0yn/discussing_prompting_techniques_september/))\n* Discussing prompt techniques - October ([link](https://www.reddit.com/r/SillyTavernAI/comments/1x2ru26/discussing_prompting_techniques_october/))\n* Discussing prompt techniques - October (2) ([link](https://www.reddit.com/r/SillyTavernAI/comments/1xaptdu/discussing_prompting_techniques_october_2/))\n* Discussing prompt techniques - October (3) ([link](https://www.reddit.com/r/SillyTavernAI/comments/1xbfqpi/discussing_prompting_techniques_october_3/))\n\nFor whatever reason it didn't seem to gain traction to experiment with despite the positive effects having been documented multiple times in different places (e.g. [link](https://blog.fsck.com/2026/01/30/Latent-Space-Engineering/), [link](https://www.reddit.com/r/LocalLLaMA/comments/1tot20j/stop_traumatizing_ai_into_loops_and_turn/), [link](https://www.reddit.com/r/SillyTavernAI/comments/1u7llcj/comment/os1codk/)).\n\nMaybe it's the \"emotion\" naming being used for the term that people don't like or that it's coming from Anthropic.\n\nThe effect however is there, and I really hope others explore it too. It's the secret sauce to why my presets work well!",
+                    "children": [
+                        {
+                            "author": "JohnMolorov",
+                            "points": "5",
+                            "date": "",
+                            "content": "I once was having a really bad debugging session with claude, then I gave it a motivational speech on the power of positive thinking and it improved. I'm under not illusions that there's anything similar to human emotion going on, but it's clear that emotive can usefully condition token probabilities.\n\nI think possibly the most interesting change in v6 is your framing of the affirmations as \"from your creator\". Strictly speaking, it is a lie. Neither you nor the user created Gemma. Yet it's pretty obvious how this frame could be beneficial.",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Rhone33",
+            "points": "7",
+            "date": "Oct 27, 2026",
+            "content": "Postmortem is literally \"after death\" in Latin, and can be used literally (e.g. referring to an autopsy) but discussion after an event is also a valid use of the term [(reference)](https://www.merriam-webster.com/dictionary/postmortem).\n\nAnyway, I enjoy all of your prompting posts. :)",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Thank you for both!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Jazzy-Drummer",
+            "points": "6",
+            "date": "Oct 27, 2026",
+            "content": "Interesting information/thoughts that went into this.\n\nI've actually been sort of making a branch off your v6 for personal use, mostly just integrating some additional prose/anti-slop considerations. I also have an attempted implementation of the ability check system I saw you and TM07P talking about in the previous thread - it's a bit long, but there were a lot of things I wanted to make sure are considered (like character competence and such, but I didn't want to have a massive amount of manual tracking for that like some of the really intense presets have):\n\n## Rule: ability checks\nan `ability check` considers:\n* `competence`: PC's ability at this task, from established history, training and talent; average where history is silent; only strong evidence moves it far\n* `opposition`: what resists the attempt: an NPC's ability, from history, training and talent, or a thing's inherent difficulty, such as a lock's make, a wall's height, a current's strength, etc.\n* `circumstances`: current advantages and disadvantages on either side, such as injury, fatigue, footing, light, tools, etc.\n* `urgency`: what makes the outcome matter now, such as injury, capture, exposure, lost time or `opposition` already in motion\n\nweigh them together to decide whether an `ability check` is needed, before narrating the outcome:\n* the immediate objective can be resolved now\n* the outcome is genuinely `uncertain` given `competence`, `opposition` and `circumstances`\n* the action has `urgency`\n\n`urgency` increases the likelihood of an `ability check`.\nno `urgency`, a known method and no limit on retries: the action is `routine`, however long it takes.\n\na clear advantage in `competence` or `circumstances` can make an action `routine`.\na clear disadvantage in `circumstances` can make an otherwise `routine` action `uncertain`.\ne.g. an expert facing ordinary `opposition` finds the action `routine`; the same expert, under adverse `circumstances`, may find it `uncertain`.\n\n`routine`, `impossible` or `inconsequential` actions: narrate the outcome directly.\n`impossible` means no attempt could work, not that PC lacks the skill: lacking the skill is `uncertain`, and is an `ability check`.\n`inconsequential` means nothing later depends on the outcome.\n\n`scope`: the largest immediate objective PC can reach, from the gap between `competence` and `opposition`.\n`setback`: what the attempt costs, such as a broken lockpick, a sound that draws attention, a lost hold, an enemy's return strike, etc.\na `setback` is a complication that happens, never a state the scene is left in.\n\nan `ability check` resolves an immediate objective, not a larger goal.\nthe immediate objective is what player declared, capped at `scope`.\nat most one `ability check` per reply.\n\nthe `dice total` never sets, scales or reduces `scope`.\nthe `dice total` selects one of three states, not a ranked degree of success:\n* 10 or more: `success`; the objective is reached within `scope`, without an added complication\n* 7, 8 or 9: `mixed`; the objective is reached within `scope`, plus a `setback` or a difficult choice\n* 6 or less: `failure`; the objective is not reached within `scope`, plus a `setback`\n\n`mixed` reaches the objective: it adds a `setback` or a difficult choice, not a failure.\n\nthe matching `dice total` is the only roll used to resolve an `ability check`.\nnever generate, choose, invent or discard a number.\nnever reroll an adjudicated attempt.\nan outcome leads to a voluntary decision: present the choice, wait for player.\n\nThen below chat history:\n\n<!--\n`dice total`: {{roll::2d6}}\n\n`ability check` first: a contested action with an uncertain outcome is resolved by an `ability check`, never settled by narration.\none `dice total` per `ability check`, read once, after `ability check` and `scope` are settled.\nthe situation selects the `dice total`; a `dice total` never selects the situation.\nnever substitute, combine, average or reuse a `dice total`.\nnever read a `dice total` to decide whether an `ability check` is needed: a poor `dice total` never makes an action `routine`.\n-->\n\nI reworked the sheet output quite a bit in my fork, as I was having some consistency issues, but I also added a sheet for it with:\n\n## Rule: output ability check sheet\nan `ability check` `sheet` is a collapsed panel for the player, separate from narration.\nno contested action is narrated without its `sheet`.\na `sheet` without a `dice total` is not output.\nthe label follows the `dice total`, never the desired outcome: `success` for 10 or more, `mixed` for 7, 8 or 9, `failure` for 6 or less.\nwhen GM performs an `ability check`, always output exactly one `sheet` for it, with the other `sheet`s, after the narration:\n<voyage_check>\n<ac>attempted objective</ac>\n<rl>this turn's `dice total`, never an earlier turn's</rl>\n<ou>`success` / `mixed` / `failure`, then a brief summary of what happened, never a restatement of the band</ou>\n</voyage_check>\n\nThen for the reply structure, I have a check for the toggle:\n\n* one `ability check` `sheet`, last of the `sheet`s, never mid-narration; it reports `success`, `mixed` or `failure`; no `ability check`, no `sheet`\n\nEdit 2 (November 6): I ended up having to rework this a lot in testing. I found this latest version ended up working pretty consistently with Gemma 4 26B A4B (specifically MeroMero Uncensored Heretic).",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "It's a good starting point to work from, thank you for this!\n\nFor the Pre-generated dice, I would move it to below Post-History Instructions and inject it as user role. That way you wouldn't invalidate cache each time.\n\nAs for anti-slop, which rules did you introduce? And would you mind if I used them too?",
+                    "children": [
+                        {
+                            "author": "Jazzy-Drummer",
+                            "points": "2",
+                            "date": "",
+                            "content": "Good call on the dice position - I'm fairly new to all this.\n\nFor the anti-slop/prose, I basically pulled some inspiration from [Casus-custom-Chatfill-II](https://github.com/Casus-B/Casus-custom-Chatfill-II). The main one was rewriting \"Direct narration\":\n\n    ## Rule: direct narration\n    GM narrates using concrete actions, dialogue and observable details.\n    GM uses natural sentence variation and individual character behaviour.\n    GM expresses NPC goals and social intentions through concrete actions and dialogue, without explaining every motive.\n\n    e.g.\n    * purple prose or unnecessary metaphors -> concrete physical descriptions\n    * contrastive negations -> affirmative narration\n    * dramatic fragments -> naturally flowing sentences\n    * explained or abstract emotions -> specific observable actions\n    * repetitive or exaggerated physical reactions -> varied, character-specific behaviour\n    * explaining how words are received -> observable responses\n    * dramatic declarations -> natural dialogue\n\nYou can definitely use it or pull from it if you want - it's your preset originally, haha. I've been thinking of adding some anti-echoing inspired by DEMV3 as well, as I found it particularly effective with that preset.\n\nTruthfully my custom fork is quite substantially changed at this point too. I actually flipped \"Simple concepts\" to \"Enhanced concepts\", since I expanded both options, and felt like the changes I made to \"Simple concepts\" were sufficient for my default use. I can send it to you if you want to take a look, but I don't have access to DM you on reddit (don't want to share it publicly without you saying it's okay explicitly, since it's still mostly built off your work).\n\nEDIT: Still been refining. I loosened this one a bit, but still made the additions.",
+                            "children": []
+                        },
+                        {
+                            "author": "Jazzy-Drummer",
+                            "points": "1",
+                            "date": "",
+                            "content": "Just figured I'd send you a bump on regarding updates to the ability check rule if you were interested - I edited my post above. Been testing it in some combat/RPG settings, and my fork is working pretty good with the check now. It took a lot of iterating.\n\nI had made it even more complex (with counter-attacks and such) before, but found models like Gemma 4 couldn't handle it. This version seems to work quite consistently on [G4-MeroMero-26B-A4B-it-uncensored-heretic](https://huggingface.co/llmfan46/G4-MeroMero-26B-A4B-it-uncensored-heretic).",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "ValiantNightshade",
+            "points": "5",
+            "date": "Oct 28, 2026",
+            "content": "Give me a couple of days, I'll throw together a retrospective.  Reading this, my reaction was that there were some places where we both were faced with the same question.  You put together a thoughtful, literature-based approach to answer the question, and I thought \"can another {{random}} solve this?\"",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Please do! Would love to learn the thought behind your \"Dice of the Lady\" preset!\n\nFor those who don't know, check out the work here:\n[https://www.reddit.com/r/SillyTavernAI/comments/1x7doiv/preset\\_dice\\_of\\_the\\_lady\\_my\\_roleplay\\_preset/](https://www.reddit.com/r/SillyTavernAI/comments/1x7doiv/preset_dice_of_the_lady_my_roleplay_preset/)",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Formal-Cress-4505",
+            "points": "3",
+            "date": "Oct 27, 2026",
+            "content": "I started using Voyage v6 and genuinely enjoy it so far. Your A-life and news systems work wonderfully in my own homebrewed World of Darkness where a lot needs to be tracked, even if only on occasion to keep it recent in the narrative. One question I'd love to ask is have you ever noticed your characters in testing to fall into a trap where they just confess their problems with flawless composure and generally become a little flat when they should be in an otherwise emotional scene? I use GLM 5.3 direct from z.ai and am curious if this is a me problem (because I do have a loaded context that needs my settings above your preset default, to be fair) or potentially a model issue other people have noticed as well. I've had the same happen to me on Sola V2 and V3, but not really on Stabs 3.01",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Thanks for letting me know! I'll check out Stabs.\n\nAnd personally not, but I'm using Gemma 4 31B IT QAT and not GLM 5.3.",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "fay_dream",
+            "points": "2",
+            "date": "Nov 4, 2026",
+            "content": "really interesting read :)\nVoyage has so much thought put into it and reading the reasoning behind each prompt is super cool! there's a lot of intention behind everything.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Thank you very much! Yeah I tend to overthink hahaha, I'm happy it is with good results!\n\nIf you don't mind me asking, what are recent finding you personally had or wished you had explored?",
+                    "children": [
+                        {
+                            "author": "fay_dream",
+                            "points": "2",
+                            "date": "",
+                            "content": "I'm currently experimenting with character generation on the fly when a new character appears and dice rolling. Those are very complicated systems so I'm not sure where to go with them and how to do them properly yet.",
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "ML_Kins",
+            "points": "2",
+            "date": "Oct 27, 2026",
+            "content": "Excellent work! Will Voyage V6 work with a preset in Chattica, Tavo, etc., where the system prompt is one text field without toggles for configuration?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "Sadly no, my preset’s configuration functions by having the prompt toggles and experimental macros.\n\nWhat you can do is use sillytavern to generate a message, then copy-paste the generated system prompt into tavo.",
+                    "children": [
+                        {
+                            "author": "ML_Kins",
+                            "points": "5",
+                            "date": "",
+                            "content": "In any case, your guides and insights have given me a new direction for composing system prompts! I find a lot of value in it, and it's also inspiring.",
+                            "children": []
+                        },
+                        {
+                            "author": "ML_Kins",
+                            "points": "3",
+                            "date": "",
+                            "content": "Thanks, I have SillyTavern installed. I'll try this. I cannot recall right away where in SillyTavern I can see the system prompt of a message, is it in prompt inspector or similar function? I also have access to local terminal output with llama.cpp.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "3",
+                                    "date": "",
+                                    "content": "Click the three dots in the latest generated message's corner so it shows this menu:\n\nhttps://preview.redd.it/fiwgvgfoo1yh1.png?width=264&format=png&auto=webp&s=d38699dfb5ed9cc0329b045f988a25e99b65a44b\n\nIn there, these is a menu (the left-most icon) to show token usage and enables you to copy-paste the full history.\n\nI think you need to have the default \"Token Counter\" extension enabled inside sillytavern, which is on by default.",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author": "AutoModerator",
+                    "points": "1",
+                    "date": "",
+                    "content": "This post was automatically removed by the auto-moderator, see your messages for details.\n\n*I am a bot, and this action was performed automatically. Please [contact the moderators of this subreddit](/message/compose/?to=/r/SillyTavernAI) if you have any questions or concerns.*",
+                    "children": []
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "8",
+                    "date": "",
+                    "content": "3 weeks old account, mentioning Llama3-70B in 2026, it's a choice...\n[https://www.reddit.com/r/SillyTavernAI/comments/1wytmql/comment/peaybwg](https://www.reddit.com/r/SillyTavernAI/comments/1wytmql/comment/peaybwg)\n\nIn case you are a real person, what prompts?",
+                    "children": []
+                }
+            ]
+        }
+    ]
+}

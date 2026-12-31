@@ -17,3 +17,8 @@ So, why not exchange character reference sheets to make crossover posts easier i
 I've included a format that worked for me and two examples with it. Would be cool to see others jump in! If you don't have the means or time to generate the image, you can also leave a message here to give permissions to for others.
 
 If you're not a preset creator but would find it fun to share your OC from your stories, that would be cool too.
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

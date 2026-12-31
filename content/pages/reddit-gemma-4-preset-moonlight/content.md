@@ -27,3 +27,8 @@ I found that telling the model to generate npcs/locations and dumping the result
 Still want to add an event generator, a plot note dumper, maybe something for weather rotation. The core prompt still needs tighter wording, and possibly relocating some things to other prompts. Ideas and suggestions are welcome.
 
 Might be good to know that I've tested the preset with Gemma4-31B-It Q6\_K\_L from Bartowski at 32K Q8\_0, it might work with other quants/finetunes/models of the same or different series (like Gemma4-26B-A4B or DeepSeek V4 Pro).
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

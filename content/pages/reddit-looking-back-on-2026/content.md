@@ -101,3 +101,8 @@ My dream model has changed this year to something akin to Gemma 4 Unified 124B-A
 Sorry for the long write-up! Hopefully it was an enjoyable read, and I would love to hear what you thought of this year's progress and challenges.
 
 Merry Christmas and happy holidays!
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

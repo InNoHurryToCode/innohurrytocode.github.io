@@ -1,0 +1,306 @@
+{
+    "comments": [
+        {
+            "author": "Kahvana",
+            "points": "5",
+            "date": "",
+            "content": "Glad to hear it works well for you!\n\nMirostat setting is untouched from SillyTavern v1.19's default preset. I picked the top-k, top-p, min-p and temp from Gemma's model card.",
+            "children": []
+        },
+        {
+            "author": "RaithMoracus",
+            "points": "8",
+            "date": "Sep 22, 2026",
+            "content": "Just chiming in to say thank you. I had been using the Micro of a Frankenstein preset offshoot (only recently switched from API to Local).\n\nThis has been an immediate improvement, and not in a small way.\n\nE: Was there supposed to be a preference between running EXP1/2/3? I went with EXP3, but was confused if they’re version revs or targeting different use cases.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Thanks for your message!\n\nSorry for the somewhat vague release, this is me trying a few ideas to see what sticks.\n\nWhile there is a difference between them, I'm not entirely sure which one is best.\n\nI do notice using the \"character\" framing (exp1, exp3) makes characters in the story behave differently (more dialogue heavy, over-the-top dialogue, more intimate dialogue) than the \"npc\" framing (exp2 which is better for keeping story progression and tempo).\n\nThe difference between exp1 and exp2/3 is mostly the modularity; I trade the cost of having everything split in XML tags for better rule recall. The token usage might be too high for you, or worth it.",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "Alternative_Ant9387",
+            "points": "4",
+            "date": "Sep 22, 2026",
+            "content": "Just a quick thing I noticed: These three links all bring to the same file (exp1), you may want to fix this\nOther than that, I'm happy you continued working on your presets and I'm curious to check this new version later :) The fact that you experiment, try and study new methods is certainly interesting, and gives lots of inspirations for others; possible new techniques and approaches to prompting are always great and interesting to know.\n\nhttps://preview.redd.it/l8xxxtt243rh1.png?width=756&format=png&auto=webp&s=febb8b9822729891950c9c77b7ba03f60b8100e8",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "Oof! I knew I missed something, thanks a ton!\n\n\\[edit\\]\nDone! Seriously, thank you. Glad you like my work, and I hope this one will be good too.",
+                    "children": [
+                        {
+                            "author": "Alternative_Ant9387",
+                            "points": "3",
+                            "date": "",
+                            "content": "No problem! I quickly read through it, the fact that every prompt or set of prompts is self contained within their own XLM tags is very cool, makes everything so clean and modular. The concept makes it easy to just select what you need, and it should be easy enough and fast to add new self contained prompts and, rules in this case, following that style or method.\n\nI know pretty much all presets are like, yeah you switch, toggle and activate only what you need, however I feel like you made it especially a lot more modular than what I usually see, easier to edit and add new rules on top and that is very fun and I believe effective prompting; very clean, both language and general formatting/presentation, and organized.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "3",
+                                    "date": "",
+                                    "content": "Aye, that was the intention! Glad it worked out.\n\nIf you don't want to modify the preset itself, you can also introduce rules in lorebooks (at system level) or even during the conversation (as user). Since it's a standardized format, Gemma and other LLMs will quickly pick up on it.",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Erragon12",
+            "points": "4",
+            "date": "Sep 22, 2026",
+            "content": "Ayyy! I am kinda excited to see what you cooked in a month? i don't even remember when V3 was released at that point, feels like a lifetime ago.XML rules and switches from Chatfill seem to really be the way going forward, Gemma finally does what it's asked to and don't loop in the thinking. So...we should check all three versions?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "3",
+                    "date": "",
+                    "content": "Haha thanks!\n\nLast month I released Eval v1, a huge testbed. This version is an experimental release where I refine upon the ideas, and use new ideas from the prompt discussion threads.\n\nIf you could test all three, that would be really amazing!\n\nIf you could test only one, I've spend the most time using Voyage-v4-exp2 (the NPC version). Voyage-v4-exp3 was a dirty conversion from NPC to character so people can try what they like better (NPC style or Character style).",
+                    "children": [
+                        {
+                            "author": "Erragon12",
+                            "points": "1",
+                            "date": "",
+                            "content": "I will test them all in that case, plenty of characters for that, lol. As for changing the phrasing...i am not sure if those models are even smart enough to see the difference 😅.",
+                            "children": [
+                                {
+                                    "author": "Erragon12",
+                                    "points": "2",
+                                    "date": "",
+                                    "content": "Hmm...should all system switches be turned on? it won't confuse the model? and i already can report that on 26B exp2 hallucinates details or even makes up a whole new opening scene (it even thinks that there's no first message???) tested on two characters so far.",
+                                    "children": [
+                                        {
+                                            "author": "Kahvana",
+                                            "points": "2",
+                                            "date": "",
+                                            "content": "https://preview.redd.it/08o47a65j3rh1.png?width=447&format=png&auto=webp&s=03e4160dbf62a61d1bce0e8354634c1da626a69f\n\n....my bad! I exported them wrong, still had things disabled for testing. Going to reupload the presets now.\n\n\\[edit\\]\nFixed! You can redownload the preset to fix it, or turn on the disabled switches at the bottom of the preset prompts. Thanks for the report and help as always, appeciated.",
+                                            "children": [
+                                                {
+                                                    "author": "Erragon12",
+                                                    "points": "1",
+                                                    "date": "",
+                                                    "content": "I had a feeling something was off 😂.",
+                                                    "children": [
+                                                        {
+                                                            "author": "Erragon12",
+                                                            "points": "1",
+                                                            "date": "",
+                                                            "content": "Huh...after a short test i can tell, that i don't really see any difference between exp2 and exp3, exp1 on the other hand feels too vague in modularity, but perhaps it does one thing right, that's absent from the other two versions.\n\n It tells the model to use vulgar words, if you don't tell it what it should and should not use it's gonna default to cores and heats, avoiding anything more than a risky handholding, lmao. Another thing is \"don't write for user\" or what i like to call \"anti-echo\" prompt, it's not doing a great job from what i can see.",
+                                                            "children": [
+                                                                {
+                                                                    "author": "Kahvana",
+                                                                    "points": "2",
+                                                                    "date": "",
+                                                                    "content": "Ah! Right... I don't do NSFW RP myself anymore so I didn't notice it, oops!\n\nBesides the vulgar words, should I look into improving the descriptiveness of the actions?\n\nAs for the anti-echo prompt, if you don't mind please create an example of when it triggers so I can figure out when it starts to ignore it. I only encountered it when I didn't give Gemma enough to work with.\n\nDid you like Voyage v3's anti control prompt, did that work well for you?\n\nAs always, thanks for all the feedback. Genuinely helpful!",
+                                                                    "children": [
+                                                                        {
+                                                                            "author": "Erragon12",
+                                                                            "points": "2",
+                                                                            "date": "",
+                                                                            "content": "Improvements are always welcome. As for the v3 prompt i can't remember if it was such a big problem. Strangely enough the parroting issue is quite random with your prompt, it seems hung up on the Japanese honorifics??? if i add \"-tan\" or something like that it's repeating, but if i delete it and just use a plain name it doesn't seem to see a problem? If you would like i can send you my anti-echo prompt from the personal preset i use, no issues like that with it no matter how many times i swipe (and it takes care of the prose too, 490 tokens, but definitely worth it).\n\nhttps://preview.redd.it/g43xhpdhr5rh1.png?width=933&format=png&auto=webp&s=8c762c39753f316db7666088de940f61a408a78c",
+                                                                            "children": [
+                                                                                {
+                                                                                    "author": "Kahvana",
+                                                                                    "points": "1",
+                                                                                    "date": "",
+                                                                                    "content": "Please do, would love to read it!\n\nAh! If it's the Japanese thing, it's very likely the \"NPC/Character Speech Language\" prompt. It's using Japanese examples explicitly with Keigo and informal language. Remove the example and see if it's any better now.\n\nKeep in mind your chat is now contaminated. I'm sorry, you likely have to edit a few messages to make the pattern stop.\n\nOnce again, thanks a ton for the feedback, it really helps!",
+                                                                                    "children": []
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "EmotionalAspect4200",
+            "points": "3",
+            "date": "Sep 26, 2026",
+            "content": "Hi! English isn't my native language, so I apologize in advance for any stylistic awkwardness :)\n\nhttps://preview.redd.it/7tcsatdwqrrh1.jpeg?width=2953&format=pjpg&auto=webp&s=249aa8c5b8d5006beda8d5fb142d93f781d453f6\n\nI'm running the Gemma 4 26B model and writing a preset for it. I love experimenting with different styles and seeing how the system behaves.\n\nInspired by your preset, I borrowed the XML formatting mechanic with good and bad examples, and reworked the roll system to focus more on randomness.\n\nI set up a custom prompt for reasoning so that \\`<rule\\_\\*>\\` gets outputted there, and I'm really loving the results with the variety of messages it produces. Though, to be fair, I haven't tested this mechanic in a long-term roleplay session yet.\n\nI don't use built-in reasoning; instead, I created a prefill at the beginning of the preset and wrapped the thinking process in \\`<think>\\` and \\`</think>\\` at the end. After trying out different positions, I concluded that placing it in-chat at a depth of 0 works best.\n\nAlso, here are some screenshots of my bot's replies. I haven't really read closely into the context, plus my prompts aren't specifically optimized for English grammar yet.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "HA! To think that my thinking mistral nemo idea from 2025 would strike again!\n[https://www.reddit.com/r/SillyTavernAI/comments/1ncchyk/mistral\\_nemo\\_consent\\_issue/](https://www.reddit.com/r/SillyTavernAI/comments/1ncchyk/mistral_nemo_consent_issue/)\n\nI genuinely love this, thank you so much for sharing! It gave me a good chuckle and throwback.\n\nOnce your preset is ready, please release it. Would love to give it a read.",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "lsennn",
+            "points": "2",
+            "date": "Sep 23, 2026",
+            "content": "Love how token-efficient it is! Quite interesting prompts too. The systems idea is particularly interesting. I wonder how well it would do with a model that has a lot of fandom knowledge, like Gemini. Since Gemma is its smaller sibling, it makes sense that it works well. I've tested it with Gemma 4 31b and the story development seems pretty unique when using EXP3.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Thank you genuinely, especially for the token efficiency compliment. It's been a few nights fueled with coffee to get it to that point!\n\nIt will likely do a lot better on Gemini as it has a lot better grasp of the concepts, and far more of them. I think even DeepSeek v4.1 or Mimo v2.6 would be sufficient as long as the system is popular enough (like A-Life being in various interviews, and Nemesis being widely described due to it's patent controversy).\n\nIf there is something you could change/add/remove something in the preset or it's functioning, what would you change or focus on improving?",
+                    "children": [
+                        {
+                            "author": "lsennn",
+                            "points": "2",
+                            "date": "",
+                            "content": "The preset is great overall! But after reading it all (exp3 version) I have a few things to say:\n\nI'd rather refer to the user as {{user}} instead of PC, following the same logic of writing \"characters\" instead of NPCs. \"PC\" confers an additional level of importance to {{user}} that could contribute to positivity bias and assistant-like behavior.\n\nThe character speech language prompt seems a bit confusing to me. Not sure if its purpose is to allow characters to speak in a different language in an English roleplay, to switch languages entirely, or something else entirely.\n\nAnd I'd love to see more instructions specific to prose writing (dialogue and narration). How should the model write a scene? How should the dialogue reflect the characters? What prose techniques should it use?",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "2",
+                                    "date": "",
+                                    "content": ">\"PC\" confers an additional level of importance to {{user}} that could contribute to positivity bias and assistant-like behavior.\n\nVery good point! Made me test it further. It didn't seem to affect as much when combining it with the NPC terminology (EXP 2) but it had a stronger effect with character framing (EXP 3).\n\nFor my preset style specifically, I think NPC is working out better due to using video game systems. Gemma seems to be thinking less with the NPC framing.\n\n>The character speech language prompt seems a bit confusing to me.\n\nYeah... leftovers from an experiment I was doing. I was trying to get NPCs to have multilingual discussions when PC doesn't understand the language. And when the PC gets better understanding, it partially or fully translates it.\n\nThat way roleplays like being in fuedal Japan as Dutchman seems more accurate and you push the LLM into a different style of thinking.\n\nIn the end, I don't think it's worth the token cost to have it.\n\n>I'd love to see more instructions specific to prose writing (dialogue and narration). How should the model write a scene? How should the dialogue reflect the characters? What prose techniques should it use?\n\nAlso good points I'm going to explore! Likely from reading your preset (it's a joy to read, thank you for both Deus Ex Machina V2 and 2.5!) to gain inspiration.\n\nWith the game system idea working out so well, I've been wondering recently if the writing/roleplay approach migh be the wrong approach. LLMs inherently process information very different from us, so maybe an other approach would work better to convery concepts... like using specific terminology from different professions. Maybe we're too focussed on the literary aspects.\n\nA good example is my dialogue prompt: While a LLM can write dialogue, it is trained on the dialogue itself and not the social function of it. My dialogue prompt explains the social concept instead, which really changes the dialogue I'm getting out of Gemma 4.\n\nAt last, if it's not too much to ask, and if you find the time... I would love to read a post written by you on how you make your presets, or prompts, and what thoughts you put into it. Because it's been genuinely really refreshing and informative to read your thoughs and ideas on these matters.\n\n...I owe a lot to you!",
+                                    "children": [
+                                        {
+                                            "author": "lsennn",
+                                            "points": "2",
+                                            "date": "",
+                                            "content": "Oh, thank you so much!\n\nI think there's an interesting discussion to be had about writing-focused presets vs world-simulation or gamification ones. Focusing on the social aspect of it makes sense to me. It seems like a smart approach to introduce a unique kind of dialogue that couldn't be achieved by just \"write like x author\" or \"write like x, y.\"\n\nBut I also think that storytelling prompts can be really powerful, because if you think about it, these models, especially the big ones, were trained on basically all of the literary corpus available on the internet, which is a staggering amount of books. When it comes to written fiction (which is our hobby), they all default to books and not games, simulations or TTRPGs, since the digital written material based on those framings is very limited in comparison. That's why I chose the story/narrative path.\n\nLLMs have an absurd potential for storytelling. You just have to prompt them correctly. I personally prefer to write rules that allow for certain behavior to happen over others, rather than prompting against every possible \"slop\" combination. I try to strike it down at its root. And it has been working for me.\n\nAnd as for writing a post about how I write my presets... well, I was thinking about it, haha. Not necessarily about Deus Ex Machina only, but about the various prompt techniques and philosophies different preset makers use, and the pros and cons of each. I was also thinking about writing a guide on regexes and the macro engine. I think this sub really needs more informative posts!",
+                                            "children": [
+                                                {
+                                                    "author": "Kahvana",
+                                                    "points": "2",
+                                                    "date": "",
+                                                    "content": ">When it comes to written fiction (which is our hobby), they all default to books and not \\[..\\]\n\nThat makes sense. I'd argue is not defaulting to, because \"Write fiction\" or \"Write a story\" is a specific instruction, just like \"Play TTRPG\" or \"Simulate world\" or \"Play game\".\n\n>since the digital written material based on those framings is very limited in comparison.\n\nThat is true! It also works to it's advantage in the case of TTRPG's specifically for what I'm trying to accomplish, I think the content trained on is highter quality on average, whereas fiction writing is far more diverse.\n\nA benefit the video game angle has is it's more efficient in describing dynamic environments (as in, how characters and locations interact with each other, and independent driven actions from the main character).\n\nI think all domains bring something worthwhile to the table. Even so, I very much look forward to your solutions on the story/narrative path!\n\nFor me so far the exception has been film making terminology, I never managed to get good results out of it.\n\n>I personally prefer to write rules that allow for certain behavior to happen over others, rather than prompting against every possible \"slop\" combination.\n\nMade me pause for a sec, I should do the same.\n\n>\\[...\\] but about the various prompt techniques and philosophies different preset makers use, and the pros and cons of each.\n\nPlease do! I've tried reviewing 20 or so, but I feel like I'm too limited in my knowledge to make proper comparisons... as I specialize in local LLMs only, whereas most presets are cloud LLM focussed.\n\n>I was also thinking about writing a guide on regexes and the macro engine.\n\nThat would be great too, we're really lacking on guides for this!\n\n>I think this sub really needs more informative posts!\n\n100%! The past three months or so I've been trying to carry it, could use some help! Hopefully more preset makers will join in too.",
+                                                    "children": []
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Evening-Truth3308",
+            "points": "2",
+            "date": "Sep 23, 2026",
+            "content": "oooh that looks nice!\n\nThank you for crediting me, sweetheart. 😘",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "No problem, thank you for your guides!",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "HungryAd7742",
+            "points": "2",
+            "date": "Sep 24, 2026",
+            "content": "I'm testing in Marinara Engine. Using Gemma 4 31b from NanoGPTm\n\nShall I use with Reasoning (Thinking) turned ON or OFF?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "English?",
+                    "children": [
+                        {
+                            "author": "HungryAd7742",
+                            "points": "1",
+                            "date": "",
+                            "content": "Oh, sorry, my mistake.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": "No worries, happens!\n\nReasoning ON.\n\nWould love to hear what you think of the preset, and thanks for trying it out!",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Erragon12",
+            "points": "2",
+            "date": "Sep 28, 2026",
+            "content": "Off topic, but i may have found something interesting regarding 26B MoE and it's overthinking problem by pure chance 😅. I changed the number of MoE experts from -1 to 16 and noticed that the thinking process is kinda more concise now? it's not doing the \"wait, one more thing, one last check\" or doing it waaaaaay less at least from my experience.\n\nhttps://preview.redd.it/pr1mmq7evash1.png?width=586&format=png&auto=webp&s=684b37068b77f4efbde7a472342632a4a5559a7e",
+            "children": []
+        },
+        {
+            "author": "SilencedLover",
+            "points": "1",
+            "date": "Oct 6, 2026",
+            "content": "Can I please talk about this u/kahvana",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "9",
+                    "date": "",
+                    "content": "Certainly! I run local only, Gemma 4 31B QAT IT is the best model I can run for my hardware.",
+                    "children": [
+                        {
+                            "author": "Kahvana",
+                            "points": "9",
+                            "date": "",
+                            "content": "Because I don't want to use cloud models, simple as.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "15",
+                                    "date": "",
+                                    "content": "Ha! No.\n\nLocal LLMs have:\n\n* No monthly subscription or PAYG to worry about\n* No random price hikes\n* No renting capacity\n* No sunsetting of your favorite models\n* No random degrading (in quality or context capacity)\n* No prime-time usage degrading\n* That I know what model and quant I'm actually using over what's claimed,\n* That I can thinker with the model setup (learning lots of the behind-the-scene)\n* Complete privacy (nothing leaves my home network)\n* That I don't use a datacenter\n* That it works when my internet goes offline\n* The ability to run community finetunes easily\n\nI don't care if cloud LLMs have superior reasoning or much better prose. Gemma 4's prose and narration is close to DeepSeek v3.2, which is good enough for me.\n\nIf I don't own it locally, can't use it when the network is down or don't control it, I'm not interested.",
+                                    "children": [
+                                        {
+                                            "author": "Then_University7676",
+                                            "points": "2",
+                                            "date": "",
+                                            "content": "Hi, i was also using G4 31B it QaT by Unsloth. Great model truly. Now i am using G4 31B Styletune and its so less slopy and funnier.\n\nBut its not a QaT, so i am using imatrix Q5 by mradermacher which is similar quality, just bigger. Try it ;)\n\n[https://huggingface.co/mradermacher/Gemma-4-31B-StyleTune-i1-GGUF](https://huggingface.co/mradermacher/Gemma-4-31B-StyleTune-i1-GGUF)\n\nBTW i was using EveningTruth preset until now and your v4 is truly impresive.",
+                                            "children": [
+                                                {
+                                                    "author": "Kahvana",
+                                                    "points": "2",
+                                                    "date": "",
+                                                    "content": "Thank you very much!\n\nSecretly I’ve been hoarding a few finetunes, waiting for Gemma 5 to drop. If it’s bad, at least I got those fresh finetunes to try!\n\nJokes aside, downloading as we speak. Heard many good things about styletune specifically.\n\nAs for v4-exp, which version did you try? What do you like, what would you improve or like to see in the future?",
+                                                    "children": [
+                                                        {
+                                                            "author": "Then_University7676",
+                                                            "points": "4",
+                                                            "date": "",
+                                                            "content": "Yeah, even Mradermacher calls it great.\n\nexp2 and for now i just tested some scenarios i use to play. What i like most is less explaining and drama moments. I am using marinaraEngine with agents, so anti-slop and prose is already boosted by those. But those were most visible improve.\n\nMy char cards already use \"narrator\" mode instead of \"you are char\" so i tried to remove my own line from a card and changed to your preset. It felt pretty similar to my line+EveningTruth.\n\n[https://botbooru.com/character/75297](https://botbooru.com/character/75297)",
+                                                            "children": []
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

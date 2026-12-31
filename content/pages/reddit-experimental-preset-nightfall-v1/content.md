@@ -52,3 +52,8 @@ As always, you can find it here:
 I hope the Arabic is okay, I'm not confident in it! I ran it past DeepSeek v4.1 1017 and Gemini 4 Hydrogen, but they had conflicting opinions on how to write it.
 
 Also had "Glum Aleks - Silme Lirulin" ([link](https://www.youtube.com/watch?v=vbBrx7QMCZU)) on repeat the whole time. It gets addictive after a while!
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

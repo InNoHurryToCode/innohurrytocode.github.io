@@ -1,0 +1,93 @@
+{
+    "comments": [
+        {
+            "author": "Kahvana",
+            "points": "10",
+            "date": "Jun 7, 2026",
+            "content": "UPDATE: I managed to covert the model!\n\nFor how to do it:\n\nYou'll need the llama.cpp git repo cloned.\n\n>install packages\n\nuv sync\nuv pip install --upgrade git+https://github.com/huggingface/transformers.git\nuv pip install --upgrade torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu130\n\n>convert model to nvfp4\n\npython convert_hf_to_gguf.py ../gemma-4-31B-it-qat-NVFP4-Blackwell --outfile ../gemma-4-31B-it-qat-NVFP4-Blackwell-GGUF/gemma-4-31B-it-qat-nvfp4.gguf\n\n>create mmproj\n\npython convert_hf_to_gguf.py ../gemma-4-31B-it-qat-NVFP4-Blackwell --mmproj --outtype bf16 --outfile ../gemma-4-31B-it-qat-NVFP4-Blackwell-GGUF/gemma-4-31B-it-qat-nvfp4-mmproj-bf16.gguf\n\nI benchmarked the converted NVFP4 model linked above without the assistant drafter. The QAT model is google's qat gguf.\n\nNVFP4 PP\n\n**Tokens** | **Total sec.** | **T/S**\n---------- | -------------- | -------\n31273      | 23s            | 1356.05\n31273      | 22s            | 1365.05\n31273      | 22s            | 1368.26\n\nNVFP4 TG\n\n**Tokens** | **Total sec.** | **T/S**\n---------- | -------------- | -------\n422        | 20s            | 20.63\n353        | 17s            | 20.68\n421        | 20s            | 20.64\n\nQAT PP\n\n**Tokens** | **Total sec.** | **T/S**\n---------- | -------------- | -------\n31273      | 26s            | 1181.49\n31273      | 26s            | 1187.00\n31273      | 26s            | 1183.16\n\nQAT TG\n\n**Tokens** | **Total sec.** | **T/S**\n---------- | -------------- | -------\n440        | 19s            | 22.70\n420        | 18s            | 22.69\n400        | 17s            | 22.69\n\nThe following settings were used:\n\n.\\bin\\llama-b9536-bin-win-cuda-13.3-x64\\llama-server ^\n--host 127.0.0.1 ^\n--port 5001 ^\n--webui-mcp-proxy ^\n--offline ^\n--jinja ^\n--no-mmap ^\n--no-direct-io ^\n--mmproj-offload ^\n--kv-unified ^\n--cache-ram 0 ^\n--ctx-checkpoints 1 ^\n--prio 2 ^\n--parallel 1 ^\n--models-max 1 ^\n--models-preset ./configs/llama-models.ini\npause\n\n[*]\ndevice = cuda0,cuda1\nsplit-mode = tensor\ntensor-split = 16,16\nthreads = 6\nbatch-size = 8192\nubatch-size = 2048\nflash-attn = on\ncache-type-k = bf16\ncache-type-v = bf16\nfit = off\nfit-ctx = 32768\nctx-size = 32768\npredict = 4096\ntemp = 1.0\ntop-k = 64\ntop-p = 0.95\nmin-p = 0.0\n\n[gemma4-31b-nvfp4]\nmodel = ./models/gemma4-qat/gemma-4-31B-it-qat-nvfp4.gguf\nmmproj = ./models/gemma4-qat/gemma-4-31B-it-qat-nvfp4-mmproj-bf16.gguf\n\n[gemma4-31b-qat]\nmodel = ./models/gemma4-qat/gemma-4-31B_q4_0-it.gguf\nmmproj = ./models/gemma4-qat/gemma-4-31B-it-mmproj.gguf\n\nMy hardware is dual 5060 ti 16GB in x8x8 mode, model fully fitting in VRAM.\nOS is Windows 11 IoT Enterprise LTSC 24H2.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "5",
+                    "date": "",
+                    "content": "As you can see, there is a \\~200 t/s boost in processing at the cost of 2 t/s generation.\n\nWorth noting (didn't fit in the post anymore):\n\nQAT: 25,8 VRAM usage\nNVFP4: 28,9 VRAM usage\nFor both, reasoning was off.\n\nI didn't notice any immediate performance degradation between either.\n\nSo yeah, Google's QAT Q4\\_0 quant seems overall to be better in this case.\nReally hope llama.cpp will see more improvements for nvfp4 in the future, so at least tg is up-to-par.",
+                    "children": [
+                        {
+                            "author": "terorvlad",
+                            "points": "1",
+                            "date": "",
+                            "content": "Wasn't nvfp4 supposed to be equal to a q5 Quant? I'm curious to see how it fares against QAT",
+                            "children": [
+                                {
+                                    "author": "Xp_12",
+                                    "points": "4",
+                                    "date": "",
+                                    "content": "In theory, it should be hitting close to fp8. Assuming it was trained properly. However, we're getting nvfp4s that punch closer to q4 or below.\n\nsee: [https://www.reddit.com/r/LocalLLaMA/comments/1twz9ur/cyankiwi\\_awq\\_4bit\\_2605\\_update\\_nvfp4\\_fp8\\_dynamic/](https://www.reddit.com/r/LocalLLaMA/comments/1twz9ur/cyankiwi_awq_4bit_2605_update_nvfp4_fp8_dynamic/)\n\n\\-and-\n\n[https://www.reddit.com/r/LocalLLaMA/comments/1so5nrl/qwen36\\_gguf\\_benchmarks/](https://www.reddit.com/r/LocalLLaMA/comments/1so5nrl/qwen36_gguf_benchmarks/)\n\nbest to stick with gguf typical quants or int4 for now.",
+                                    "children": []
+                                },
+                                {
+                                    "author": "Dany0",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": "NVFP4 is like bpw 4.5 class with \\~Q4.8 performance. It's better than int4 because of how the range it compresses into better represents the quasi-laplacian distribution of real weights\n\n\nIt's actually kind of a complicated and fascinating topic...",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Flylink2",
+            "points": "6",
+            "date": "Jun 7, 2026",
+            "content": "Sorry mate I don't have the answer but definitly interested to know more about it",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Think I've found my answer for the conversion part, giving it a try!\n[https://github.com/MerkyorLynn/llama.cpp/blob/8b618dc913b3a86e1f7ac9d8e8a9a06df2588088/docs/nvfp4.md](https://github.com/MerkyorLynn/llama.cpp/blob/8b618dc913b3a86e1f7ac9d8e8a9a06df2588088/docs/nvfp4.md)",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "ggonavyy",
+            "points": "4",
+            "date": "Jun 8, 2026",
+            "content": "It's a bit nuanced right now. I'm only talking about my understanding for source model = modelopt nvfp4 safetensors, and convert / quantize to gguf:\n\nAssume you have a good ModelOpt NVFP4 safetensor quant (Nvidia's own tool to convert to NVFP4):\n\n1. For nvfp4 safetensors, convert\\_hf\\_to\\_gguf is best used to produce raw safetensor to gguf. It'll preserve the quantized NVFP4 weights and scale tensors from the original safetensors to gguf, so this step is actually lossless.\n\n2. Then, use llama-quantize to convert the rest of the tensors that are in bf16 to Q quant for GGML. You can use --tensor-type to preserve NVFP4 tensors. But even then, it works best for Q8 really.\n\n3. If you're dropping down from Q8, for let's say attention projection weights, gated delta net projection weights (ssm\\_out.weight, attn\\_qkv.weight), you SHOULD try to generate an imatrix using the original converted model, usually feedforward nets (ffn) in NVFP4, but rest in BF16 mostly. It's especially useful for lower-bit quants, but it still helps for Q6\\_K. You can use CPU offload for imatrix. I tried to generate an imatrix on my single 5090 for Gemma4 31B qat BF16, and I only have 64GB ram 32GB vram, and it only took like less than an hour? So perfectly acceptable. This enables better accuracy when finding scales for Q6\\_K and below. If you're new to this (I'm also new to this), just use an open source calibration text. I recommend Bartowski's [https://gist.github.com/bartowski1182/82ae9b520227f57d79ba04add13d0d0d](https://gist.github.com/bartowski1182/82ae9b520227f57d79ba04add13d0d0d) . If you've done enough research obviously you can craft your own calibration as well.\n\n4. Then you can use that imatrix to llama-quantize the nvfp4-bf16 gguf that's converted using the python script, to basically any quant you like. You can also use a keep list for tensors you wish to keep at higher precision, basically choose which layers / tensors to keep at which precision. This gives you precise control for literally each tensor.\n\nCurrently, llama.cpp's NVFP4 implementation is still an early one. Input\\_scale (scale for activations. Think of hidden states) are NOT used right now, instead the current code searches dynamic activation subblock scales, not the stored ModelOpt input\\_scale tensor. llama.cpp also lacks the proper method to calibrate and properly quantize a bf16 model to nvfp4 tensors (closest we have is actually this [https://github.com/michaelw9999/advanced-gguf-quantizer](https://github.com/michaelw9999/advanced-gguf-quantizer) ) In the \"final\" implementation, each nvfp4 tensor should have its own input scale for each activation before doing matmul or something for that step, and it would even further boost the prefill speed (as much as 10% \\*depends on implementation\\* ).\n\nIt's a bit nuance right now. NVFP4 worth it or not completely depends on you. For me it boosts prefill from 3500 ish to 5000+, so I'm not going back. But to look at PPL or KLD only? They \"may\" not even compare to similarly sized Q quants.",
+            "children": []
+        },
+        {
+            "author": "Bulky-Priority6824",
+            "points": "2",
+            "date": "Jun 7, 2026",
+            "content": "Afaik as of this past week It's still not yet available native to llama.cpp but you can use gguf nvfp4 although It's a little slower when I tested it. About 30% slower (I only tried one nvfp4 file and wasn't interested in trying another as I decided to wait for further news.)\n\n\nI have 3 5060ti and I tested in 2/3 config. I don't think nvfp4 is going to effect us too much if at all tho since we have low tier Blackwell but when it does land nvfp4 will probably see huge uplift on 5070ti and up",
+            "children": [
+                {
+                    "author": "Iwaku_Real",
+                    "points": "2",
+                    "date": "",
+                    "content": "I thought the Blackwell support was merged already like 2 months ago? Or was that different",
+                    "children": []
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Gave it a whirl, turns out I got better numbers. I posted my findings with my setup in the conversation!\n\nLong story short is that I got +200 t/s PP, -2 t/s TG and +3,1 VRAM usage.\n\nWhat's your setup like? Running sm tensor too? Do you have PCIE 5.0 x8 on all slots?",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "fairydreaming",
+            "points": "1",
+            "date": "Jun 7, 2026",
+            "content": "When I tested NVIDIA DeepSeek V3.2 NVFP4 I simply converted [it](https://huggingface.co/nvidia/DeepSeek-V3.2-NVFP4) with `--outtype auto`. The only problem I encountered was scale tensors (actually they are scalar values, but whatever) missing in the source model.safetensors.index.json, so I had to regenerate this first with a simple python script.",
+            "children": []
+        }
+    ]
+}

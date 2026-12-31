@@ -1,0 +1,266 @@
+{
+    "comments": [
+        {
+            "author": "unkderuderuunti",
+            "points": "3",
+            "date": "Jul 7, 2026",
+            "content": "Could you please tell me the actual startup command for koboldcpp?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "That question is quite vague, what do you mean?",
+                    "children": []
+                }
+            ]
+        },
+        {
+            "author": "TM07P",
+            "points": "5",
+            "date": "Jul 7, 2026",
+            "content": "Peak once more! Holy coincidence because I was just modifying a preset and using Voyage as a base lol\n\nI'm just looking at the preset in passing, so I might have misunderstood but the \"Roll a 1d4\" seems to be purely determined by the model, right? I'm curious because most of the time people uses the macros for that (like {{roll:1d20}}) since it's somewhat \"truly random\"\n\nAnyway, I will already be testing it right now! Thanks for the preset and the great work as always!",
+            "children": [
+                {
+                    "author": "randominsamity",
+                    "points": "1",
+                    "date": "",
+                    "content": "Peak what?",
+                    "children": [
+                        {
+                            "author": "Kahvana",
+                            "points": "4",
+                            "date": "",
+                            "content": "Mountain peak in the picture!",
+                            "children": [
+                                {
+                                    "author": "Neither-Farm-3515",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": "ur funny",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "I'll be honest, I suck at macros so I try to avoid them! But you're likely right that it's a much better idea to write it that way.\n\nOnly problem is that it doesn't reroll when having to create two/three NPCs in the same response, right? Even so, thanks for calling it out!\n\nI do wonder if the 1d4 idea does work with the dice extension made for sillytavern, as it has a tool that the llm can call.\n[https://github.com/SillyTavern/Extension-Dice](https://github.com/SillyTavern/Extension-Dice)\n\n\\[edit\\] Feeling honoured that it's called peak, thanks for the compliment! If you have any other feedback, please let me know!",
+                    "children": [
+                        {
+                            "author": "TM07P",
+                            "points": "2",
+                            "date": "",
+                            "content": "Yeah, it doesn't reroll. Like what I can think of would be probably adding 3 roll macros, so the model would choose the first one if it's just one character and so on. Of course, maybe a single turn asks for >3, but it's more unlikely at least--maybe using the \"Roll a 1d4\" as a fallback when it's REALLY necessary. The bad thing is that it could confuse the model, especially the more weaker ones, so it's really something to test out",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "4",
+                                    "date": "",
+                                    "content": "Heyo! Gave your approach and others a go. Some findings:\n\n* The original preset setup does simulate dice rolling properly in CoT.\n* The three role macros made it more confused than it helped. (wait, did I-, reusing results)\n* One roll macro made it use the same result everywhere.\n* Gemma4 refuses to tool call most of the time even when explicitly instructed to.\n\nIn the end, it seems that using no macro is the best option here.",
+                                    "children": [
+                                        {
+                                            "author": "55798727",
+                                            "points": "3",
+                                            "date": "",
+                                            "content": "First of all, thank you for the excellent preset! 🥳\n\nI was using the previous version as is it but with a single change that perhaps can illustrate what the others in the thread are saying. From:\n\n>When {{user}} takes a risky or consequential action, tell User to roll two six-sided dice (2d6). Once User replied with the rolled value, narrate the outcome for {{user}}.\n\\- \\[10..12\\]: Success, use \"Yes, and…\".\n\\- \\[6..9\\]: Partial success, use \"Yes, but…\".\n\\- \\[2..5\\]: Failure, use \"No, but…\"\n\nTo:\n\n>When {{user}} takes a risky or consequential action, the outcome is a {{random::Success, use \"Yes, and…\"::Partial success, use \"Yes, but…\"::Failure, use \"No, but…\"}} and narrate the outcome for {{user}}.",
+                                            "children": []
+                                        },
+                                        {
+                                            "author": "TM07P",
+                                            "points": "2",
+                                            "date": "",
+                                            "content": "Nice, nice! That makes sense considering how Gemma acts overall. I will be testing the preset some more, if I have some more feedback I will tell you, but the first impressions are pretty good already!",
+                                            "children": []
+                                        },
+                                        {
+                                            "author": "DevGnoll",
+                                            "points": "2",
+                                            "date": "",
+                                            "content": "Instead of having a {{roll  then lookup combination you could use {{random:  <list of choices >\n Every time that’s encountered it will pick one of the choices, even if it is hit multiple times due to lore book recursion.\nHave you thought about using lore book for moves?    The trigger-roll-effect from pbta seems like it would go nicely with the lore book setup, and  the differences in moves between the various pbta variants are what adds the character to each variant.",
+                                            "children": [
+                                                {
+                                                    "author": "Kahvana",
+                                                    "points": "1",
+                                                    "date": "",
+                                                    "content": "I'm sorry, I have a hard time following it.\n\nRegarding the lorebook setup: I explicitly try to keep it self-contained so it's easy to port over between characters and makes it plug and play.\n\nI guess lorebooks will start to make sense when trying to implement actions like \"Defy Danger\" and the likes, though it's really hard to make the LLM use these moves accurately during my experimentation with applying them.",
+                                                    "children": [
+                                                        {
+                                                            "author": "DevGnoll",
+                                                            "points": "3",
+                                                            "date": "",
+                                                            "content": "Here’s an example\n{{random::fail::partial::partial::partial::success}} will be turned into:  partial 50% of the time, fail 25% of the time and success 25% of the time.\n\nIf you can find a set of words to put in the trigger of a lore book entry so that the entry triggers when a Defy Danger move is needed,  then put\nDefy_Danger_<the random macro above> it will resolve to Defy_Danger_fail, Defy_Danger_partial or Defy_Danger_success.\n\nThen create entries trigger on each of those which contain what happens on Defy_Danger_fail for example.\n\nLore books don’t have to be bound to a character or chat, but can be applied to all chats- which is the right place for game-system things.",
+                                                            "children": [
+                                                                {
+                                                                    "author": "Kahvana",
+                                                                    "points": "1",
+                                                                    "date": "",
+                                                                    "content": "That’s fair enough! I’ll look into it!\n\nPersonally I like to roll because I prefer rolling my physical dice, but I can absolutely look into setting up random for the PbtA Core prompt.\n\nAs for the lorebook, I will for system-specific moves. Reason why I want to keep it in the prompt is that PbtA Core seems like a very efficient way to explain to LLMs how to hande buildup and consequence without outright stating it.\n\n…which brings me to other ideas!\n\nThanks for all the info! And the inspiration too, it helps!",
+                                                                    "children": []
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "LittleLocoCoco",
+            "points": "1",
+            "date": "Jul 7, 2026",
+            "content": "What sampler settings do you recommend for this?",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "2",
+                    "date": "",
+                    "content": "Temp: 1.0\nTop-K: 64\nTop-P: 0.95\nMin-P: 0.0\n\nI think these are already included in the preset, not sure if they get exported though!",
+                    "children": [
+                        {
+                            "author": "LittleLocoCoco",
+                            "points": "2",
+                            "date": "",
+                            "content": "I'm really liking it so far! It's interesting how little slop gets trough. Magic.",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": "Thanks! Glad to hear you like it!\n\nI it's mostly due to how it's structured: the more you force the LLM to go off the beaten path, the less slop it'll hit. Also really helps to be very specific about what you want in the least amount of words. I'm afraid it will get slop during NSFW though... I didn't tune the prompt for it.\n\nThat aside, what would you like to see improved for the next version? Would help me a ton to improve it!",
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "Warm-Put3482",
+            "points": "1",
+            "date": "Jul 8, 2026",
+            "content": "dos Post-History Instructions  Is it necessary? Because it only produces around 30 words.",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Produce 30 words as in?\n\nAnd yes, the Post-History instructions acts as an anti-slop filter.",
+                    "children": [
+                        {
+                            "author": "Warm-Put3482",
+                            "points": "1",
+                            "date": "",
+                            "content": "So...as  you know...is very brief dialogue is produced in an environment full of people...is that how it works?",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": "No, I did not know. And depends on how you wrote your instruction I guess! I don't seem to have that issue you describe.",
+                                    "children": [
+                                        {
+                                            "author": "Warm-Put3482",
+                                            "points": "1",
+                                            "date": "",
+                                            "content": "aooh wait?   Do you mean that I should use this promp as a foundation? And build on it",
+                                            "children": [
+                                                {
+                                                    "author": "Kahvana",
+                                                    "points": "1",
+                                                    "date": "",
+                                                    "content": "...okay, let me try again:\n\n\\- I cannot replicate the issue you have\n\\- The way you write your message to the LLM influences how it responds to you\n\\- When you're in a room full of people but only talk to one person there, it will focus on that one person.\n\\- When you're in a room full of people but don't interact yet, it will describe the room and then set up a hook for you to interact with\n\\- If you write one-sentence replies, only saying \"I'm in a room full of people\", it can do very little with it, and thus it will write less.\n\\- You can use my preset as an foundation, but you shouldn't need to modify it for a good result.\n\nDoes that explain it better?",
+                                                    "children": []
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "hotk9",
+            "points": "1",
+            "date": "Jul 7, 2026",
+            "content": "As someone pretty new to all of this. Could you do a very simple how-to get this running? I know how to download the model and load it in kobolcpp (though I have no idea of the correct settings therein) but there are so many buttons and settings in sillytavern I have no idea how to work that. If I click on the Voyage 2 download link i just see a bunch of code, what do I do with that exactly? Thank you! I have a RTX5080 16gbVram which model should I use?",
+            "children": [
+                {
+                    "author": "DevGnoll",
+                    "points": "2",
+                    "date": "",
+                    "content": "Download it, open silly tavern, click on the three parallel lines in the top bar,  look for the name of your current preset near a picture of a disk.    A control near there will let you open a preset, and bring up a file chooser.    Choose the file you downloaded and your set",
+                    "children": [
+                        {
+                            "author": "hotk9",
+                            "points": "3",
+                            "date": "",
+                            "content": "I did that but what about Advanced Formatting and such? Like if I scroll through the preset file i see things like:\n\n*\"name\": \"Main Prompt\",\n            \"system_prompt\": true,\n            \"role\": \"system\",\n            \"content\": \"This is a collaborative story writing session..*\n\n\nand that stuff isnt updated or changed when I go to the Advanced Formatting page, so I assume there is a lot more i have to change right?",
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "Thanks for reaching out! Since I see the question pop up more often, I'll make a visual guide when I get back from work and have time.\n\nFor now:\n\n1. When you see \"the bunch of code\" from the link, there is a button on the left side called \"raw\". Click it.\n2. Then, right-click on the page > \"save as....\" > and save the json file wherever.\n3. In sillytavern itself, click the the \"API connections\" button (the plug icon) from the top bar,\n4. Make sure the API is set to \"Chat Completion\" instead of \"Text Completion\". Also set source: openai-compatible, endpoint: [http://localhost:5001/v1](http://localhost:5001/v1) .\n5. In sillytavern itself, click the \"AI response configuration\" button (most-left) from the top bar,\n6. You'll see \"Chat Completion Presets\". Click the import button, and select the downloaded json file.",
+                    "children": [
+                        {
+                            "author": "hotk9",
+                            "points": "1",
+                            "date": "",
+                            "content": "THANK YOU! That was clear and really helpful!",
+                            "children": [
+                                {
+                                    "author": "Kahvana",
+                                    "points": "1",
+                                    "date": "",
+                                    "content": "Ik heb nu pas door dat je ook Nederlander bent! Hoi! 😃\n\nFijn dat het je hielp!\nGraag hoor ik wat je van de preset vind, zodat ik het kan verbeteren.",
+                                    "children": [
+                                        {
+                                            "author": "hotk9",
+                                            "points": "1",
+                                            "date": "",
+                                            "content": "Het is erg nieuw voor mij allemaal dus wat mij betreft werkt je preset prima! Ik probeer het een beetje naar mijn eigen smaak aan te passen en dat is een stuk makkelijker met zo'n uitgebreide basis die al zeer goed werkt. Ik vraag me nu bijvoorbeeld af, wat moet ik veranderen zodat de setting bv niet PbtA/fantasy is maar iets anders (gewoon modern day earth bijvoorbeeld).\nIk kan de main prompt aanpassen en andere [voyage] prompts ook. Maar als ik bijvoorbeeld op \"World Info (before)\" klik dan staat er:\n\nThe content of this prompt is pulled from elsewhere and cannot be edited here.\nSource: World Info (Char)\n\nZou je dit kunnen uitleggen? Wat het betekend en waar ik zoiets dan wél aanpas (of juist niet).\nBedankt voor je hulp!",
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "author": "OrcBanana",
+            "points": "0",
+            "date": "Jul 8, 2026",
+            "content": "Asking the model to roll is suspicious. Chances are it can't do that randomly. Look at this with Gemma4-Queen-31B, it's probably not too different with other gemmas.\n\nhttps://imgur.com/a/1uOLvQQ",
+            "children": [
+                {
+                    "author": "Kahvana",
+                    "points": "1",
+                    "date": "",
+                    "content": "It seemed to work just fine for stock Gemma, keep in mind I don't use finetunes. If you do not like it, you can disable it (PbtA Core).",
+                    "children": []
+                }
+            ]
+        }
+    ]
+}

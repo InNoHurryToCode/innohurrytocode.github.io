@@ -210,3 +210,8 @@ It's a long one this time, and I am still not sure if I included everything I wa
 Please let me know your thoughts and findings down below, I would love to hear what you experienced, figured out, struggled with, or how you make your presets!
 
 The artwork is "Lake Towada" by Hasui Kawase ([link](https://moku-hanga.org/kawase-hasui/artwork/lake-towada-1952/)).
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->

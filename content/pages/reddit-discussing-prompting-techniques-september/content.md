@@ -153,3 +153,8 @@ Sorry if this post feels less focussed than the others, I've suffering from chol
 I would love to hear your thoughts, ideas, findings and opinions from editing and creating prompts and presets, or on this post.
 
 The artwork is "Fukuroda Waterfall, Ibaraki" by Hasui Kawase ([link](https://moku-hanga.org/kawase-hasui/artwork/fukuroda-waterfall-ibaraki/)).
+
+
+## Comments
+
+<!-- REDDIT_COMMENTS -->
