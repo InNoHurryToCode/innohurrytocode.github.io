@@ -73,6 +73,7 @@ export class MetadataExtractor
         const sourceLine = lines[4];
         const sourceUrl = this.extractSourceUrl(sourceLine);
 
-        return { title, date, community, sourceUrl };
+        const articleMetadata = new ArticleMetadata (title, date, community, sourceUrl);
+        return articleMetadata;
     }
 }

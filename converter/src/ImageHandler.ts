@@ -53,7 +53,8 @@ export class ImageHandler
             const number = remainder.replace(extension, "");
             const sourcePath = this._fileSystem.joinPath(sourceFolder, file);
 
-            images.push({ sourcePath, number, extension });
+            const inlineImage = new InlineImage(sourcePath, number, extension);
+            images.push(inlineImage);
         }
 
         images.sort(compareByNumber);
