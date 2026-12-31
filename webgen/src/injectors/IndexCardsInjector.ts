@@ -1,14 +1,18 @@
 import { IndexCardsGenerator } from "../generators/IndexCardsGenerator.ts";
 import type { IContentInjector } from "./IContentInjector.ts";
 
+// ================================================================
+// IndexCardsInjector
+// ================================================================
+
 export class IndexCardsInjector implements IContentInjector
 {
     type: string;
     _indexCardsGenerator: IndexCardsGenerator;
 
-    constructor(indexCardsGenerator: IndexCardsGenerator)
+    constructor(indexCardsGenerator: IndexCardsGenerator, type: string)
     {
-        this.type = "articles";
+        this.type = type;
         this._indexCardsGenerator = indexCardsGenerator;
     }
 

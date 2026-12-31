@@ -1,5 +1,7 @@
 import { Article } from "../Article.ts";
+import { ComponentLoader } from "../ComponentLoader.ts";
 import { FileSystem } from "../FileSystem.ts";
+import type { IndexCardsResult } from "../IndexCardsResult.ts";
 import { MarkdownStripper } from "../MarkdownStripper.ts";
 import { Slugger } from "../Slugger.ts";
 
@@ -7,11 +9,7 @@ import { Slugger } from "../Slugger.ts";
 // Types
 // ================================================================
 
-export interface IndexCardsResult
-{
-    cards: string;
-    count: number;
-}
+type PageFilter = ((pageName: string) => boolean) | null;
 
 // ================================================================
 // Helper functions
@@ -43,21 +41,32 @@ export class IndexCardsGenerator
     _fileSystem: FileSystem;
     _slugger: Slugger;
     _markdownStripper: MarkdownStripper;
+    _componentLoader: ComponentLoader;
     _contentPath: string;
+    _pageFilter: PageFilter;
     _cachedArticles: Article[] | null;
 
-    constructor(fileSystem: FileSystem, slugger: Slugger, markdownStripper: MarkdownStripper, contentPath: string)
+    constructor(
+        fileSystem: FileSystem,
+        slugger: Slugger,
+        markdownStripper: MarkdownStripper,
+        componentLoader: ComponentLoader,
+        contentPath: string,
+        pageFilter: PageFilter
+    )
     {
         this._fileSystem = fileSystem;
         this._slugger = slugger;
         this._markdownStripper = markdownStripper;
+        this._componentLoader = componentLoader;
         this._contentPath = contentPath;
+        this._pageFilter = pageFilter;
         this._cachedArticles = null;
     }
 
     isArticleTemplate(template: string): boolean
     {
-        return template === "article" || template === "article-cover";
+        return template === "article" || template === "article-cover" || template === "reddit";
     }
 
     getArticlePages(): string[]
@@ -72,10 +81,17 @@ export class IndexCardsGenerator
             const content = this._fileSystem.readFile(metadataPath);
             const metadata = JSON.parse(content);
 
-            if (this.isArticleTemplate(metadata.template))
+            if (!this.isArticleTemplate(metadata.template))
             {
-                articlePages.push(page);
+                continue;
             }
+
+            if (this._pageFilter !== null && !this._pageFilter(page))
+            {
+                continue;
+            }
+
+            articlePages.push(page);
         }
 
         return articlePages;
@@ -129,27 +145,35 @@ export class IndexCardsGenerator
 
     buildCardHtml(article: Article): string
     {
-        let html = "";
-
-        html += `<div class="card card-horizontal" id="${article.slug}">\n`;
-        html += `  <div class="card-body">\n`;
-        html += `    <h3 class="card-title" style="margin-top:0"><a href="/${article.page}.html" class="article-title-link">${article.title}</a></h3>\n`;
-        html += `    <p class="article-date">${article.date} · ${article.author}</p>\n`;
-        html += `    <p class="card-text">${article.snippet}</p>\n`;
-        html += `  </div>\n`;
+        // build image portion
+        let imageHtml = "";
 
         if (article.coverIndex !== "")
         {
-            html += `  <div class="card-img-wrapper"><img class="card-img" src="/${article.coverIndex}" alt="${article.title}"></div>\n`;
+            const imageTemplate = this._componentLoader.load("article-card-image");
+            imageHtml = this._componentLoader.fill(imageTemplate, {
+                COVER_INDEX: article.coverIndex,
+                TITLE: article.title
+            });
         }
         else
         {
-            html += `  <div class="card-img-placeholder"></div>\n`;
+            imageHtml = this._componentLoader.load("article-card-placeholder");
         }
 
-        html += `</div>\n\n`;
+        // build full card
+        const cardTemplate = this._componentLoader.load("article-card");
+        const cardHtml = this._componentLoader.fill(cardTemplate, {
+            SLUG: article.slug,
+            PAGE: article.page,
+            TITLE: article.title,
+            DATE: article.date,
+            AUTHOR: article.author,
+            SNIPPET: article.snippet,
+            IMAGE: imageHtml
+        });
 
-        return html;
+        return cardHtml;
     }
 
     buildCardsHtml(articles: Article[]): string

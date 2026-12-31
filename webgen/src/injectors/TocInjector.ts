@@ -1,23 +1,34 @@
-import type { Article } from "../Article.ts";
 import { FileSystem } from "../FileSystem.ts";
 import { IndexCardsGenerator } from "../generators/IndexCardsGenerator.ts";
 import { TocGenerator } from "../generators/TocGenerator.ts";
 import type { IContentInjector } from "./IContentInjector.ts";
+
+// ================================================================
+// TocInjector
+// ================================================================
 
 export class TocInjector implements IContentInjector
 {
     type: string;
     _fileSystem: FileSystem;
     _tocGenerator: TocGenerator;
-    _indexCardsGenerator: IndexCardsGenerator;
+    _articlesCardsGenerator: IndexCardsGenerator;
+    _archiveCardsGenerator: IndexCardsGenerator;
     _contentPath: string;
 
-    constructor(fileSystem: FileSystem, tocGenerator: TocGenerator, indexCardsGenerator: IndexCardsGenerator, contentPath: string)
+    constructor(
+        fileSystem: FileSystem,
+        tocGenerator: TocGenerator,
+        articlesCardsGenerator: IndexCardsGenerator,
+        archiveCardsGenerator: IndexCardsGenerator,
+        contentPath: string
+    )
     {
         this.type = "toc";
         this._fileSystem = fileSystem;
         this._tocGenerator = tocGenerator;
-        this._indexCardsGenerator = indexCardsGenerator;
+        this._articlesCardsGenerator = articlesCardsGenerator;
+        this._archiveCardsGenerator = archiveCardsGenerator;
         this._contentPath = contentPath;
     }
 
@@ -33,9 +44,16 @@ export class TocInjector implements IContentInjector
         return html;
     }
 
-    injectIndex(): string
+    injectArticlesIndex(): string
     {
-        const articles = this._indexCardsGenerator.getArticles();
+        const articles = this._articlesCardsGenerator.getArticles();
+        const html = this.buildArticleTocHtml(articles);
+        return html;
+    }
+
+    injectArchiveIndex(): string
+    {
+        const articles = this._archiveCardsGenerator.getArticles();
         const html = this.buildArticleTocHtml(articles);
         return html;
     }
@@ -55,10 +73,14 @@ export class TocInjector implements IContentInjector
         switch (template)
         {
             case "index-articles":
-                return this.injectIndex();
+                return this.injectArticlesIndex();
+
+            case "archive-index":
+                return this.injectArchiveIndex();
 
             case "article":
             case "article-cover":
+            case "reddit":
                 return this.injectArticle(page);
 
             default:

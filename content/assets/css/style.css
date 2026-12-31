@@ -1171,7 +1171,106 @@ select.form-control {
 ::-webkit-scrollbar-thumb:hover { background: var(--nh-hover-bg); }
 
 /* ================================================================== */
-/*  23. RESPONSIVE                                                    */
+/*  23. REDDIT COMMENTS                                               */
+/* ================================================================== */
+
+.nh-reddit-comments {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--nh-border);
+}
+
+.nh-reddit-comments > h2 {
+  margin-top: 0;
+}
+
+.nh-reddit-comments-note {
+  color: var(--nh-text-secondary);
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+}
+
+.nh-reddit-comment {
+  margin-bottom: 0.75rem;
+  border-left: 2px solid var(--nh-border);
+  padding-left: 1rem;
+}
+
+.nh-reddit-comment[open] > .nh-reddit-comment-header::before {
+  content: "▾ ";
+  font-size: 0.75rem;
+  color: var(--nh-text-secondary);
+}
+
+.nh-reddit-comment:not([open]) > .nh-reddit-comment-header::before {
+  content: "▸ ";
+  font-size: 0.75rem;
+  color: var(--nh-text-secondary);
+}
+
+.nh-reddit-comment-header {
+  cursor: pointer;
+  font-family: var(--nh-font-ui);
+  font-size: 0.8125rem;
+  color: var(--nh-text-secondary);
+  list-style: none;
+  padding: 0.25rem 0;
+  user-select: none;
+}
+
+.nh-reddit-comment-header::-webkit-details-marker {
+  display: none;
+}
+
+.nh-reddit-author {
+  font-weight: 600;
+  color: var(--nh-link);
+}
+
+.nh-reddit-points {
+  margin-left: 0.5rem;
+}
+
+.nh-reddit-date {
+  margin-left: 0.5rem;
+}
+
+.nh-reddit-comment-body {
+  padding: 0.25rem 0 0.5rem 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.nh-reddit-comment-body p {
+  margin-bottom: 0.5rem;
+}
+
+.nh-reddit-comment-body p:last-child {
+  margin-bottom: 0;
+}
+
+.nh-reddit-comment-children {
+  padding-left: 0.5rem;
+}
+
+/* depth-based thread line colors for visual distinction */
+.nh-reddit-comment > .nh-reddit-comment-children > .nh-reddit-comment {
+  border-left-color: var(--nh-accent);
+}
+
+.nh-reddit-comment > .nh-reddit-comment-children > .nh-reddit-comment
+  > .nh-reddit-comment-children > .nh-reddit-comment {
+  border-left-color: var(--nh-text-secondary);
+}
+
+.nh-reddit-comment > .nh-reddit-comment-children > .nh-reddit-comment
+  > .nh-reddit-comment-children > .nh-reddit-comment
+  > .nh-reddit-comment-children > .nh-reddit-comment {
+  border-left-color: var(--nh-border);
+}
+
+/* ================================================================== */
+/*  24. RESPONSIVE                                                    */
 /* ================================================================== */
 
 @media (max-width: 600px) {

@@ -1,5 +1,9 @@
 import type { IContentInjector } from "./IContentInjector.ts";
 
+// ================================================================
+// CoverBannerInjector
+// ================================================================
+
 export class CoverBannerInjector implements IContentInjector
 {
     type: string;
@@ -11,7 +15,7 @@ export class CoverBannerInjector implements IContentInjector
 
     inject(page: string, metadata: any): string
     {
-        const filepath = metadata["cover"]?.["banner"] ?? "";
-        return filepath;
+        const bannerPath = metadata["cover"]?.["banner"] ?? "";
+        return bannerPath;
     }
 }

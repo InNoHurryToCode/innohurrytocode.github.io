@@ -1,5 +1,9 @@
 import type { IContentInjector } from "./IContentInjector.ts";
 
+// ================================================================
+// MetadataFieldInjector
+// ================================================================
+
 export class MetadataFieldInjector implements IContentInjector
 {
     type: string;

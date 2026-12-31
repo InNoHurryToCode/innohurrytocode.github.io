@@ -2,6 +2,10 @@ import { FileSystem } from "../FileSystem.ts";
 import { MarkdownParser } from "../MarkdownParser.ts";
 import type { IContentInjector } from "./IContentInjector.ts";
 
+// ================================================================
+// ContentInjector
+// ================================================================
+
 export class ContentInjector implements IContentInjector
 {
     type: string;

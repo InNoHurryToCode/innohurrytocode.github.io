@@ -1,15 +1,5 @@
+import type { Heading } from "../Heading.ts";
 import { Slugger } from "../Slugger.ts";
-
-// ================================================================
-// Types
-// ================================================================
-
-interface Heading
-{
-    text: string;
-    id: string;
-    depth: number;
-}
 
 // ================================================================
 // TocGenerator

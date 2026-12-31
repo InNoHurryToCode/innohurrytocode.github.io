@@ -1,5 +1,9 @@
 import type { IContentInjector } from "./IContentInjector.ts";
 
+// ================================================================
+// RootUrlInjector
+// ================================================================
+
 export class RootUrlInjector implements IContentInjector
 {
     type: string;

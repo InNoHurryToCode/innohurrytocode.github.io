@@ -1,40 +1,36 @@
+import { ComponentLoader } from "../ComponentLoader.ts";
 import type { IContentInjector } from "./IContentInjector.ts";
+
+// ================================================================
+// CommentsInjector
+// ================================================================
 
 export class CommentsInjector implements IContentInjector
 {
     type: string;
     _rootUrl: string;
+    _componentLoader: ComponentLoader;
 
-    constructor(rootUrl: string)
+    constructor(rootUrl: string, componentLoader: ComponentLoader)
     {
         this.type = "comments";
         this._rootUrl = rootUrl;
+        this._componentLoader = componentLoader;
     }
 
     inject(page: string, metadata: any): string
     {
-        const repo = "innohurrytocode/innohurrytocode.github.io";
         const themeUrl = this._rootUrl + "assets/css/giscus-light.css";
+        const commentTemplate = this._componentLoader.load("giscus-comments");
 
-        const attributes = [
-            'src="https://giscus.app/client.js"',
-            `data-repo="${repo}"`,
-            'data-repo-id="R_kgDOWcSNPA"',
-            'data-category="Comments"',
-            'data-category-id="DIC_kwDOWcSNPM4DOhYT"',
-            'data-mapping="pathname"',
-            'data-strict="1"',
-            'data-reactions-enabled="0"',
-            'data-emit-metadata="0"',
-            'data-input-position="top"',
-            `data-theme="${themeUrl}"`,
-            'data-lang="en"',
-            'data-loading="lazy"',
-            'crossorigin="anonymous"',
-            'async'
-        ];
+        const html = this._componentLoader.fill(commentTemplate, {
+            REPO: "innohurrytocode/innohurrytocode.github.io",
+            REPO_ID: "R_kgDOWcSNPA",
+            CATEGORY: "Comments",
+            CATEGORY_ID: "DIC_kwDOWcSNPM4DOhYT",
+            THEME_URL: themeUrl
+        });
 
-        const html = "<script " + attributes.join("\n  ") + "></script>";
         return html;
     }
 }
